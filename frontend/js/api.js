@@ -49,3 +49,11 @@ export function fetchPerfumes(limit = 6) {
   }
   return requestJson(`/api/perfumes?${params.toString()}`);
 }
+
+export function requestRecommendation(answers) {
+  return requestJson("/api/recommend", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(answers),
+  });
+}

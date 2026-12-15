@@ -1,12 +1,15 @@
 import { fetchHealth, fetchPerfumes } from "./api.js";
+import { renderFavoritesDrawer, updateFavoriteBadges } from "./favorites.js";
 
 const menuToggle = document.getElementById("menuToggle");
 const mainNav = document.getElementById("mainNav");
-const startQuizBtn = document.getElementById("startQuizBtn");
 const perfumeGrid = document.getElementById("perfumeGrid");
 const perfumeCountValue = document.getElementById("perfumeCountValue");
 const apiStatusText = document.getElementById("apiStatusText");
 const toastEl = document.getElementById("toast");
+const drawerBackdrop = document.getElementById("favoritesDrawer");
+const drawerList = document.getElementById("favoritesList");
+const closeDrawerBtn = document.getElementById("closeFavoritesBtn");
 
 let toastTimer = null;
 
@@ -37,9 +40,7 @@ function setupNavigation() {
       }
 
       const messages = {
-        quiz: "Kişiye özel koku testi Faz 2 kapsamında eklenecek.",
         stores: "Konum bazlı yakındaki parfümcüler haritası Faz 3 kapsamında eklenecek.",
-        favorites: "Favorilerim listesi Faz 2 kapsamında aktif olacak.",
       };
 
       if (messages[action]) {
@@ -49,9 +50,21 @@ function setupNavigation() {
     });
   });
 
-  startQuizBtn?.addEventListener("click", () => {
-    showToast("Koku testi motoru Faz 2 ile açılacak. Önce öne çıkan kokuları inceleyebilirsin.");
-    document.getElementById("koleksiyon")?.scrollIntoView({ behavior: "smooth" });
+  document.querySelectorAll("[data-open-favorites]").forEach((link) => {
+    link.addEventListener("click", (event) => {
+      event.preventDefault();
+      if (mainNav && mainNav.classList.contains("is-open")) {
+        mainNav.classList.remove("is-open");
+        menuToggle?.setAttribute("aria-expanded", "false");
+      }
+      renderFavoritesDrawer(drawerList);
+      drawerBackdrop?.classList.add("is-open");
+    });
+  });
+
+  closeDrawerBtn?.addEventListener("click", () => drawerBackdrop?.classList.remove("is-open"));
+  drawerBackdrop?.addEventListener("click", (event) => {
+    if (event.target === drawerBackdrop) drawerBackdrop.classList.remove("is-open");
   });
 }
 
@@ -157,6 +170,7 @@ async function loadHealthStatus() {
   }
 }
 
+updateFavoriteBadges();
 setupNavigation();
 loadHealthStatus();
 loadCatalogPreview();

@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="/css/tokens.css">
   <link rel="stylesheet" href="/css/layout.css">
   <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/quiz.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">İçeriğe geç</a>
@@ -34,9 +35,11 @@
       </button>
 
       <nav id="mainNav" class="main-nav" aria-label="Ana gezinme">
-        <a class="nav-link" href="#nasil-calisir" data-nav-action="quiz">Test</a>
+        <a class="nav-link" href="/quiz.html">Test</a>
         <a class="nav-link" href="#nasil-calisir" data-nav-action="stores">Yakındaki Parfümcüler</a>
-        <a class="nav-link" href="#koleksiyon" data-nav-action="favorites">Favorilerim</a>
+        <a class="nav-link" href="#favoriler" data-open-favorites="true">
+          Favorilerim <span class="fav-badge" data-fav-count>0</span>
+        </a>
       </nav>
     </div>
   </header>
@@ -52,9 +55,9 @@
             seninle bütünleşen imza parfümünü güvenle keşfet.
           </p>
           <div class="hero-actions">
-            <button id="startQuizBtn" class="btn btn-primary" type="button" aria-label="Kişiye özel koku testini başlat">
+            <a id="startQuizBtn" class="btn btn-primary" href="/quiz.html" aria-label="Kişiye özel koku testini başlat">
               Testi Başlat
-            </button>
+            </a>
             <a class="btn btn-secondary" href="#nasil-calisir" aria-label="Sistemin nasıl çalıştığını incele">
               Nasıl Çalışır?
             </a>
@@ -141,6 +144,18 @@
       </div>
     </section>
   </main>
+
+  <aside id="favoritesDrawer" class="drawer-backdrop" aria-label="Favori parfümlerim">
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <h2 class="section-title">Favorilerim</h2>
+        <button id="closeFavoritesBtn" class="btn btn-secondary btn-sm" type="button" aria-label="Favoriler penceresini kapat">
+          Kapat
+        </button>
+      </div>
+      <div id="favoritesList"></div>
+    </div>
+  </aside>
 
   <footer class="site-footer">
     <div class="container footer-inner">

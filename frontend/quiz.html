@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Kokunu Bul 6 adımlı kişiye özel koku testi ile sana en çok yakışan parfümü keşfet.">
+  <title>Koku Testi — Kokunu Bul</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/quiz.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">İçeriğe geç</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="/" aria-label="Kokunu Bul ana sayfa">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Kokunu Bul</span>
+      </a>
+
+      <button
+        id="menuToggle"
+        class="menu-toggle"
+        type="button"
+        aria-label="Menüyü aç veya kapat"
+        aria-expanded="false"
+        aria-controls="mainNav"
+      >
+        ☰
+      </button>
+
+      <nav id="mainNav" class="main-nav" aria-label="Ana gezinme">
+        <a class="nav-link" href="/quiz.html" aria-current="page">Test</a>
+        <a class="nav-link" href="#yakindaki" data-nav-soon="stores">Yakındaki Parfümcüler</a>
+        <a class="nav-link" href="#favoriler" data-open-favorites="true">
+          Favorilerim <span class="fav-badge" data-fav-count>0</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="section">
+    <div class="container">
+      <section id="quizSection" class="quiz-shell" aria-labelledby="questionTitle">
+        <div class="progress-row">
+          <span id="stepLabel">Adım 1 / 6</span>
+          <span id="progressPercent">%17</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-label="Test ilerleme durumu">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+
+        <h1 id="questionTitle" class="quiz-question">Yükleniyor...</h1>
+        <p id="questionHint" class="quiz-hint"></p>
+
+        <div id="optionsGrid" class="options-grid" role="group" aria-label="Soru seçenekleri"></div>
+
+        <div class="quiz-nav">
+          <button id="prevBtn" class="btn btn-secondary" type="button" aria-label="Önceki soruya dön">
+            ← Geri
+          </button>
+          <button id="nextBtn" class="btn btn-primary" type="button" disabled aria-label="Sonraki adıma geç">
+            İleri
+          </button>
+        </div>
+      </section>
+
+      <section id="resultsSection" class="is-hidden" aria-live="polite">
+        <div class="result-banner">
+          <div>
+            <span class="eyebrow">Kişisel Koku Analizin Hazır</span>
+            <h1 class="section-title">Sana En Çok Yakışan Parfümler</h1>
+          </div>
+          <button id="retakeBtn" class="btn btn-secondary" type="button" aria-label="Koku testini tekrar çöz">
+            Testi Tekrar Çöz
+          </button>
+        </div>
+
+        <div id="resultsContainer"></div>
+      </section>
+    </div>
+  </main>
+
+  <aside id="favoritesDrawer" class="drawer-backdrop" aria-label="Favori parfümlerim">
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <h2 class="section-title">Favorilerim</h2>
+        <button id="closeFavoritesBtn" class="btn btn-secondary btn-sm" type="button" aria-label="Favoriler penceresini kapat">
+          Kapat
+        </button>
+      </div>
+      <div id="favoritesList"></div>
+    </div>
+  </aside>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Kokunu Bul — Kişiye Özel Koku Testi</span>
+      <span>Seçimlerin tarayıcıda güvenle saklanır</span>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/js/quiz.js"></script>
+</body>
+</html>

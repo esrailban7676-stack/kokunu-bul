@@ -20,13 +20,13 @@ Detay: `fazlar/faz-1-mimari-ve-guvenlik.md`
 ## Faz 2: Kişiye Özel Koku Testi ve Öneri Motoru (Hafta 1 | Gün 4–7)
 Detay: `fazlar/faz-2-koku-testi-ve-eslestirme.md`
 
-- [ ] Adım adım ilerleyen (stepper) ve ilerleme çubuklu modern koku testi arayüzü
-- [ ] Test soruları: favori çiçek/nota, mevsim, kullanım zamanı (gündüz/gece), tarz/ruh hali, cilt tipi, bütçe/muadil tercihi
-- [ ] Geri dönme ve seçimi değiştirme desteği
-- [ ] Ağırlıklı koku eşleştirme algoritması (yüzdelik uyum skoru: örn. `%92 Uyum`)
-- [ ] Kişiselleştirilmiş sonuç sayfası (Ana öneri + 2 alternatif + muadil seçeneği)
-- [ ] Parfüm detay kartı (Üst / Orta / Alt notalar, kalıcılık, yayılım, mevsim etiketleri)
-- [ ] "Favorilere Ekle" özelliği (LocalStorage ile girişsiz kullanım)
+- [x] Adım adım ilerleyen (stepper) ve ilerleme çubuklu modern koku testi arayüzü
+- [x] Test soruları: favori çiçek/nota, mevsim, kullanım zamanı (gündüz/gece), tarz/ruh hali, cilt tipi, bütçe/muadil tercihi
+- [x] Geri dönme ve seçimi değiştirme desteği
+- [x] Ağırlıklı koku eşleştirme algoritması (yüzdelik uyum skoru: örn. `%92 Uyum`)
+- [x] Kişiselleştirilmiş sonuç sayfası (Ana öneri + 2 alternatif + muadil seçeneği)
+- [x] Parfüm detay kartı (Üst / Orta / Alt notalar, kalıcılık, yayılım, mevsim etiketleri)
+- [x] "Favorilere Ekle" özelliği (LocalStorage ile girişsiz kullanım)
 
 ---
 

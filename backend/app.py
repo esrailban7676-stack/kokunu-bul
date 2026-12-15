@@ -14,6 +14,7 @@ load_dotenv(BASE_DIR / ".env")
 
 try:
     from backend.database import get_perfume_count, init_db, list_perfumes
+    from backend.recommender import QuizAnswers, recommend_perfumes
     from backend.security import (
         InMemoryRateLimiter,
         SecurityHeadersMiddleware,
@@ -22,6 +23,7 @@ try:
     from backend.seed_data import seed_perfumes
 except ImportError:
     from database import get_perfume_count, init_db, list_perfumes
+    from recommender import QuizAnswers, recommend_perfumes
     from security import (
         InMemoryRateLimiter,
         SecurityHeadersMiddleware,
@@ -77,6 +79,13 @@ def get_perfumes(
     items = list_perfumes(limit=limit, gender_style=gender_style, price_tier=price_tier)
     response.headers["Cache-Control"] = "public, max-age=120"
     return {"items": items, "total": len(items)}
+
+
+@app.post("/api/recommend", dependencies=[Depends(api_rate_limiter)])
+def recommend_scents(answers: QuizAnswers) -> dict:
+    """Calculate personalized perfume recommendations from validated quiz answers."""
+    catalog = list_perfumes()
+    return recommend_perfumes(catalog, answers)
 
 
 if FRONTEND_DIR.exists():
