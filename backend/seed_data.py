@@ -1,0 +1,64 @@
+import json
+from pathlib import Path
+from typing import Any, Dict, List
+
+try:
+    from backend.database import get_connection, init_db
+except ImportError:
+    from database import get_connection, init_db
+
+DATA_FILE = Path(__file__).resolve().parent.parent / "data" / "perfumes.json"
+
+
+def load_seed_perfumes() -> List[Dict[str, Any]]:
+    """Load initial perfume catalog from data/perfumes.json."""
+    with DATA_FILE.open("r", encoding="utf-8") as file:
+        return json.load(file)
+
+
+def seed_perfumes() -> int:
+    """Insert initial perfumes idempotently using parameterized SQL."""
+    perfumes = load_seed_perfumes()
+    inserted = 0
+
+    with get_connection() as conn:
+        for item in perfumes:
+            cursor = conn.execute(
+                """
+                INSERT OR IGNORE INTO perfumes (
+                    name, brand, gender_style,
+                    top_notes, heart_notes, base_notes,
+                    floral_tags, seasons, occasions, skin_types,
+                    price_tier, longevity_score, sillage_score,
+                    description, image_url
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+                """,
+                (
+                    item["name"],
+                    item["brand"],
+                    item["gender_style"],
+                    item["top_notes"],
+                    item["heart_notes"],
+                    item["base_notes"],
+                    item["floral_tags"],
+                    item["seasons"],
+                    item["occasions"],
+                    item["skin_types"],
+                    item["price_tier"],
+                    int(item["longevity_score"]),
+                    int(item["sillage_score"]),
+                    item["description"],
+                    item["image_url"],
+                ),
+            )
+            if cursor.rowcount > 0:
+                inserted += 1
+        conn.commit()
+
+    return inserted
+
+
+if __name__ == "__main__":
+    init_db()
+    added = seed_perfumes()
+    print(f"Veritabanı hazır. Eklenen yeni parfüm sayısı: {added}")

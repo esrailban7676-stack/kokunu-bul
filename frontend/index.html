@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Kokunu Bul ile cilt tipine, sevdiğin notalara ve mevsime en çok yakışan parfümü 1 dakikada keşfet.">
+  <title>Kokunu Bul — Sana En Çok Yakışan Parfümü Keşfet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">İçeriğe geç</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="#top" aria-label="Kokunu Bul ana sayfa">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Kokunu Bul</span>
+      </a>
+
+      <button
+        id="menuToggle"
+        class="menu-toggle"
+        type="button"
+        aria-label="Menüyü aç veya kapat"
+        aria-expanded="false"
+        aria-controls="mainNav"
+      >
+        ☰
+      </button>
+
+      <nav id="mainNav" class="main-nav" aria-label="Ana gezinme">
+        <a class="nav-link" href="#nasil-calisir" data-nav-action="quiz">Test</a>
+        <a class="nav-link" href="#nasil-calisir" data-nav-action="stores">Yakındaki Parfümcüler</a>
+        <a class="nav-link" href="#koleksiyon" data-nav-action="favorites">Favorilerim</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section id="top" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Kişisel Parfümeri Rehberi</span>
+          <h1 class="hero-title">Sana En Çok Yakışan Kokuyu 1 Dakikada Bul</h1>
+          <p class="hero-subtitle">
+            Sevdiğin çiçek ve nota ailelerini, mevsimi, cilt tipini ve bütçeni analiz ederek
+            seninle bütünleşen imza parfümünü güvenle keşfet.
+          </p>
+          <div class="hero-actions">
+            <button id="startQuizBtn" class="btn btn-primary" type="button" aria-label="Kişiye özel koku testini başlat">
+              Testi Başlat
+            </button>
+            <a class="btn btn-secondary" href="#nasil-calisir" aria-label="Sistemin nasıl çalıştığını incele">
+              Nasıl Çalışır?
+            </a>
+          </div>
+
+          <div class="hero-metrics" aria-label="Platform özeti">
+            <div>
+              <span id="perfumeCountValue" class="metric-value">24+</span>
+              <span class="metric-label">Seçkin Parfüm</span>
+            </div>
+            <div>
+              <span class="metric-value">1 dk</span>
+              <span class="metric-label">Koku Analizi</span>
+            </div>
+            <div>
+              <span class="metric-value">KVKK</span>
+              <span class="metric-label">Gizlilik Odaklı</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Öne çıkan imza koku">
+          <img
+            class="hero-card-img"
+            src="/assets/perfumes/amber-gold.webp"
+            alt="Altın amber tonlarında parfüm şişesi görseli"
+            width="640"
+            height="480"
+          >
+          <div class="hero-card-caption">
+            <div>
+              <strong>İmza Koku Eşleşmesi</strong>
+              <p class="perfume-desc">Nota piramidi, kalıcılık ve cilt uyumu birlikte değerlendirilir.</p>
+            </div>
+            <span class="tag-pill">EDP</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="nasil-calisir" class="section section-warm" aria-labelledby="how-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">3 Basit Adım</span>
+          <h2 id="how-title" class="section-title">Nasıl Çalışır?</h2>
+          <p class="section-desc">
+            Karmaşık parfüm terimleri arasında kaybolmadan sana en uygun kokuya birkaç dokunuşta ulaş.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-badge" aria-hidden="true">1</span>
+            <h3>Testi Çöz</h3>
+            <p>Sevdiğin notaları, mevsimi, kullanım zamanını ve cilt tipini 6 kısa adımda seç.</p>
+          </article>
+
+          <article class="step-card">
+            <span class="step-badge" aria-hidden="true">2</span>
+            <h3>Kokunu Keşfet</h3>
+            <p>Uyum yüzdesiyle hesaplanan ana önerini, alternatifleri ve muadil seçeneğini incele.</p>
+          </article>
+
+          <article class="step-card">
+            <span class="step-badge" aria-hidden="true">3</span>
+            <h3>Yakınında Dene</h3>
+            <p>Sana en yakın parfümcüleri haritada gör, teninde deneyerek güvenle karar ver.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="koleksiyon" class="section" aria-labelledby="collection-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Seçkin Koleksiyon</span>
+          <h2 id="collection-title" class="section-title">Öne Çıkan Parfümler</h2>
+          <p class="section-desc">
+            Veritabanımızdan seçilen farklı koku ailelerinden örnek profilleri incele.
+          </p>
+        </div>
+
+        <div id="perfumeGrid" class="perfume-grid" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Kokunu Bul — Kişisel Parfüm Keşif Platformu</span>
+      <span id="apiStatusText">Sistem durumu kontrol ediliyor...</span>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>

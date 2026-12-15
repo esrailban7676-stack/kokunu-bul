@@ -7,13 +7,13 @@
 ## Faz 1: Mimari, Modern Şablon ve Güvenlik Temeli (Hafta 1 | Gün 1–3)
 Detay: `fazlar/faz-1-mimari-ve-guvenlik.md`
 
-- [ ] Proje klasör yapısının oluşturulması (`backend/`, `frontend/`, `data/`)
-- [ ] Teknoloji kurulumu (Python FastAPI/Flask + SQLite + Modern Responsive Frontend)
-- [ ] `.env`, `.env.example` ve `.gitignore` güvenlik dosyalarının hazırlanması
-- [ ] Temel güvenlik başlıkları (CORS, CSP, rate-limit altyapısı)
-- [ ] Modern parfümeri tasarım sistemi (renk paleti, tipografi, mobil uyumlu header/footer)
-- [ ] Ana sayfa (Hero bölümü, "Kokunu Bul Testine Başla" CTA, nasıl çalışır kartları)
-- [ ] Örnek parfüm veri tabanı şeması ve başlangıç veri seti (en az 20 parfüm, nota piramidi ile)
+- [x] Proje klasör yapısının oluşturulması (`backend/`, `frontend/`, `data/`)
+- [x] Teknoloji kurulumu (Python FastAPI/Flask + SQLite + Modern Responsive Frontend)
+- [x] `.env`, `.env.example` ve `.gitignore` güvenlik dosyalarının hazırlanması
+- [x] Temel güvenlik başlıkları (CORS, CSP, rate-limit altyapısı)
+- [x] Modern parfümeri tasarım sistemi (renk paleti, tipografi, mobil uyumlu header/footer)
+- [x] Ana sayfa (Hero bölümü, "Kokunu Bul Testine Başla" CTA, nasıl çalışır kartları)
+- [x] Örnek parfüm veri tabanı şeması ve başlangıç veri seti (en az 20 parfüm, nota piramidi ile)
 
 ---
 

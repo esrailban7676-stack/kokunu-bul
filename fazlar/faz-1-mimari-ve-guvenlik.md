@@ -13,7 +13,7 @@
 ## Yapılacaklar (TODO)
 
 ### 1.1 Proje Yapısı ve Teknoloji Kurulumu
-- [ ] Aşağıdaki sade ve modüler klasör yapısını oluştur:
+- [x] Aşağıdaki sade ve modüler klasör yapısını oluştur:
   ```text
   backend/
     app.py              # Ana sunucu (FastAPI veya Flask)
@@ -29,15 +29,15 @@
       api.js            # Merkezi API istemcisi
       main.js           # Ana sayfa etkileşimleri
   ```
-- [ ] `.env.example` dosyasını kopyalayarak yerel `.env` dosyasını oluştur.
+- [x] `.env.example` dosyasını kopyalayarak yerel `.env` dosyasını oluştur.
 
 ### 1.2 Güvenlik Temeli
-- [ ] CORS ayarlarını yalnızca `.env` içindeki `ALLOWED_ORIGINS` ile sınırla.
-- [ ] Tüm yanıtlara temel güvenlik başlıkları ekle (`X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`).
-- [ ] Sağlık kontrolü uç noktası ekle: `GET /api/health`.
+- [x] CORS ayarlarını yalnızca `.env` içindeki `ALLOWED_ORIGINS` ile sınırla.
+- [x] Tüm yanıtlara temel güvenlik başlıkları ekle (`X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`).
+- [x] Sağlık kontrolü uç noktası ekle: `GET /api/health`.
 
 ### 1.3 Veritabanı Şeması ve Parfüm Veri Seti
-- [ ] `perfumes` tablosunu oluştur:
+- [x] `perfumes` tablosunu oluştur:
   - `id`, `name`, `brand`, `gender_style` (kadın/erkek/unisex)
   - `top_notes`, `heart_notes`, `base_notes` (nota piramidi)
   - `floral_tags` (gül, yasemin, lavanta, vanilya, odunsu, narenciye vb.)
@@ -46,11 +46,11 @@
   - `skin_types` (kuru, karma, yağlı)
   - `price_tier` (ekonomik/muadil, orta, lüks)
   - `longevity_score`, `sillage_score`, `description`, `image_url`
-- [ ] En az 20 gerçekçi ve dengeli parfüm kaydı içeren `seed_data.py` yaz.
+- [x] En az 20 gerçekçi ve dengeli parfüm kaydı içeren `seed_data.py` yaz.
 
 ### 1.4 Modern Şablon ve Ana Sayfa (UI/UX)
-- [ ] Parfümeri estetiğine uygun modern CSS tasarım sistemi kur (krem arka plan, koyu metin, altın vurgu, yumuşak kart gölgeleri, mobil uyumlu ızgara).
-- [ ] Ana sayfayı oluştur:
+- [x] Parfümeri estetiğine uygun modern CSS tasarım sistemi kur (krem arka plan, koyu metin, altın vurgu, yumuşak kart gölgeleri, mobil uyumlu ızgara).
+- [x] Ana sayfayı oluştur:
   - Sade ve şık üst menü (Logo: *Kokunu Bul*, Test, Yakındaki Parfümcüler, Favorilerim)
   - Etkileyici Hero alanı: *"Sana En Çok Yakışan Kokuyu 1 Dakikada Bul"* + **"Testi Başlat"** ana butonu
   - "Nasıl Çalışır?" 3 adımlı görsel kart bölümü (1. Testi Çöz -> 2. Kokunu Keşfet -> 3. Yakınında Dene)
