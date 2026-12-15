@@ -1,0 +1,188 @@
+.stores-hero-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 1.6rem;
+  box-shadow: var(--shadow-card);
+  margin-bottom: 1.5rem;
+}
+
+.perfume-context-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.95rem;
+  margin-bottom: 1rem;
+  border-radius: var(--radius-sm);
+  background: var(--accent-gold-soft);
+  color: var(--accent-gold-dark);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.stores-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem; }
+
+.kvkk-note {
+  margin: 0.85rem 0 0;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+.location-notice {
+  margin-top: 1rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-warm);
+  border-left: 3px solid var(--accent-gold);
+  font-size: 0.9rem;
+}
+
+.manual-panel {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.manual-panel-title { margin: 0 0 0.5rem; font-size: 1rem; font-weight: 600; }
+
+.city-search-input {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-size: 0.95rem;
+  background: var(--bg-ivory);
+  color: var(--text-primary);
+}
+
+.city-search-input:focus {
+  outline: 2px solid var(--accent-gold);
+  outline-offset: 1px;
+  background: var(--bg-surface);
+}
+
+.city-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.85rem; }
+
+.city-chip {
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: border-color var(--transition), background var(--transition);
+}
+
+.city-chip:hover,
+.city-chip.is-selected {
+  border-color: var(--accent-gold);
+  background: var(--accent-gold-soft);
+  color: var(--accent-gold-dark);
+}
+
+.stores-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.15rem;
+}
+
+.results-summary { margin: 0; font-size: 0.94rem; color: var(--text-muted); }
+.radius-pills { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+.radius-pill {
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.radius-pill.is-active {
+  background: var(--text-primary);
+  border-color: var(--text-primary);
+  color: var(--bg-surface);
+}
+
+.stores-layout { display: grid; gap: 1.25rem; align-items: start; }
+
+.map-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 0.65rem;
+  box-shadow: var(--shadow-card);
+}
+
+#perfumeryMap {
+  width: 100%;
+  min-height: 360px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-warm);
+  z-index: 1;
+}
+
+.shops-list { display: grid; gap: 0.9rem; }
+
+.shop-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.15rem;
+  box-shadow: var(--shadow-card);
+  transition: border-color var(--transition), transform var(--transition);
+}
+
+.shop-card:hover,
+.shop-card.is-active { border-color: var(--accent-gold); transform: translateY(-2px); }
+
+.shop-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 0.45rem;
+}
+
+.shop-name { margin: 0; font-size: 1.05rem; }
+
+.distance-badge {
+  flex-shrink: 0;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: var(--accent-gold-soft);
+  color: var(--accent-gold-dark);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.shop-address { margin: 0.4rem 0 0.85rem; color: var(--text-muted); font-size: 0.88rem; }
+.shop-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+.popup-card { font-family: var(--font-sans); min-width: 190px; }
+.popup-title { margin: 0 0 0.25rem; font-size: 0.96rem; color: var(--text-primary); }
+.popup-meta { margin: 0 0 0.3rem; font-size: 0.8rem; font-weight: 600; color: var(--accent-gold-dark); }
+.popup-address { margin: 0 0 0.55rem; font-size: 0.82rem; color: var(--text-muted); }
+.popup-link {
+  display: inline-block;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  background: var(--text-primary);
+  color: var(--bg-surface) !important;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.shop-skeleton { min-height: 128px; }
+
+@media (min-width: 900px) {
+  .stores-layout { grid-template-columns: 1.15fr 0.85fr; }
+  .map-card { position: sticky; top: 86px; }
+  #perfumeryMap { min-height: 520px; }
+}

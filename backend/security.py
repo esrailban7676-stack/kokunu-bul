@@ -13,8 +13,8 @@ CONTROL_CHAR_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
 
 DEFAULT_CSP = (
     "default-src 'self'; "
-    "script-src 'self'; "
-    "style-src 'self' https://fonts.googleapis.com; "
+    "script-src 'self' https://unpkg.com; "
+    "style-src 'self' https://fonts.googleapis.com https://unpkg.com; "
     "font-src 'self' https://fonts.gstatic.com; "
     "img-src 'self' data: https:; "
     "connect-src 'self' http://127.0.0.1:8000 http://localhost:8000; "

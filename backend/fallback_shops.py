@@ -1,0 +1,36 @@
+"""Curated fallback perfumery and cosmetics stores across major Turkish cities."""
+
+from typing import Dict, List
+
+FALLBACK_SHOPS: List[Dict[str, object]] = [
+    {"id": "fb-ist-kadikoy-1", "name": "Sephora Bağdat Caddesi", "category": "Parfümeri", "lat": 40.9638, "lng": 29.0628, "address": "Bağdat Cd. No:348, Caddebostan, Kadıköy, İstanbul"},
+    {"id": "fb-ist-kadikoy-2", "name": "Boyner Parfümeri Suadiye", "category": "Parfümeri", "lat": 40.9602, "lng": 29.0765, "address": "Bağdat Cd. No:415, Suadiye, Kadıköy, İstanbul"},
+    {"id": "fb-ist-kadikoy-3", "name": "Atelier Rebul Kadıköy", "category": "Parfümeri", "lat": 40.9896, "lng": 29.0279, "address": "Bahariye Cd. No:52, Caferağa, Kadıköy, İstanbul"},
+    {"id": "fb-ist-kadikoy-4", "name": "Gratis Moda", "category": "Kozmetik", "lat": 40.9871, "lng": 29.0258, "address": "Moda Cd. No:28, Caferağa, Kadıköy, İstanbul"},
+    {"id": "fb-ist-besiktas-1", "name": "Sephora Zorlu Center", "category": "Parfümeri", "lat": 41.0667, "lng": 29.0176, "address": "Zorlu Center AVM, Levazım, Beşiktaş, İstanbul"},
+    {"id": "fb-ist-besiktas-2", "name": "Beymen Parfümeri Akmerkez", "category": "Parfümeri", "lat": 41.0772, "lng": 29.0268, "address": "Nispetiye Cd. Akmerkez, Etiler, Beşiktaş, İstanbul"},
+    {"id": "fb-ist-sisli-1", "name": "Nishane Nişantaşı Butik", "category": "Parfümeri", "lat": 41.0496, "lng": 28.9937, "address": "Abdi İpekçi Cd. No:22, Harbiye, Şişli, İstanbul"},
+    {"id": "fb-ist-sisli-2", "name": "Sephora Cevahir AVM", "category": "Parfümeri", "lat": 41.0628, "lng": 28.9927, "address": "Büyükdere Cd. No:22, 19 Mayıs, Şişli, İstanbul"},
+    {"id": "fb-ist-beyoglu-1", "name": "Sephora İstiklal", "category": "Parfümeri", "lat": 41.0337, "lng": 28.9778, "address": "İstiklal Cd. No:146, Beyoğlu, İstanbul"},
+    {"id": "fb-ist-beyoglu-2", "name": "Atelier Rebul Pera", "category": "Parfümeri", "lat": 41.0309, "lng": 28.9756, "address": "Meşrutiyet Cd. No:48, Beyoğlu, İstanbul"},
+    {"id": "fb-ist-bakirkoy-1", "name": "Sephora Capacity AVM", "category": "Parfümeri", "lat": 40.9777, "lng": 28.8712, "address": "Fişekhane Cd. No:7, Zeytinlik, Bakırköy, İstanbul"},
+    {"id": "fb-ist-uskudar-1", "name": "Boyner Parfümeri Capitol", "category": "Parfümeri", "lat": 41.0221, "lng": 29.0389, "address": "Mahir İz Cd. Capitol AVM, Altunizade, Üsküdar, İstanbul"},
+    {"id": "fb-ank-cankaya-1", "name": "Sephora Tunalı Hilmi", "category": "Parfümeri", "lat": 39.9038, "lng": 32.8606, "address": "Tunalı Hilmi Cd. No:94, Kavaklıdere, Çankaya, Ankara"},
+    {"id": "fb-ank-cankaya-2", "name": "Boyner Parfümeri Karum", "category": "Parfümeri", "lat": 39.9009, "lng": 32.8622, "address": "İran Cd. No:21, Gaziosmanpaşa, Çankaya, Ankara"},
+    {"id": "fb-ank-kizilay-1", "name": "Gratis Kızılay AVM", "category": "Kozmetik", "lat": 39.9208, "lng": 32.8541, "address": "Atatürk Blv. No:96, Kızılay, Çankaya, Ankara"},
+    {"id": "fb-ank-yenimahalle-1", "name": "Sephora Ankamall", "category": "Parfümeri", "lat": 39.9511, "lng": 32.8315, "address": "Konya Devlet Yolu, Akköprü, Yenimahalle, Ankara"},
+    {"id": "fb-izm-konak-1", "name": "Sephora Alsancak", "category": "Parfümeri", "lat": 38.4362, "lng": 27.1436, "address": "Kıbrıs Şehitleri Cd. No:78, Alsancak, Konak, İzmir"},
+    {"id": "fb-izm-karsiyaka-1", "name": "Sephora Hilltown Karşıyaka", "category": "Parfümeri", "lat": 38.4721, "lng": 27.0751, "address": "Yalı Mah. 6522. Sk. No:3, Karşıyaka, İzmir"},
+    {"id": "fb-izm-bornova-1", "name": "Boyner Parfümeri Forum Bornova", "category": "Parfümeri", "lat": 38.4508, "lng": 27.2111, "address": "Kazımdirik Mah. 372. Sk. No:28, Bornova, İzmir"},
+    {"id": "fb-brs-nilufer-1", "name": "Sephora Sur Yapı Marka AVM", "category": "Parfümeri", "lat": 40.2116, "lng": 28.9935, "address": "Odunluk Mah. Mihraplı Cd. No:6, Nilüfer, Bursa"},
+    {"id": "fb-brs-osmangazi-1", "name": "Boyner Parfümeri Korupark", "category": "Parfümeri", "lat": 40.2512, "lng": 28.9478, "address": "Adnan Menderes Mah. Mudanya Yolu, Osmangazi, Bursa"},
+    {"id": "fb-ant-muratpasa-1", "name": "Sephora TerraCity", "category": "Parfümeri", "lat": 36.8529, "lng": 30.7565, "address": "Fener Mah. Tekelioğlu Cd. No:55, Muratpaşa, Antalya"},
+    {"id": "fb-ant-konyaalti-1", "name": "Watsons 5M Migros Antalya", "category": "Kozmetik", "lat": 36.8794, "lng": 30.6632, "address": "Arapsuyu Mah. Atatürk Blv. No:3, Konyaaltı, Antalya"},
+    {"id": "fb-esk-tepebasi-1", "name": "Sephora Espark AVM", "category": "Parfümeri", "lat": 39.7824, "lng": 30.5113, "address": "Eskibağlar Mah. Üniversite Cd. No:21, Tepebaşı, Eskişehir"},
+    {"id": "fb-ada-seyhan-1", "name": "Boyner Parfümeri M1 Adana", "category": "Parfümeri", "lat": 37.0226, "lng": 35.2529, "address": "Yeni Mah. Öğretmenler Blv. No:15, Seyhan, Adana"},
+    {"id": "fb-gaz-sehitkamil-1", "name": "Sephora Sanko Park", "category": "Parfümeri", "lat": 37.0699, "lng": 37.3679, "address": "Sarıgüllük Mah. Mareşal Fevzi Çakmak Blv., Şehitkamil, Gaziantep"},
+    {"id": "fb-kon-selcuklu-1", "name": "Boyner Parfümeri Kentplaza", "category": "Parfümeri", "lat": 37.9017, "lng": 32.4959, "address": "Bedir Mah. Ataseven Cd. No:2, Selçuklu, Konya"},
+    {"id": "fb-trb-ortahisar-1", "name": "Watsons Forum Trabzon", "category": "Kozmetik", "lat": 41.0007, "lng": 39.7764, "address": "Kalkınma Mah. Devlet Sahil Yolu, Ortahisar, Trabzon"},
+    {"id": "fb-mer-yenisehir-1", "name": "Boyner Parfümeri Forum Mersin", "category": "Parfümeri", "lat": 36.7875, "lng": 34.5882, "address": "Güvenevler Mah. 20. Cd., Yenişehir, Mersin"},
+    {"id": "fb-sam-atakum-1", "name": "Gratis CityMall Atakum", "category": "Kozmetik", "lat": 41.3263, "lng": 36.2775, "address": "Mimarsinan Mah. Atatürk Blv., Atakum, Samsun"},
+]

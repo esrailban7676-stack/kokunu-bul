@@ -57,3 +57,12 @@ export function requestRecommendation(answers) {
     body: JSON.stringify(answers),
   });
 }
+
+export function fetchNearbyShops(lat, lng, radius = 5000) {
+  const params = new URLSearchParams({
+    lat: String(lat),
+    lng: String(lng),
+    radius: String(radius),
+  });
+  return requestJson(`/api/nearby-shops?${params.toString()}`);
+}

@@ -33,13 +33,13 @@ Detay: `fazlar/faz-2-koku-testi-ve-eslestirme.md`
 ## Faz 3: Konum Bazlı En Yakın Parfümcüler (Hafta 2 | Gün 8–11)
 Detay: `fazlar/faz-3-konum-ve-parfumculer.md`
 
-- [ ] KVKK uyumlu konum izni bilgilendirme penceresi (verinin kaydedilmediği vurgusu)
-- [ ] Tarayıcı Geolocation API entegrasyonu
-- [ ] Konum izni reddedilirse çalışan **manuel şehir/ilçe seçici** yedeği
-- [ ] Ücretsiz ve hızlı harita entegrasyonu (**Leaflet.js + OpenStreetMap / Overpass API** veya yerel mağaza verisi)
-- [ ] En yakın parfümcülerin mesafeye göre sıralı listesi (km bilgisi, adres, yol tarifi linki)
-- [ ] Harita pinlerine tıklayınca mağaza bilgi kartı ve "Google Haritalar'da Yol Tarifi Al" butonu
-- [ ] Konum sorguları için kısa süreli önbellekleme (cache) ve hız sınırı
+- [x] KVKK uyumlu konum izni bilgilendirme penceresi (verinin kaydedilmediği vurgusu)
+- [x] Tarayıcı Geolocation API entegrasyonu
+- [x] Konum izni reddedilirse çalışan **manuel şehir/ilçe seçici** yedeği
+- [x] Ücretsiz ve hızlı harita entegrasyonu (**Leaflet.js + OpenStreetMap / Overpass API** veya yerel mağaza verisi)
+- [x] En yakın parfümcülerin mesafeye göre sıralı listesi (km bilgisi, adres, yol tarifi linki)
+- [x] Harita pinlerine tıklayınca mağaza bilgi kartı ve "Google Haritalar'da Yol Tarifi Al" butonu
+- [x] Konum sorguları için kısa süreli önbellekleme (cache) ve hız sınırı
 
 ---
 

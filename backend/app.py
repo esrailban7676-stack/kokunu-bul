@@ -21,6 +21,7 @@ try:
         get_allowed_origins,
     )
     from backend.seed_data import seed_perfumes
+    from backend.shops import find_nearby_shops
 except ImportError:
     from database import get_perfume_count, init_db, list_perfumes
     from recommender import QuizAnswers, recommend_perfumes
@@ -30,8 +31,10 @@ except ImportError:
         get_allowed_origins,
     )
     from seed_data import seed_perfumes
+    from shops import find_nearby_shops
 
 api_rate_limiter = InMemoryRateLimiter(max_requests=100, window_seconds=60)
+shops_rate_limiter = InMemoryRateLimiter(max_requests=30, window_seconds=60)
 
 
 @asynccontextmanager
@@ -86,6 +89,19 @@ def recommend_scents(answers: QuizAnswers) -> dict:
     """Calculate personalized perfume recommendations from validated quiz answers."""
     catalog = list_perfumes()
     return recommend_perfumes(catalog, answers)
+
+
+@app.get("/api/nearby-shops", dependencies=[Depends(shops_rate_limiter)])
+async def get_nearby_shops(
+    response: Response,
+    lat: float = Query(..., ge=-90.0, le=90.0),
+    lng: float = Query(..., ge=-180.0, le=180.0),
+    radius: int = Query(default=5000, ge=500, le=25000),
+) -> dict:
+    """Return nearby perfumery and cosmetics shops without storing user coordinates."""
+    result = await find_nearby_shops(lat=lat, lng=lng, radius=radius)
+    response.headers["Cache-Control"] = "no-store"
+    return result
 
 
 if FRONTEND_DIR.exists():

@@ -31,25 +31,6 @@ function setupNavigation() {
     });
   }
 
-  document.querySelectorAll("[data-nav-action]").forEach((link) => {
-    link.addEventListener("click", (event) => {
-      const action = link.getAttribute("data-nav-action");
-      if (mainNav && mainNav.classList.contains("is-open")) {
-        mainNav.classList.remove("is-open");
-        menuToggle?.setAttribute("aria-expanded", "false");
-      }
-
-      const messages = {
-        stores: "Konum bazlı yakındaki parfümcüler haritası Faz 3 kapsamında eklenecek.",
-      };
-
-      if (messages[action]) {
-        event.preventDefault();
-        showToast(messages[action]);
-      }
-    });
-  });
-
   document.querySelectorAll("[data-open-favorites]").forEach((link) => {
     link.addEventListener("click", (event) => {
       event.preventDefault();

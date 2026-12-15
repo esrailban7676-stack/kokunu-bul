@@ -87,7 +87,10 @@ async function submitQuiz() {
   try {
     const data = await requestRecommendation(answers);
     renderRecommendations(resultsContainer, data, {
-      onTryNearby: (p) => showToast(`${p.name} için yakındaki parfümcüler haritası Faz 3'te açılacak.`),
+      onTryNearby: (p) => {
+        const query = encodeURIComponent(`${p.brand} ${p.name}`);
+        window.location.href = `/stores.html?perfume=${query}`;
+      },
       onViewReviews: (p) => showToast(`${p.name} kullanıcı yorumları Faz 4'te eklenecek.`),
       onFavoriteToggled: (p, added) => {
         showToast(added ? `${p.name} favorilere eklendi.` : `${p.name} favorilerden çıkarıldı.`);
@@ -156,13 +159,6 @@ function setupControls() {
     btn.addEventListener("click", (event) => {
       event.preventDefault();
       openFavorites();
-    });
-  });
-
-  document.querySelectorAll("[data-nav-soon]").forEach((link) => {
-    link.addEventListener("click", (event) => {
-      event.preventDefault();
-      showToast("Yakındaki parfümcüler haritası Faz 3 kapsamında eklenecek.");
     });
   });
 
