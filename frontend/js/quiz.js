@@ -2,6 +2,7 @@ import { requestRecommendation } from "./api.js";
 import { renderFavoritesDrawer, updateFavoriteBadges } from "./favorites.js";
 import { QUIZ_STEPS } from "./quiz-data.js";
 import { renderRecommendations } from "./results.js";
+import { openReviewsModal } from "./reviews-modal.js";
 
 const stepLabel = document.getElementById("stepLabel");
 const progressPercent = document.getElementById("progressPercent");
@@ -91,7 +92,7 @@ async function submitQuiz() {
         const query = encodeURIComponent(`${p.brand} ${p.name}`);
         window.location.href = `/stores.html?perfume=${query}`;
       },
-      onViewReviews: (p) => showToast(`${p.name} kullanıcı yorumları Faz 4'te eklenecek.`),
+      onViewReviews: (p) => openReviewsModal(p, { onNotify: showToast }),
       onFavoriteToggled: (p, added) => {
         showToast(added ? `${p.name} favorilere eklendi.` : `${p.name} favorilerden çıkarıldı.`);
       },

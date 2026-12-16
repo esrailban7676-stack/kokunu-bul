@@ -1,0 +1,182 @@
+[
+  {
+    "perfume_name": "Gül Bahçesi EDP",
+    "author_name": "Selin K.",
+    "rating": 5,
+    "longevity_rating": 4,
+    "sillage_rating": 4,
+    "skin_type": "kuru",
+    "comment": "Kuru cildimde bile 7 saate yakın kaldı. Isparta gülü çok zarif ve yapay durmuyor, ilkbaharda imza kokum oldu.",
+    "created_at": "2026-12-10T10:15:00Z"
+  },
+  {
+    "perfume_name": "Gül Bahçesi EDP",
+    "author_name": "Elif Y.",
+    "rating": 4,
+    "longevity_rating": 4,
+    "sillage_rating": 3,
+    "skin_type": "karma",
+    "comment": "Ofis ortamında rahatsız etmeyen temiz bir gül-misk dengesi var. Açılıştaki bergamot ferahlığı çok hoşuma gitti.",
+    "created_at": "2026-12-12T14:30:00Z"
+  },
+  {
+    "perfume_name": "Gül Bahçesi EDP",
+    "author_name": "Zeynep A.",
+    "rating": 5,
+    "longevity_rating": 5,
+    "sillage_rating": 4,
+    "skin_type": "yağlı",
+    "comment": "Yağlı ciltte dip notalardaki beyaz misk ve sedir çok güzel oturuyor, gün boyu taze hissediyorum.",
+    "created_at": "2026-12-14T18:20:00Z"
+  },
+  {
+    "perfume_name": "Velvet Vanilya",
+    "author_name": "Merve T.",
+    "rating": 5,
+    "longevity_rating": 5,
+    "sillage_rating": 5,
+    "skin_type": "kuru",
+    "comment": "Kuru ciltliler için kışın mucize gibi! Vanilya ve tonka fasulyesi hiç boğmadan sıcak bir iz bırakıyor.",
+    "created_at": "2026-12-09T19:45:00Z"
+  },
+  {
+    "perfume_name": "Velvet Vanilya",
+    "author_name": "Ceren D.",
+    "rating": 4,
+    "longevity_rating": 5,
+    "sillage_rating": 4,
+    "skin_type": "karma",
+    "comment": "Akşam davetlerinde herkes parfümümü sordu. İki fıs fazlasıyla yetiyor, kalıcılığı ertesi güne kadar sürüyor.",
+    "created_at": "2026-12-13T21:10:00Z"
+  },
+  {
+    "perfume_name": "Akdeniz Esintisi",
+    "author_name": "Kaan M.",
+    "rating": 5,
+    "longevity_rating": 3,
+    "sillage_rating": 3,
+    "skin_type": "yağlı",
+    "comment": "Sıcak yaz günlerinde boğmayan nadir narenciye kokularından. Deniz tuzu notası tenimde çok ferah durdu.",
+    "created_at": "2026-12-11T09:05:00Z"
+  },
+  {
+    "perfume_name": "Akdeniz Esintisi",
+    "author_name": "Deniz S.",
+    "rating": 4,
+    "longevity_rating": 3,
+    "sillage_rating": 4,
+    "skin_type": "karma",
+    "comment": "Gündüz ve ofis kullanımı için harika bir ferahlık. Öğleden sonra bir kez tazelemek performansı tamamlıyor.",
+    "created_at": "2026-12-14T11:40:00Z"
+  },
+  {
+    "perfume_name": "Noir Sedir",
+    "author_name": "Emre B.",
+    "rating": 5,
+    "longevity_rating": 5,
+    "sillage_rating": 4,
+    "skin_type": "karma",
+    "comment": "Sedir, kakule ve vetiver uyumu çok karizmatik. Soğuk havalarda takım elbiseyle mükemmel bütünleşiyor.",
+    "created_at": "2026-12-10T20:00:00Z"
+  },
+  {
+    "perfume_name": "Noir Sedir",
+    "author_name": "Burak Ö.",
+    "rating": 4,
+    "longevity_rating": 4,
+    "sillage_rating": 4,
+    "skin_type": "yağlı",
+    "comment": "İlk 15 dakikadaki baharatlı açılış sonrasında dengeli ve şık bir odunsu havaya dönüyor.",
+    "created_at": "2026-12-13T16:50:00Z"
+  },
+  {
+    "perfume_name": "Lavanta & Adaçayı",
+    "author_name": "Arda Ç.",
+    "rating": 4,
+    "longevity_rating": 3,
+    "sillage_rating": 3,
+    "skin_type": "yağlı",
+    "comment": "Fiyatına göre beklenenden çok daha doğal bir lavanta. Spor sonrası ve günlük kullanım için birebir.",
+    "created_at": "2026-12-11T13:15:00Z"
+  },
+  {
+    "perfume_name": "Lavanta & Adaçayı",
+    "author_name": "Ece N.",
+    "rating": 5,
+    "longevity_rating": 4,
+    "sillage_rating": 3,
+    "skin_type": "karma",
+    "comment": "Unisex olarak hem ben hem eşim kullanıyoruz. Dingin ve tertemiz bir aromatik havası var.",
+    "created_at": "2026-12-14T08:45:00Z"
+  },
+  {
+    "perfume_name": "Gece Yasemini",
+    "author_name": "Defne R.",
+    "rating": 5,
+    "longevity_rating": 5,
+    "sillage_rating": 5,
+    "skin_type": "kuru",
+    "comment": "Gece dışarı çıkarken vazgeçilmezim oldu. Yasemin ve sıcak amber tenimde 10 saatten fazla hissedildi.",
+    "created_at": "2026-12-12T22:05:00Z"
+  },
+  {
+    "perfume_name": "Gece Yasemini",
+    "author_name": "İrem G.",
+    "rating": 4,
+    "longevity_rating": 5,
+    "sillage_rating": 4,
+    "skin_type": "karma",
+    "comment": "Oldukça iddialı ve dikkat çekici. Serin akşamlarda bir iki fıs sıkmak yeterli oluyor.",
+    "created_at": "2026-12-15T10:30:00Z"
+  },
+  {
+    "perfume_name": "Saf Pamuk & İris",
+    "author_name": "Buse L.",
+    "rating": 5,
+    "longevity_rating": 4,
+    "sillage_rating": 3,
+    "skin_type": "kuru",
+    "comment": "Yeni yıkanmış pamuk hissi veren yumuşacık bir pudralı koku. Baş ağrısı yapmayan nadir parfümlerden.",
+    "created_at": "2026-12-13T12:00:00Z"
+  },
+  {
+    "perfume_name": "Altın Oud",
+    "author_name": "Kerem V.",
+    "rating": 5,
+    "longevity_rating": 5,
+    "sillage_rating": 5,
+    "skin_type": "kuru",
+    "comment": "Safran ve gül ile yumuşatılmış çok klas bir oud. Montumun yakasında günlerce kokusu kaldı.",
+    "created_at": "2026-12-14T19:00:00Z"
+  },
+  {
+    "perfume_name": "Badem & Tonka",
+    "author_name": "Nazlı E.",
+    "rating": 5,
+    "longevity_rating": 4,
+    "sillage_rating": 4,
+    "skin_type": "kuru",
+    "comment": "Ekonomik fiyatına rağmen lüks vanilya parfümlerini aratmıyor. Tatlı badem açılışı çok keyifli.",
+    "created_at": "2026-12-14T15:10:00Z"
+  },
+  {
+    "perfume_name": "Gül & Paçuli Muadil",
+    "author_name": "Dilara H.",
+    "rating": 4,
+    "longevity_rating": 4,
+    "sillage_rating": 4,
+    "skin_type": "karma",
+    "comment": "Günlük ofis kullanımı için harika bir muadil. Gül ve paçuli geçişi oldukça dengeli.",
+    "created_at": "2026-12-15T09:15:00Z"
+  },
+  {
+    "perfume_name": "Baharatlı Sedir Muadil",
+    "author_name": "Mert P.",
+    "rating": 5,
+    "longevity_rating": 4,
+    "sillage_rating": 4,
+    "skin_type": "yağlı",
+    "comment": "Dört mevsim kurtarıcı bir koku. Yayılımı ilk üç saat oldukça güçlü, fiyat-performans harika.",
+    "created_at": "2026-12-15T11:20:00Z"
+  }
+]

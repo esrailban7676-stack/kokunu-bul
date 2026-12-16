@@ -24,7 +24,20 @@ async function requestJson(path, options = {}) {
     });
 
     if (!response.ok) {
-      throw new Error(`Sunucu yanıtı başarısız (${response.status}).`);
+      let detailMessage = `Sunucu yanıtı başarısız (${response.status}).`;
+      try {
+        const errBody = await response.json();
+        if (typeof errBody?.detail === "string") {
+          detailMessage = errBody.detail;
+        } else if (Array.isArray(errBody?.detail) && errBody.detail.length > 0) {
+          detailMessage = errBody.detail[0]?.msg || detailMessage;
+        }
+      } catch (_parseError) {
+        // Keep fallback message when response is not JSON.
+      }
+      const err = new Error(detailMessage);
+      err.status = response.status;
+      throw err;
     }
 
     return await response.json();
@@ -65,4 +78,27 @@ export function fetchNearbyShops(lat, lng, radius = 5000) {
     radius: String(radius),
   });
   return requestJson(`/api/nearby-shops?${params.toString()}`);
+}
+
+export function fetchPerfumeReviews(
+  perfumeId,
+  { page = 1, limit = 6, sort = "newest", skinType = "" } = {}
+) {
+  const params = new URLSearchParams({
+    page: String(page),
+    limit: String(limit),
+    sort: String(sort),
+  });
+  if (skinType) {
+    params.set("skin_type", skinType);
+  }
+  return requestJson(`/api/perfumes/${encodeURIComponent(perfumeId)}/reviews?${params.toString()}`);
+}
+
+export function submitPerfumeReview(perfumeId, payload) {
+  return requestJson(`/api/perfumes/${encodeURIComponent(perfumeId)}/reviews`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
 }

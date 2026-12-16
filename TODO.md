@@ -46,12 +46,12 @@ Detay: `fazlar/faz-3-konum-ve-parfumculer.md`
 ## Faz 4: Kullanıcı Yorumları, Puanlama ve Güvenlik (Hafta 2–3 | Gün 12–16)
 Detay: `fazlar/faz-4-yorumlar-ve-topluluk.md`
 
-- [ ] Parfüm bazlı yorum ve puanlama veritabanı tablosu (`reviews`)
-- [ ] Zengin değerlendirme formu: Genel yıldız (1–5), Kalıcılık (1–5), Yayılım (1–5), Cilt tipi etiketi, Yorum metni
-- [ ] Yorumları sıralama ve filtreleme (En yeni, En yüksek puan, Cilt tipine göre)
-- [ ] Güvenlik: XSS temizliği (`textContent`/escape), parametreli SQL, uzunluk ve içerik doğrulama
-- [ ] Spam önleme: IP/oturum bazlı rate limiting ve basit honeypot alanı
-- [ ] Ortalama puanların dinamik hesaplanması ve parfüm kartında gösterilmesi
+- [x] Parfüm bazlı yorum ve puanlama veritabanı tablosu (`reviews`)
+- [x] Zengin değerlendirme formu: Genel yıldız (1–5), Kalıcılık (1–5), Yayılım (1–5), Cilt tipi etiketi, Yorum metni
+- [x] Yorumları sıralama ve filtreleme (En yeni, En yüksek puan, Cilt tipine göre)
+- [x] Güvenlik: XSS temizliği (`textContent`/escape), parametreli SQL, uzunluk ve içerik doğrulama
+- [x] Spam önleme: IP/oturum bazlı rate limiting ve basit honeypot alanı
+- [x] Ortalama puanların dinamik hesaplanması ve parfüm kartında gösterilmesi
 
 ---
 

@@ -1,3 +1,4 @@
+from contextlib import closing
 import json
 from pathlib import Path
 from typing import Any, Dict, List
@@ -21,7 +22,7 @@ def seed_perfumes() -> int:
     perfumes = load_seed_perfumes()
     inserted = 0
 
-    with get_connection() as conn:
+    with closing(get_connection()) as conn:
         for item in perfumes:
             cursor = conn.execute(
                 """

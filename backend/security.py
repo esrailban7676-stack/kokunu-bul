@@ -79,12 +79,20 @@ class InMemoryRateLimiter:
 
         timestamps.append(now)
 
+    def reset(self) -> None:
+        self._hits.clear()
+
     def __call__(self, request: Request) -> None:
         client_ip = request.client.host if request.client else "unknown"
         self.check(client_ip)
 
 
-def sanitize_text(value: str, min_length: int = 1, max_length: int = 500) -> str:
+def sanitize_text(
+    value: str,
+    min_length: int = 1,
+    max_length: int = 500,
+    quote: bool = True,
+) -> str:
     """Trim, remove control characters, enforce length limits, and escape HTML."""
     if not isinstance(value, str):
         raise ValueError("Metin değeri geçersiz.")
@@ -95,7 +103,7 @@ def sanitize_text(value: str, min_length: int = 1, max_length: int = 500) -> str
     if len(cleaned) > max_length:
         raise ValueError(f"Metin en fazla {max_length} karakter olabilir.")
 
-    return html.escape(cleaned, quote=True)
+    return html.escape(cleaned, quote=quote)
 
 
 def validate_rating(score: int, min_value: int = 1, max_value: int = 5) -> int:

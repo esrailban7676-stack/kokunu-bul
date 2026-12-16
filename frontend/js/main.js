@@ -1,5 +1,7 @@
 import { fetchHealth, fetchPerfumes } from "./api.js";
 import { renderFavoritesDrawer, updateFavoriteBadges } from "./favorites.js";
+import { openReviewsModal } from "./reviews-modal.js";
+import { formatRatingText } from "./reviews-render.js";
 
 const menuToggle = document.getElementById("menuToggle");
 const mainNav = document.getElementById("mainNav");
@@ -96,7 +98,26 @@ function createPerfumeCard(perfume) {
     tagRow.appendChild(pill);
   });
 
-  card.append(img, meta, title, desc, tagRow);
+  const footer = document.createElement("div");
+  footer.className = "perfume-card-footer";
+
+  const ratingChip = document.createElement("span");
+  ratingChip.className = "perfume-rating-chip";
+  ratingChip.style.marginTop = "0";
+  ratingChip.dataset.ratingBadgeId = String(perfume.id);
+  ratingChip.textContent = formatRatingText(perfume.average_rating, perfume.review_count);
+
+  const reviewBtn = document.createElement("button");
+  reviewBtn.type = "button";
+  reviewBtn.className = "btn btn-secondary btn-sm";
+  reviewBtn.textContent = "Yorumlar";
+  reviewBtn.setAttribute("aria-label", `${perfume.name} yorumlarını aç`);
+  reviewBtn.addEventListener("click", () => {
+    openReviewsModal(perfume, { onNotify: showToast });
+  });
+
+  footer.append(ratingChip, reviewBtn);
+  card.append(img, meta, title, desc, tagRow, footer);
   return card;
 }
 

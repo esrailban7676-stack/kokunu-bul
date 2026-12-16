@@ -15,32 +15,46 @@ load_dotenv(BASE_DIR / ".env")
 try:
     from backend.database import get_perfume_count, init_db, list_perfumes
     from backend.recommender import QuizAnswers, recommend_perfumes
+    from backend.reviews import (
+        ReviewCreate,
+        create_perfume_review,
+        list_perfume_reviews,
+    )
     from backend.security import (
         InMemoryRateLimiter,
         SecurityHeadersMiddleware,
         get_allowed_origins,
     )
     from backend.seed_data import seed_perfumes
+    from backend.seed_reviews import seed_reviews
     from backend.shops import find_nearby_shops
 except ImportError:
     from database import get_perfume_count, init_db, list_perfumes
     from recommender import QuizAnswers, recommend_perfumes
+    from reviews import (
+        ReviewCreate,
+        create_perfume_review,
+        list_perfume_reviews,
+    )
     from security import (
         InMemoryRateLimiter,
         SecurityHeadersMiddleware,
         get_allowed_origins,
     )
     from seed_data import seed_perfumes
+    from seed_reviews import seed_reviews
     from shops import find_nearby_shops
 
 api_rate_limiter = InMemoryRateLimiter(max_requests=100, window_seconds=60)
 shops_rate_limiter = InMemoryRateLimiter(max_requests=30, window_seconds=60)
+reviews_post_rate_limiter = InMemoryRateLimiter(max_requests=3, window_seconds=60)
 
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
     init_db()
     seed_perfumes()
+    seed_reviews()
     yield
 
 
@@ -89,6 +103,36 @@ def recommend_scents(answers: QuizAnswers) -> dict:
     """Calculate personalized perfume recommendations from validated quiz answers."""
     catalog = list_perfumes()
     return recommend_perfumes(catalog, answers)
+
+
+@app.get("/api/perfumes/{perfume_id}/reviews", dependencies=[Depends(api_rate_limiter)])
+def get_perfume_reviews(
+    perfume_id: int,
+    response: Response,
+    page: int = Query(default=1, ge=1, le=500),
+    limit: int = Query(default=10, ge=1, le=50),
+    sort: str = Query(default="newest", pattern="^(newest|highest)$"),
+    skin_type: Optional[str] = Query(default=None, pattern="^(kuru|karma|yağlı)$"),
+) -> dict:
+    """Return paginated reviews and average score summary for a perfume."""
+    response.headers["Cache-Control"] = "no-store"
+    return list_perfume_reviews(
+        perfume_id=perfume_id,
+        page=page,
+        limit=limit,
+        sort=sort,
+        skin_type=skin_type,
+    )
+
+
+@app.post(
+    "/api/perfumes/{perfume_id}/reviews",
+    status_code=201,
+    dependencies=[Depends(reviews_post_rate_limiter)],
+)
+def post_perfume_review(perfume_id: int, payload: ReviewCreate) -> dict:
+    """Create a validated, sanitized perfume review with rate limit and honeypot."""
+    return create_perfume_review(perfume_id=perfume_id, payload=payload)
 
 
 @app.get("/api/nearby-shops", dependencies=[Depends(shops_rate_limiter)])

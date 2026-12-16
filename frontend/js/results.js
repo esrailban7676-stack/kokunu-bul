@@ -1,4 +1,5 @@
 import { isFavorite, toggleFavorite } from "./favorites.js";
+import { formatRatingText } from "./reviews-render.js";
 
 const TIER_LABELS = {
   ekonomik: "Ekonomik / Muadil",
@@ -50,6 +51,11 @@ function buildPerfumeResultCard(perfume, badgeLabel, isPrimary, handlers) {
 
   const title = document.createElement("h3");
   title.textContent = perfume.name;
+
+  const ratingChip = document.createElement("span");
+  ratingChip.className = "perfume-rating-chip";
+  ratingChip.dataset.ratingBadgeId = String(perfume.id);
+  ratingChip.textContent = formatRatingText(perfume.average_rating, perfume.review_count);
 
   const reason = document.createElement("p");
   reason.className = "reason-box";
@@ -115,7 +121,7 @@ function buildPerfumeResultCard(perfume, badgeLabel, isPrimary, handlers) {
   });
 
   actions.append(tryBtn, reviewBtn, favBtn);
-  card.append(topBar, img, title, reason, pyramid, scores, seasonsRow, actions);
+  card.append(topBar, img, title, ratingChip, reason, pyramid, scores, seasonsRow, actions);
   return card;
 }
 

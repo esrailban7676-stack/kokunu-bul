@@ -1,3 +1,4 @@
+from contextlib import closing
 import os
 import sqlite3
 from pathlib import Path
@@ -32,7 +33,7 @@ def get_connection() -> sqlite3.Connection:
 
 def init_db() -> None:
     """Initialize core database tables and performance indexes."""
-    with get_connection() as conn:
+    with closing(get_connection()) as conn:
         conn.execute(
             """
             CREATE TABLE IF NOT EXISTS perfumes (
@@ -68,10 +69,36 @@ def init_db() -> None:
         conn.execute(
             "CREATE INDEX IF NOT EXISTS idx_perfumes_price_tier ON perfumes(price_tier);"
         )
+        conn.execute(
+            """
+            CREATE TABLE IF NOT EXISTS reviews (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                perfume_id INTEGER NOT NULL,
+                author_name TEXT NOT NULL,
+                rating INTEGER NOT NULL CHECK (rating BETWEEN 1 AND 5),
+                longevity_rating INTEGER NOT NULL CHECK (longevity_rating BETWEEN 1 AND 5),
+                sillage_rating INTEGER NOT NULL CHECK (sillage_rating BETWEEN 1 AND 5),
+                skin_type TEXT NOT NULL CHECK (skin_type IN ('kuru', 'karma', 'yağlı')),
+                comment TEXT NOT NULL,
+                created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ', 'now')),
+                FOREIGN KEY (perfume_id) REFERENCES perfumes(id) ON DELETE CASCADE
+            );
+            """
+        )
+        conn.execute(
+            "CREATE INDEX IF NOT EXISTS idx_reviews_perfume_id ON reviews(perfume_id);"
+        )
+        conn.execute(
+            "CREATE INDEX IF NOT EXISTS idx_reviews_perfume_skin ON reviews(perfume_id, skin_type);"
+        )
+        conn.execute(
+            "CREATE INDEX IF NOT EXISTS idx_reviews_perfume_created ON reviews(perfume_id, created_at DESC);"
+        )
         conn.commit()
 
 
 def _row_to_perfume(row: sqlite3.Row) -> Dict[str, Any]:
+    keys = set(row.keys())
     return {
         "id": row["id"],
         "name": row["name"],
@@ -89,13 +116,26 @@ def _row_to_perfume(row: sqlite3.Row) -> Dict[str, Any]:
         "sillage_score": row["sillage_score"],
         "description": row["description"],
         "image_url": row["image_url"],
+        "review_count": int(row["review_count"]) if "review_count" in keys else 0,
+        "average_rating": round(float(row["average_rating"]), 1) if "average_rating" in keys else 0.0,
+        "average_longevity": round(float(row["average_longevity"]), 1) if "average_longevity" in keys else 0.0,
+        "average_sillage": round(float(row["average_sillage"]), 1) if "average_sillage" in keys else 0.0,
     }
 
 
 def get_perfume_count() -> int:
-    with get_connection() as conn:
+    with closing(get_connection()) as conn:
         row = conn.execute("SELECT COUNT(*) AS total FROM perfumes;").fetchone()
         return int(row["total"]) if row else 0
+
+
+def perfume_exists(perfume_id: int) -> bool:
+    with closing(get_connection()) as conn:
+        row = conn.execute(
+            "SELECT 1 FROM perfumes WHERE id = ? LIMIT 1;",
+            (perfume_id,),
+        ).fetchone()
+        return row is not None
 
 
 def list_perfumes(
@@ -103,24 +143,43 @@ def list_perfumes(
     gender_style: Optional[str] = None,
     price_tier: Optional[str] = None,
 ) -> List[Dict[str, Any]]:
-    """List perfumes using strictly parameterized SQL queries."""
-    query = "SELECT * FROM perfumes WHERE 1 = 1"
+    """List perfumes with dynamic review averages using strictly parameterized SQL."""
+    query = """
+        SELECT
+            p.*,
+            COALESCE(r.review_count, 0) AS review_count,
+            COALESCE(r.average_rating, 0.0) AS average_rating,
+            COALESCE(r.average_longevity, 0.0) AS average_longevity,
+            COALESCE(r.average_sillage, 0.0) AS average_sillage
+        FROM perfumes p
+        LEFT JOIN (
+            SELECT
+                perfume_id,
+                COUNT(*) AS review_count,
+                AVG(rating) AS average_rating,
+                AVG(longevity_rating) AS average_longevity,
+                AVG(sillage_rating) AS average_sillage
+            FROM reviews
+            GROUP BY perfume_id
+        ) r ON r.perfume_id = p.id
+        WHERE 1 = 1
+    """
     params: List[Any] = []
 
     if gender_style:
-        query += " AND gender_style = ?"
+        query += " AND p.gender_style = ?"
         params.append(gender_style)
 
     if price_tier:
-        query += " AND price_tier = ?"
+        query += " AND p.price_tier = ?"
         params.append(price_tier)
 
-    query += " ORDER BY id ASC"
+    query += " ORDER BY p.id ASC"
 
     if limit is not None:
         query += " LIMIT ?"
         params.append(limit)
 
-    with get_connection() as conn:
+    with closing(get_connection()) as conn:
         rows = conn.execute(query, params).fetchall()
         return [_row_to_perfume(row) for row in rows]
