@@ -4,7 +4,20 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Kokunu Bul 6 adımlı kişiye özel koku testi ile sana en çok yakışan parfümü keşfet.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#FAF8F5">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:site_name" content="Kokunu Bul">
+  <meta property="og:title" content="Koku Testi — Kokunu Bul">
+  <meta property="og:description" content="6 kısa soruda nota aileni, mevsimini ve cilt tipini seç; uyum yüzdesiyle imza parfümünü öğren.">
+  <meta property="og:image" content="/assets/perfumes/floral-rose.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Koku Testi — Kokunu Bul">
+  <meta name="twitter:description" content="6 adımlı kişiye özel koku testi ile imza parfümünü keşfet.">
+  <meta name="twitter:image" content="/assets/perfumes/floral-rose.webp">
   <title>Koku Testi — Kokunu Bul</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -52,7 +65,7 @@
           <span id="stepLabel">Adım 1 / 6</span>
           <span id="progressPercent">%17</span>
         </div>
-        <div class="progress-track" role="progressbar" aria-label="Test ilerleme durumu">
+        <div class="progress-track" role="progressbar" aria-label="Test ilerleme durumu" aria-valuemin="0" aria-valuemax="100" aria-valuenow="17">
           <div id="progressFill" class="progress-fill"></div>
         </div>
 
@@ -75,7 +88,7 @@
         <div class="result-banner">
           <div>
             <span class="eyebrow">Kişisel Koku Analizin Hazır</span>
-            <h1 class="section-title">Sana En Çok Yakışan Parfümler</h1>
+            <h2 class="section-title">Sana En Çok Yakışan Parfümler</h2>
           </div>
           <button id="retakeBtn" class="btn btn-secondary" type="button" aria-label="Koku testini tekrar çöz">
             Testi Tekrar Çöz

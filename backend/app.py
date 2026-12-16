@@ -5,7 +5,7 @@ from typing import Optional
 from dotenv import load_dotenv
 from fastapi import Depends, FastAPI, Query, Response
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.staticfiles import StaticFiles
+from fastapi.middleware.gzip import GZipMiddleware
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 FRONTEND_DIR = BASE_DIR / "frontend"
@@ -13,7 +13,9 @@ FRONTEND_DIR = BASE_DIR / "frontend"
 load_dotenv(BASE_DIR / ".env")
 
 try:
+    from backend.cache import CachedStaticFiles
     from backend.database import get_perfume_count, init_db, list_perfumes
+    from backend.errors import register_error_handlers
     from backend.recommender import QuizAnswers, recommend_perfumes
     from backend.reviews import (
         ReviewCreate,
@@ -24,12 +26,15 @@ try:
         InMemoryRateLimiter,
         SecurityHeadersMiddleware,
         get_allowed_origins,
+        is_production,
     )
     from backend.seed_data import seed_perfumes
     from backend.seed_reviews import seed_reviews
     from backend.shops import find_nearby_shops
 except ImportError:
+    from cache import CachedStaticFiles
     from database import get_perfume_count, init_db, list_perfumes
+    from errors import register_error_handlers
     from recommender import QuizAnswers, recommend_perfumes
     from reviews import (
         ReviewCreate,
@@ -40,6 +45,7 @@ except ImportError:
         InMemoryRateLimiter,
         SecurityHeadersMiddleware,
         get_allowed_origins,
+        is_production,
     )
     from seed_data import seed_perfumes
     from seed_reviews import seed_reviews
@@ -58,13 +64,21 @@ async def lifespan(_app: FastAPI):
     yield
 
 
+_PROD_MODE = is_production()
+
 app = FastAPI(
     title="Kokunu Bul API",
-    version="0.1.0",
+    version="1.0.0",
     description="Kişiye özel parfüm öneri platformu API servisi.",
+    docs_url=None if _PROD_MODE else "/docs",
+    redoc_url=None if _PROD_MODE else "/redoc",
+    openapi_url=None if _PROD_MODE else "/openapi.json",
     lifespan=lifespan,
 )
 
+register_error_handlers(app, FRONTEND_DIR)
+
+app.add_middleware(GZipMiddleware, minimum_size=500)
 app.add_middleware(SecurityHeadersMiddleware)
 app.add_middleware(
     CORSMiddleware,
@@ -149,4 +163,4 @@ async def get_nearby_shops(
 
 
 if FRONTEND_DIR.exists():
-    app.mount("/", StaticFiles(directory=str(FRONTEND_DIR), html=True), name="frontend")
+    app.mount("/", CachedStaticFiles(directory=str(FRONTEND_DIR), html=True), name="frontend")

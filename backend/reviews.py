@@ -7,10 +7,10 @@ from fastapi import HTTPException
 from pydantic import BaseModel, ConfigDict, field_validator
 
 try:
-    from backend.database import get_connection, perfume_exists
+    from backend.database import get_connection, invalidate_perfume_cache, perfume_exists
     from backend.security import sanitize_text, validate_rating
 except ImportError:
-    from database import get_connection, perfume_exists
+    from database import get_connection, invalidate_perfume_cache, perfume_exists
     from security import sanitize_text, validate_rating
 
 SORT_CLAUSES = {
@@ -185,6 +185,7 @@ def create_perfume_review(perfume_id: int, payload: ReviewCreate) -> Dict[str, A
         ).fetchone()
         conn.commit()
 
+    invalidate_perfume_cache()
     return {
         "status": "created",
         "review": _row_to_review(row),

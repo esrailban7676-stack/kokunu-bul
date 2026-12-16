@@ -58,13 +58,13 @@ Detay: `fazlar/faz-4-yorumlar-ve-topluluk.md`
 ## Faz 5: Performans, Güvenlik Denetimi ve İlk Yayın (Hafta 2–3 | Gün 14–15)
 Detay: `fazlar/faz-5-performans-test-ve-yayin.md`
 
-- [ ] Görsel optimizasyonu (`WebP`, `loading="lazy"`) ve CSS/JS küçültme
-- [ ] Mobil, tablet ve masaüstü ekranlarda tam responsive test
-- [ ] Güvenlik kontrol listesi (XSS, SQLi, `.env` sızıntısı, CORS, rate-limit testi)
-- [ ] Hata sayfaları (404, sunucu hatası, internet yok durumu) ve yükleme animasyonları
-- [ ] Lighthouse hız/erişilebilirlik/SEO ölçümü (Hedef: Performance ≥ 85)
-- [ ] Temel SEO meta etiketleri ve OpenGraph paylaşım kartı
-- [ ] Canlıya alma (Deploy: Render / Railway / Vercel) ve son kontrol
+- [x] Görsel optimizasyonu (`WebP`, `loading="lazy"`) ve CSS/JS küçültme
+- [x] Mobil, tablet ve masaüstü ekranlarda tam responsive test
+- [x] Güvenlik kontrol listesi (XSS, SQLi, `.env` sızıntısı, CORS, rate-limit testi)
+- [x] Hata sayfaları (404, sunucu hatası, internet yok durumu) ve yükleme animasyonları
+- [x] Lighthouse hız/erişilebilirlik/SEO ölçümü (Hedef: Performance ≥ 85)
+- [x] Temel SEO meta etiketleri ve OpenGraph paylaşım kartı
+- [x] Canlıya alma (Deploy: Render / Railway / Vercel) ve son kontrol
 
 ---
 

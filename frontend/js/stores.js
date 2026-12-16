@@ -1,6 +1,5 @@
 import { fetchNearbyShops } from "./api.js";
 import { filterLocations } from "./cities-data.js";
-import { renderFavoritesDrawer, updateFavoriteBadges } from "./favorites.js";
 import { PerfumeryMap } from "./map.js";
 import {
   renderEmptyShopsState,
@@ -8,6 +7,7 @@ import {
   renderShopCards,
   renderShopSkeletons,
 } from "./stores-ui.js";
+import { initShell, showToast } from "./ui-shell.js";
 
 const el = (id) => document.getElementById(id);
 const findNearbyBtn = el("findNearbyBtn");
@@ -20,29 +20,14 @@ const resultsToolbar = el("resultsToolbar");
 const resultsSummary = el("resultsSummary");
 const shopsList = el("shopsList");
 const perfumeContextBanner = el("perfumeContextBanner");
-const toastEl = el("toast");
-const menuToggle = el("menuToggle");
-const mainNav = el("mainNav");
-const drawerBackdrop = el("favoritesDrawer");
-const drawerList = el("favoritesList");
-const closeDrawerBtn = el("closeFavoritesBtn");
 const radiusPills = document.querySelectorAll("[data-radius]");
 
 let currentOrigin = null;
 let currentRadius = 5000;
 let activeShopId = null;
 let debounceTimer = null;
-let toastTimer = null;
 
 const perfumeryMap = new PerfumeryMap("perfumeryMap", (shopId) => highlightShopCard(shopId));
-
-function showToast(message) {
-  if (!toastEl) return;
-  toastEl.textContent = message;
-  toastEl.classList.add("is-visible");
-  window.clearTimeout(toastTimer);
-  toastTimer = window.setTimeout(() => toastEl.classList.remove("is-visible"), 3200);
-}
 
 function setNotice(message) {
   if (!locationNotice) return;
@@ -184,20 +169,11 @@ function setupPage() {
     debounceTimer = window.setTimeout(() => renderCityChips(event.target.value), 300);
   });
   radiusPills.forEach((btn) => btn.addEventListener("click", () => updateRadius(Number(btn.dataset.radius))));
-  menuToggle?.addEventListener("click", () => {
-    const isOpen = mainNav.classList.toggle("is-open");
-    menuToggle.setAttribute("aria-expanded", String(isOpen));
+  initShell({
+    onReconnect: () => {
+      if (currentOrigin) searchShopsAtOrigin(currentOrigin);
+    },
   });
-  document.querySelectorAll("[data-open-favorites]").forEach((btn) => {
-    btn.addEventListener("click", (event) => {
-      event.preventDefault();
-      renderFavoritesDrawer(drawerList);
-      drawerBackdrop?.classList.add("is-open");
-    });
-  });
-  closeDrawerBtn?.addEventListener("click", () => drawerBackdrop?.classList.remove("is-open"));
-  drawerBackdrop?.addEventListener("click", (e) => { if (e.target === drawerBackdrop) drawerBackdrop.classList.remove("is-open"); });
-  updateFavoriteBadges();
 }
 
 setupPage();

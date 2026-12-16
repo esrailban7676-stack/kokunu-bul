@@ -4,9 +4,9 @@ from pathlib import Path
 from typing import Any, Dict, List
 
 try:
-    from backend.database import get_connection, init_db
+    from backend.database import get_connection, init_db, invalidate_perfume_cache
 except ImportError:
-    from database import get_connection, init_db
+    from database import get_connection, init_db, invalidate_perfume_cache
 
 DATA_FILE = Path(__file__).resolve().parent.parent / "data" / "perfumes.json"
 
@@ -56,6 +56,8 @@ def seed_perfumes() -> int:
                 inserted += 1
         conn.commit()
 
+    if inserted > 0:
+        invalidate_perfume_cache()
     return inserted
 
 

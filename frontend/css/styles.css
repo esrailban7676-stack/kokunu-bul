@@ -26,6 +26,8 @@
 }
 
 .btn:hover { transform: translateY(-1px); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+.btn-sm { padding: 0.58rem 0.95rem; font-size: 0.83rem; }
 
 .btn-primary {
   background: var(--text-primary);

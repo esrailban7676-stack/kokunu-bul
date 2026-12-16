@@ -4,7 +4,17 @@ import sqlite3
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
+try:
+    from backend.cache import perfume_cache
+except ImportError:
+    from cache import perfume_cache
+
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+
+def invalidate_perfume_cache() -> None:
+    """Clear cached perfume catalog responses after data or review mutations."""
+    perfume_cache.invalidate()
 
 
 def resolve_db_path() -> Path:
@@ -143,7 +153,12 @@ def list_perfumes(
     gender_style: Optional[str] = None,
     price_tier: Optional[str] = None,
 ) -> List[Dict[str, Any]]:
-    """List perfumes with dynamic review averages using strictly parameterized SQL."""
+    """List perfumes with dynamic review averages using cache and parameterized SQL."""
+    cache_key = (str(resolve_db_path()), limit, gender_style, price_tier)
+    cached = perfume_cache.get(cache_key)
+    if cached is not None:
+        return cached
+
     query = """
         SELECT
             p.*,
@@ -182,4 +197,6 @@ def list_perfumes(
 
     with closing(get_connection()) as conn:
         rows = conn.execute(query, params).fetchall()
-        return [_row_to_perfume(row) for row in rows]
+        items = [_row_to_perfume(row) for row in rows]
+        perfume_cache.set(cache_key, items)
+        return items

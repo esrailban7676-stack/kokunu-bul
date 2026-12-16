@@ -1,11 +1,12 @@
 import { requestRecommendation } from "./api.js";
-import { renderFavoritesDrawer, updateFavoriteBadges } from "./favorites.js";
 import { QUIZ_STEPS } from "./quiz-data.js";
 import { renderRecommendations } from "./results.js";
 import { openReviewsModal } from "./reviews-modal.js";
+import { initShell, showToast } from "./ui-shell.js";
 
 const stepLabel = document.getElementById("stepLabel");
 const progressPercent = document.getElementById("progressPercent");
+const progressTrack = document.querySelector(".progress-track");
 const progressFill = document.getElementById("progressFill");
 const questionTitle = document.getElementById("questionTitle");
 const questionHint = document.getElementById("questionHint");
@@ -16,24 +17,9 @@ const quizSection = document.getElementById("quizSection");
 const resultsSection = document.getElementById("resultsSection");
 const resultsContainer = document.getElementById("resultsContainer");
 const retakeBtn = document.getElementById("retakeBtn");
-const toastEl = document.getElementById("toast");
-const menuToggle = document.getElementById("menuToggle");
-const mainNav = document.getElementById("mainNav");
-const drawerBackdrop = document.getElementById("favoritesDrawer");
-const drawerList = document.getElementById("favoritesList");
-const closeDrawerBtn = document.getElementById("closeFavoritesBtn");
 
 let currentStep = 0;
 let answers = {};
-let toastTimer = null;
-
-function showToast(message) {
-  if (!toastEl) return;
-  toastEl.textContent = message;
-  toastEl.classList.add("is-visible");
-  window.clearTimeout(toastTimer);
-  toastTimer = window.setTimeout(() => toastEl.classList.remove("is-visible"), 3200);
-}
 
 function renderStep() {
   const step = QUIZ_STEPS[currentStep];
@@ -42,6 +28,7 @@ function renderStep() {
   stepLabel.textContent = `Adım ${currentStep + 1} / ${QUIZ_STEPS.length}`;
   progressPercent.textContent = `%${pct}`;
   progressFill.style.width = `${pct}%`;
+  progressTrack?.setAttribute("aria-valuenow", String(pct));
   questionTitle.textContent = step.title;
   questionHint.textContent = step.hint;
 
@@ -97,12 +84,12 @@ async function submitQuiz() {
         showToast(added ? `${p.name} favorilere eklendi.` : `${p.name} favorilerden çıkarıldı.`);
       },
     });
-  } catch (_error) {
+  } catch (error) {
     resultsContainer.replaceChildren();
     const box = document.createElement("div");
     box.className = "state-box";
     const msg = document.createElement("p");
-    msg.textContent = "Öneriler hesaplanırken bir sorun oluştu. Lütfen tekrar dene.";
+    msg.textContent = error?.message || "Öneriler hesaplanırken bir sorun oluştu. Lütfen tekrar dene.";
     const retry = document.createElement("button");
     retry.type = "button";
     retry.className = "btn btn-secondary";
@@ -111,17 +98,6 @@ async function submitQuiz() {
     box.append(msg, retry);
     resultsContainer.appendChild(box);
   }
-}
-
-function openFavorites() {
-  renderFavoritesDrawer(drawerList, (removedId) => {
-    document.querySelectorAll(`[data-fav-button-id="${removedId}"]`).forEach((btn) => {
-      btn.classList.remove("is-active");
-      btn.setAttribute("aria-pressed", "false");
-      btn.textContent = "♡ Favorilere Ekle";
-    });
-  });
-  drawerBackdrop?.classList.add("is-open");
 }
 
 function setupControls() {
@@ -150,25 +126,16 @@ function setupControls() {
     renderStep();
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
-
-  menuToggle?.addEventListener("click", () => {
-    const isOpen = mainNav.classList.toggle("is-open");
-    menuToggle.setAttribute("aria-expanded", String(isOpen));
-  });
-
-  document.querySelectorAll("[data-open-favorites]").forEach((btn) => {
-    btn.addEventListener("click", (event) => {
-      event.preventDefault();
-      openFavorites();
-    });
-  });
-
-  closeDrawerBtn?.addEventListener("click", () => drawerBackdrop?.classList.remove("is-open"));
-  drawerBackdrop?.addEventListener("click", (event) => {
-    if (event.target === drawerBackdrop) drawerBackdrop.classList.remove("is-open");
-  });
 }
 
-updateFavoriteBadges();
+initShell({
+  onFavoriteRemoved: (removedId) => {
+    document.querySelectorAll(`[data-fav-button-id="${removedId}"]`).forEach((btn) => {
+      btn.classList.remove("is-active");
+      btn.setAttribute("aria-pressed", "false");
+      btn.textContent = "♡ Favorilere Ekle";
+    });
+  },
+});
 setupControls();
 renderStep();

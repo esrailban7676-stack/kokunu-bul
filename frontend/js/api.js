@@ -10,6 +10,10 @@ function resolveApiBase() {
 const API_BASE = resolveApiBase();
 
 async function requestJson(path, options = {}) {
+  if (typeof navigator !== "undefined" && navigator.onLine === false) {
+    throw new Error("İnternet bağlantın kesilmiş görünüyor. Bağlantını kontrol edip tekrar dene.");
+  }
+
   const controller = new AbortController();
   const timeoutId = window.setTimeout(() => controller.abort(), DEFAULT_TIMEOUT_MS);
 
@@ -44,6 +48,9 @@ async function requestJson(path, options = {}) {
   } catch (error) {
     if (error.name === "AbortError") {
       throw new Error("İstek zaman aşımına uğradı. Lütfen bağlantını kontrol et.");
+    }
+    if (error instanceof TypeError) {
+      throw new Error("Sunucuya ulaşılamıyor. İnternet bağlantını kontrol edip tekrar dene.");
     }
     throw error;
   } finally {

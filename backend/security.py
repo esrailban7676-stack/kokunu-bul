@@ -11,23 +11,38 @@ from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 CONTROL_CHAR_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
 
-DEFAULT_CSP = (
-    "default-src 'self'; "
-    "script-src 'self' https://unpkg.com; "
-    "style-src 'self' https://fonts.googleapis.com https://unpkg.com; "
-    "font-src 'self' https://fonts.gstatic.com; "
-    "img-src 'self' data: https:; "
-    "connect-src 'self' http://127.0.0.1:8000 http://localhost:8000; "
-    "base-uri 'self'; "
-    "form-action 'self'; "
-    "frame-ancestors 'none'"
-)
+def is_production() -> bool:
+    """Return True when APP_ENV is configured for production."""
+    return os.getenv("APP_ENV", "development").strip().lower() == "production"
+
+
+def build_csp() -> str:
+    """Build Content-Security-Policy appropriate for current runtime environment."""
+    connect_src = "'self'" if is_production() else "'self' http://127.0.0.1:8000 http://localhost:8000"
+    return (
+        "default-src 'self'; "
+        "script-src 'self' https://unpkg.com; "
+        "style-src 'self' https://fonts.googleapis.com https://unpkg.com; "
+        "font-src 'self' https://fonts.gstatic.com; "
+        "img-src 'self' data: https:; "
+        f"connect-src {connect_src}; "
+        "base-uri 'self'; "
+        "form-action 'self'; "
+        "frame-ancestors 'none'"
+    )
+
+
+DEFAULT_CSP = build_csp()
 
 
 def get_allowed_origins() -> List[str]:
     """Read and sanitize CORS allowed origins from ALLOWED_ORIGINS env var."""
     raw = os.getenv("ALLOWED_ORIGINS", "http://127.0.0.1:8000")
-    origins = [origin.strip().rstrip("/") for origin in raw.split(",") if origin.strip()]
+    origins = [
+        origin.strip().rstrip("/")
+        for origin in raw.split(",")
+        if origin.strip() and (not is_production() or origin.strip() != "*")
+    ]
     return origins or ["http://127.0.0.1:8000"]
 
 
@@ -49,7 +64,9 @@ class SecurityHeadersMiddleware:
                 headers["X-Frame-Options"] = "DENY"
                 headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
                 headers["Permissions-Policy"] = "geolocation=(self), camera=(), microphone=()"
-                headers["Content-Security-Policy"] = DEFAULT_CSP
+                headers["Content-Security-Policy"] = build_csp()
+                if is_production():
+                    headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains"
             await send(message)
 
         await self.app(scope, receive, send_with_headers)
@@ -83,7 +100,12 @@ class InMemoryRateLimiter:
         self._hits.clear()
 
     def __call__(self, request: Request) -> None:
-        client_ip = request.client.host if request.client else "unknown"
+        trust_proxy = os.getenv("TRUST_PROXY_HEADERS", "false").strip().lower() == "true"
+        forwarded_for = request.headers.get("x-forwarded-for", "") if trust_proxy else ""
+        if forwarded_for:
+            client_ip = forwarded_for.split(",")[0].strip() or "unknown"
+        else:
+            client_ip = request.client.host if request.client else "unknown"
         self.check(client_ip)
 
 

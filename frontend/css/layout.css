@@ -57,6 +57,7 @@
 }
 
 .main-nav.is-open { display: flex; }
+.main-nav.is-inline { display: flex; position: static; flex-direction: row; background: transparent; border: 0; padding: 0; box-shadow: none; }
 
 .nav-link {
   padding: 0.6rem 0.85rem;
@@ -132,6 +133,54 @@
 }
 
 .footer-inner { display: flex; flex-direction: column; gap: 0.75rem; }
+
+.drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(30, 30, 36, 0.45);
+  display: none;
+  justify-content: flex-end;
+  z-index: 120;
+}
+.drawer-backdrop.is-open { display: flex; }
+.drawer-panel {
+  width: min(100%, 390px);
+  height: 100%;
+  background: var(--bg-surface);
+  padding: 1.4rem;
+  overflow-y: auto;
+  box-shadow: -10px 0 30px rgba(30, 30, 36, 0.16);
+}
+.drawer-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.1rem; }
+.fav-item { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; padding: 0.85rem; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); margin-bottom: 0.7rem; background: var(--bg-ivory); }
+.fav-badge { display: inline-flex; min-width: 20px; height: 20px; align-items: center; justify-content: center; border-radius: 999px; background: var(--accent-gold-dark); color: var(--bg-surface); font-size: 0.74rem; font-weight: 700; margin-left: 0.35rem; padding: 0 0.35rem; }
+.is-hidden { display: none !important; }
+
+.offline-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: #fef2f2;
+  color: #991b1b;
+  border-bottom: 1px solid #fecaca;
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.error-page-card {
+  max-width: 640px;
+  margin: 2rem auto;
+  padding: 2.25rem 1.75rem;
+  text-align: center;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+.error-page-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-top: 1.75rem; }
 
 @media (min-width: 768px) {
   .menu-toggle { display: none; }

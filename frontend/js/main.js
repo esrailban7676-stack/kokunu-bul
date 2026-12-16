@@ -1,55 +1,11 @@
 import { fetchHealth, fetchPerfumes } from "./api.js";
-import { renderFavoritesDrawer, updateFavoriteBadges } from "./favorites.js";
 import { openReviewsModal } from "./reviews-modal.js";
 import { formatRatingText } from "./reviews-render.js";
+import { initShell, showToast } from "./ui-shell.js";
 
-const menuToggle = document.getElementById("menuToggle");
-const mainNav = document.getElementById("mainNav");
 const perfumeGrid = document.getElementById("perfumeGrid");
 const perfumeCountValue = document.getElementById("perfumeCountValue");
 const apiStatusText = document.getElementById("apiStatusText");
-const toastEl = document.getElementById("toast");
-const drawerBackdrop = document.getElementById("favoritesDrawer");
-const drawerList = document.getElementById("favoritesList");
-const closeDrawerBtn = document.getElementById("closeFavoritesBtn");
-
-let toastTimer = null;
-
-function showToast(message) {
-  if (!toastEl) return;
-  toastEl.textContent = message;
-  toastEl.classList.add("is-visible");
-  window.clearTimeout(toastTimer);
-  toastTimer = window.setTimeout(() => {
-    toastEl.classList.remove("is-visible");
-  }, 3200);
-}
-
-function setupNavigation() {
-  if (menuToggle && mainNav) {
-    menuToggle.addEventListener("click", () => {
-      const isOpen = mainNav.classList.toggle("is-open");
-      menuToggle.setAttribute("aria-expanded", String(isOpen));
-    });
-  }
-
-  document.querySelectorAll("[data-open-favorites]").forEach((link) => {
-    link.addEventListener("click", (event) => {
-      event.preventDefault();
-      if (mainNav && mainNav.classList.contains("is-open")) {
-        mainNav.classList.remove("is-open");
-        menuToggle?.setAttribute("aria-expanded", "false");
-      }
-      renderFavoritesDrawer(drawerList);
-      drawerBackdrop?.classList.add("is-open");
-    });
-  });
-
-  closeDrawerBtn?.addEventListener("click", () => drawerBackdrop?.classList.remove("is-open"));
-  drawerBackdrop?.addEventListener("click", (event) => {
-    if (event.target === drawerBackdrop) drawerBackdrop.classList.remove("is-open");
-  });
-}
 
 function renderSkeletons(count = 6) {
   if (!perfumeGrid) return;
@@ -71,6 +27,7 @@ function createPerfumeCard(perfume) {
   img.src = perfume.image_url;
   img.alt = `${perfume.brand} ${perfume.name} parfüm görseli`;
   img.loading = "lazy";
+  img.decoding = "async";
   img.width = 480;
   img.height = 360;
 
@@ -151,8 +108,10 @@ async function loadCatalogPreview() {
     }
 
     perfumeGrid.replaceChildren(...items.map(createPerfumeCard));
-  } catch (_error) {
-    renderErrorState("Parfümler şu anda yüklenemedi. Sunucunun çalıştığından emin olup tekrar dene.");
+  } catch (error) {
+    renderErrorState(
+      error?.message || "Parfümler şu anda yüklenemedi. Sunucunun çalıştığından emin olup tekrar dene."
+    );
   }
 }
 
@@ -172,7 +131,11 @@ async function loadHealthStatus() {
   }
 }
 
-updateFavoriteBadges();
-setupNavigation();
+initShell({
+  onReconnect: () => {
+    loadHealthStatus();
+    loadCatalogPreview();
+  },
+});
 loadHealthStatus();
 loadCatalogPreview();

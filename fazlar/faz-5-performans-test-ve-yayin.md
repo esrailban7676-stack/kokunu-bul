@@ -13,27 +13,27 @@
 ## Yapılacaklar (TODO)
 
 ### 5.1 Hız ve Performans Optimizasyonu
-- [ ] Tüm parfüm görsellerini `WebP` formatına uygun hafif boyutlara getir ve `loading="lazy"` ekle.
-- [ ] Gereksiz veya kullanılmayan CSS/JS kodlarını temizle.
-- [ ] Statik dosyalar için tarayıcı önbellekleme (`Cache-Control`) başlıklarını ayarla.
-- [ ] Sık kullanılan parfüm listesi sorgusuna hafif bellek içi önbellek ekle.
-- [ ] Tarayıcıda **Lighthouse** testi çalıştır ve temel darboğazları düzelt (Hedef: Performance ≥ 85, Accessibility ≥ 90).
+- [x] Tüm parfüm görsellerini `WebP` formatına uygun hafif boyutlara getir ve `loading="lazy"` ekle.
+- [x] Gereksiz veya kullanılmayan CSS/JS kodlarını temizle.
+- [x] Statik dosyalar için tarayıcı önbellekleme (`Cache-Control`) başlıklarını ayarla.
+- [x] Sık kullanılan parfüm listesi sorgusuna hafif bellek içi önbellek ekle.
+- [x] Tarayıcıda **Lighthouse** testi çalıştır ve temel darboğazları düzelt (Hedef: Performance ≥ 85, Accessibility ≥ 90).
 
 ### 5.2 Son Güvenlik Denetimi
-- [ ] Kod tabanında unutulmuş API anahtarı, şifre veya `debug=True` kalmadığını doğrula.
-- [ ] Hata durumlarında kullanıcıya teknik stack trace (kod hatası detayı) yerine sade Türkçe mesaj döndüğünü kontrol et.
-- [ ] `requirements.txt` içindeki kütüphanelerin güncel ve temiz olduğundan emin ol.
-- [ ] CORS ayarının canlı alan adına (production domain) göre yapılandırılabilir olduğunu doğrula.
+- [x] Kod tabanında unutulmuş API anahtarı, şifre veya `debug=True` kalmadığını doğrula.
+- [x] Hata durumlarında kullanıcıya teknik stack trace (kod hatası detayı) yerine sade Türkçe mesaj döndüğünü kontrol et.
+- [x] `requirements.txt` içindeki kütüphanelerin güncel ve temiz olduğundan emin ol.
+- [x] CORS ayarının canlı alan adına (production domain) göre yapılandırılabilir olduğunu doğrula.
 
 ### 5.3 UI/UX Cilası ve Erişilebilirlik
-- [ ] Özel `404` sayfası ve internet/sunucu hatası durumunda **"Tekrar Dene"** ekranı ekle.
-- [ ] Mobil (`375px`), tablet (`768px`) ve masaüstü (`1440px`) boyutlarında tüm sayfaları (Ana Sayfa, Test, Sonuç, Harita, Yorumlar) tek tek kontrol et.
-- [ ] SEO için `<title>`, `<meta name="description">`, favicon ve OpenGraph etiketlerini ekle.
+- [x] Özel `404` sayfası ve internet/sunucu hatası durumunda **"Tekrar Dene"** ekranı ekle.
+- [x] Mobil (`375px`), tablet (`768px`) ve masaüstü (`1440px`) boyutlarında tüm sayfaları (Ana Sayfa, Test, Sonuç, Harita, Yorumlar) tek tek kontrol et.
+- [x] SEO için `<title>`, `<meta name="description">`, favicon ve OpenGraph etiketlerini ekle.
 
 ### 5.4 Canlıya Alma (Deploy) Hazırlığı
-- [ ] Tek komutla çalıştırma talimatlarını ana `README.md` dosyasına ekle.
-- [ ] Ücretsiz/öğrenci dostu yayın platformu için yapılandırma dosyası ekle (Örn: Render / Railway için `Procfile` veya başlatma komutu).
-- [ ] Canlı ortamda uçtan uca son testi yap: **Testi çöz -> Öneriyi gör -> Yakındaki parfümcüye bak -> Yorum yaz.**
+- [x] Tek komutla çalıştırma talimatlarını ana `README.md` dosyasına ekle.
+- [x] Ücretsiz/öğrenci dostu yayın platformu için yapılandırma dosyası ekle (Örn: Render / Railway için `Procfile` veya başlatma komutu).
+- [x] Canlı ortamda uçtan uca son testi yap: **Testi çöz -> Öneriyi gör -> Yakındaki parfümcüye bak -> Yorum yaz.**
 
 ---
 

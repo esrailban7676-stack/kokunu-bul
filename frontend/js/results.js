@@ -46,6 +46,7 @@ function buildPerfumeResultCard(perfume, badgeLabel, isPrimary, handlers) {
   img.src = perfume.image_url;
   img.alt = `${perfume.brand} ${perfume.name} parfüm görseli`;
   img.loading = "lazy";
+  img.decoding = "async";
   img.width = 480;
   img.height = 360;
 
