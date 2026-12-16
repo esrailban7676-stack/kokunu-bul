@@ -17,7 +17,7 @@ Detay: `fazlar/faz-1-mimari-ve-guvenlik.md`
 
 ---
 
-## Faz 2: Kişiye Özel Koku Testi ve Öneri Motoru (Hafta 1 | Gün 4–7)
+## Faz 2: Kişiye Özel Koku Testi ve Öneri Motoru (Hafta 1 | Gün 4–6)
 Detay: `fazlar/faz-2-koku-testi-ve-eslestirme.md`
 
 - [x] Adım adım ilerleyen (stepper) ve ilerleme çubuklu modern koku testi arayüzü
@@ -30,7 +30,7 @@ Detay: `fazlar/faz-2-koku-testi-ve-eslestirme.md`
 
 ---
 
-## Faz 3: Konum Bazlı En Yakın Parfümcüler (Hafta 2 | Gün 8–11)
+## Faz 3: Konum Bazlı En Yakın Parfümcüler (Hafta 2 | Gün 7–10)
 Detay: `fazlar/faz-3-konum-ve-parfumculer.md`
 
 - [x] KVKK uyumlu konum izni bilgilendirme penceresi (verinin kaydedilmediği vurgusu)
@@ -43,7 +43,7 @@ Detay: `fazlar/faz-3-konum-ve-parfumculer.md`
 
 ---
 
-## Faz 4: Kullanıcı Yorumları, Puanlama ve Güvenlik (Hafta 2 | Gün 12–14)
+## Faz 4: Kullanıcı Yorumları, Puanlama ve Güvenlik (Hafta 2 | Gün 11–13)
 Detay: `fazlar/faz-4-yorumlar-ve-topluluk.md`
 
 - [x] Parfüm bazlı yorum ve puanlama veritabanı tablosu (`reviews`)
@@ -55,7 +55,7 @@ Detay: `fazlar/faz-4-yorumlar-ve-topluluk.md`
 
 ---
 
-## Faz 5: Performans, Güvenlik Denetimi ve İlk Yayın (Hafta 3 | Gün 15–16)
+## Faz 5: Performans, Güvenlik Denetimi ve İlk Yayın (Hafta 2–3 | Gün 14–15)
 Detay: `fazlar/faz-5-performans-test-ve-yayin.md`
 
 - [ ] Görsel optimizasyonu (`WebP`, `loading="lazy"`) ve CSS/JS küçültme
@@ -68,7 +68,7 @@ Detay: `fazlar/faz-5-performans-test-ve-yayin.md`
 
 ---
 
-## Faz 6: Kapsamlı Parfüm Görselleri, Zengin Katalog ve Nota Kaşifi (Hafta 3 | Gün 17–19)
+## Faz 6: Kapsamlı Parfüm Görselleri, Zengin Katalog ve Nota Kaşifi (Hafta 3 | Gün 16–17)
 Detay: `fazlar/faz-6-gorseller-katalog-ve-kasif.md`
 
 - [ ] 16–24+ özgün, optimize edilmiş `WebP` parfüm şişesi ve nota atmosfer fotoğrafı
@@ -78,7 +78,7 @@ Detay: `fazlar/faz-6-gorseller-katalog-ve-kasif.md`
 
 ---
 
-## Faz 7: Paylaşılabilir Koku Kimliği Kartı, Katmanlama ve PWA (Hafta 3 | Gün 20–21)
+## Faz 7: Paylaşılabilir Koku Kimliği Kartı, Katmanlama ve PWA (Hafta 3 | Gün 18–19)
 Detay: `fazlar/faz-7-koku-kimligi-katmanlama-ve-pwa.md`
 
 - [ ] Kişiye özel Koku Arketipi ve görsel **Paylaşılabilir Koku Kimliği Kartı**
@@ -86,3 +86,25 @@ Detay: `fazlar/faz-7-koku-kimligi-katmanlama-ve-pwa.md`
 - [ ] Koku Katmanlama (Layering) ve "Bunu Sevdiysen Şunu Dene" (benzer/muadil) öneri motoru
 - [ ] Koku Gardırobum (Günlük/Gece/Yaz/Kış rafları) ve tarayıcıda son test sonucu hatırlama
 - [ ] PWA desteği (`manifest.json`, Service Worker ile çevrimdışı favori/son öneri) ve final yayın kontrolü
+
+---
+
+## Faz 8: QR Koku Reçetesi ve Parfümcü Asistanı (Hafta 3 | Gün 20)
+Detay: `fazlar/faz-8-qr-koku-recetesi-ve-parfumcu.md`
+
+- [ ] Parfümlere nota yoğunluk yüzdeleri ve önerilen konsantrasyon (`EDT / EDP / Extrait`) verisi eklenmesi
+- [ ] KVKK uyumlu `GET /api/perfumes/{id}/recipe` uç noktası (cilt tipi & yoğunluk tercihine göre parfümcü özeti + en yakın 3 alternatif)
+- [ ] Harici servissiz yerel **SVG QR Kod** üretimi ve "Parfümcüye Göster" modalı (çevrimdışı özet + PNG indir)
+- [ ] Mobil öncelikli `recipe.html` Parfümcü Reçete sayfası (görsel nota yoğunluk çubukları + tek tıkla yorum bağlantısı)
+- [ ] Parametre doğrulama, XSS/SQLi testleri ve uçtan uca doğrulama
+
+---
+
+## Faz 9: Çiçeksi Lüks Karşılama Tasarımı ve Koku Geçmişi (Hafta 3 | Gün 21)
+Detay: `fazlar/faz-9-ciceksi-tasarim-ve-koku-gecmisi.md`
+
+- [ ] Çiçeksi ve botanik editöryal karşılama (Isparta gülü, yasemin, lavanta SVG dokuları, gül-pudra vurgular, `prefers-reduced-motion` uyumlu zarif hareketler)
+- [ ] Girişte **"Daha Önce Hangi Parfümleri Kullandın?"** seçici (`♥ Bayıldım`, `👍 Beğendim`, `✕ Bana Uymadı`)
+- [ ] Koku geçmişine göre öneri motoru kalibrasyonu (beğenilen notalara artı, beğenilmeyenlere eksi puan, kullanılanları tekrar önermeme)
+- [ ] Ana sayfada anlık kişiselleştirilmiş "Beğendiklerine Göre Keşifler" şeridi ve LocalStorage tabanlı KVKK dostu saklama
+- [ ] Girdi doğrulama, XSS/SQLi kontrolü ve Faz 1–9 uçtan uca test doğrulaması

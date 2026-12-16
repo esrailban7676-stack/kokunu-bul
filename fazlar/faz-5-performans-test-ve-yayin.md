@@ -1,6 +1,6 @@
 # Faz 5: Hız/Performans, Güvenlik Denetimi ve Canlıya Alma
 
-**Süre:** Hafta 3 (Gün 15–16)  
+**Süre:** Hafta 2–3 (Gün 14–15)  
 **Hedef:** Uygulamayı üretim (production) kalitesine getirmek, hızlandırmak, güvenlik açıklarını kapatmak ve yayına almak.
 
 ---

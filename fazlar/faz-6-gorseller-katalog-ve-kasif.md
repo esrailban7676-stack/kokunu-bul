@@ -1,6 +1,6 @@
 # Faz 6: Kapsamlı Parfüm Görselleri, Zengin Katalog ve Nota Kaşifi
 
-**Süre:** Hafta 3 (Gün 17–19)  
+**Süre:** Hafta 3 (Gün 16–17)  
 **Hedef:** Uygulamayı özgün parfüm şişesi fotoğrafları, genişletilmiş koleksiyon, anlık arama/filtreleme sunan Nota Kaşifi ve yan yana karşılaştırma ekranıyla görsel ve içerik olarak üst seviyeye taşımak.
 
 ---

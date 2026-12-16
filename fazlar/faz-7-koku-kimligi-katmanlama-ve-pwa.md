@@ -1,6 +1,6 @@
 # Faz 7: Paylaşılabilir Koku Kimliği Kartı, Katmanlama ve PWA
 
-**Süre:** Hafta 3 (Gün 20–21)  
+**Süre:** Hafta 3 (Gün 18–19)  
 **Hedef:** Kullanıcıların sonuçlarını sosyal medyada paylaşmasını sağlayan Koku Kimliği Kartı, koku katmanlama önerileri, kişisel Koku Gardırobu ve telefona kurulabilir PWA deneyimi ile projeyi zirveye taşımak.
 
 ---
