@@ -18,15 +18,29 @@ def load_seed_perfumes() -> List[Dict[str, Any]]:
 
 
 def seed_perfumes() -> int:
-    """Insert initial perfumes idempotently using parameterized SQL."""
+    """Insert new perfumes and sync curated image URLs idempotently using parameterized SQL."""
     perfumes = load_seed_perfumes()
     inserted = 0
+    updated_images = 0
 
     with closing(get_connection()) as conn:
         for item in perfumes:
+            existing = conn.execute(
+                "SELECT id, image_url FROM perfumes WHERE name = ? AND brand = ? LIMIT 1;",
+                (item["name"], item["brand"]),
+            ).fetchone()
+            if existing is not None:
+                if existing["image_url"] != item["image_url"]:
+                    conn.execute(
+                        "UPDATE perfumes SET image_url = ? WHERE id = ?;",
+                        (item["image_url"], existing["id"]),
+                    )
+                    updated_images += 1
+                continue
+
             cursor = conn.execute(
                 """
-                INSERT OR IGNORE INTO perfumes (
+                INSERT INTO perfumes (
                     name, brand, gender_style,
                     top_notes, heart_notes, base_notes,
                     floral_tags, seasons, occasions, skin_types,
@@ -56,7 +70,7 @@ def seed_perfumes() -> int:
                 inserted += 1
         conn.commit()
 
-    if inserted > 0:
+    if inserted > 0 or updated_images > 0:
         invalidate_perfume_cache()
     return inserted
 

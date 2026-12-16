@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Kokunu Bul parfüm kataloğu ve nota kaşifi: 40'tan fazla seçkin parfümü nota, mevsim, tarz, bütçe ve topluluk puanına göre keşfet ve yan yana karşılaştır.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#FAF8F5">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:site_name" content="Kokunu Bul">
+  <meta property="og:title" content="Katalog & Nota Kaşifi — Kokunu Bul">
+  <meta property="og:description" content="40+ parfümü nota piramidi, mevsim, tarz ve puana göre filtrele; 3 parfüme kadar yan yana karşılaştır.">
+  <meta property="og:image" content="/assets/perfumes/floral-rose.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Katalog & Nota Kaşifi — Kokunu Bul">
+  <meta name="twitter:description" content="Nota kaşifi ile parfümleri anlık ara, filtrele ve yan yana karşılaştır.">
+  <meta name="twitter:image" content="/assets/perfumes/floral-rose.webp">
+  <title>Katalog &amp; Nota Kaşifi — Kokunu Bul</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/reviews.css">
+  <link rel="stylesheet" href="/css/catalog.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">İçeriğe geç</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-logo" href="/" aria-label="Kokunu Bul ana sayfa">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Kokunu Bul</span>
+      </a>
+
+      <button
+        id="menuToggle"
+        class="menu-toggle"
+        type="button"
+        aria-label="Menüyü aç veya kapat"
+        aria-expanded="false"
+        aria-controls="mainNav"
+      >
+        ☰
+      </button>
+
+      <nav id="mainNav" class="main-nav" aria-label="Ana gezinme">
+        <a class="nav-link" href="/quiz.html">Test</a>
+        <a class="nav-link" href="/catalog.html" aria-current="page">Katalog</a>
+        <a class="nav-link" href="/stores.html">Yakındaki Parfümcüler</a>
+        <a class="nav-link" href="#favoriler" data-open-favorites="true">
+          Favorilerim <span class="fav-badge" data-fav-count>0</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="section">
+    <div class="container">
+      <section class="catalog-hero" aria-labelledby="catalogTitle">
+        <span class="eyebrow">Nota Kaşifi &amp; Koleksiyon</span>
+        <h1 id="catalogTitle" class="section-title">Parfüm Kataloğunu Keşfet</h1>
+        <p class="section-desc">
+          Parfüm adı, marka veya sevdiğin bir nota (örn. gül, bergamot, vanilya, oud) ile ara;
+          beğendiklerini seçip yan yana karşılaştır.
+        </p>
+
+        <div class="catalog-toolbar">
+          <div class="search-wrap">
+            <input
+              id="catalogSearchInput"
+              class="catalog-search-input"
+              type="search"
+              maxlength="80"
+              placeholder="Parfüm, marka veya nota ara (örn. Isparta gülü, sedir, vanilya)..."
+              aria-label="Parfüm, marka veya nota ara"
+              autocomplete="off"
+            >
+            <button
+              id="clearSearchBtn"
+              class="search-clear-btn is-hidden"
+              type="button"
+              aria-label="Aramayı temizle"
+            >
+              ✕
+            </button>
+          </div>
+
+          <div class="catalog-sort-row">
+            <p id="catalogCountText" class="catalog-count-text" aria-live="polite">
+              Koleksiyon yükleniyor...
+            </p>
+            <div class="catalog-sort-controls">
+              <select id="catalogSortSelect" class="review-sort-select" aria-label="Parfümleri sırala">
+                <option value="default">Önerilen Sıra</option>
+                <option value="popular">En Popüler</option>
+                <option value="highest_rated">En Yüksek Puan</option>
+                <option value="newest">En Yeni Eklenenler</option>
+              </select>
+              <button
+                id="resetFiltersBtn"
+                class="btn btn-secondary btn-sm is-hidden"
+                type="button"
+                aria-label="Tüm filtreleri temizle"
+              >
+                Filtreleri Temizle
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="catalog-filters-panel" aria-label="Katalog filtreleri">
+          <div class="filter-group">
+            <span class="filter-group-label">Nota Ailesi</span>
+            <div id="noteFilterRow" class="chip-row" role="group" aria-label="Nota ailesi filtresi"></div>
+          </div>
+
+          <div class="catalog-filters-grid">
+            <div class="filter-group">
+              <span class="filter-group-label">Mevsim</span>
+              <div id="seasonFilterRow" class="chip-row" role="group" aria-label="Mevsim filtresi"></div>
+            </div>
+
+            <div class="filter-group">
+              <span class="filter-group-label">Tarz</span>
+              <div id="genderFilterRow" class="chip-row" role="group" aria-label="Tarz filtresi"></div>
+            </div>
+
+            <div class="filter-group">
+              <span class="filter-group-label">Fiyat Segmenti</span>
+              <div id="tierFilterRow" class="chip-row" role="group" aria-label="Fiyat segmenti filtresi"></div>
+            </div>
+
+            <div class="filter-group">
+              <span class="filter-group-label">Topluluk Puanı</span>
+              <div id="ratingFilterRow" class="chip-row" role="group" aria-label="Minimum puan filtresi"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section aria-label="Parfüm listesi">
+        <div id="catalogGrid" class="perfume-grid" aria-live="polite"></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="compareBar" class="compare-bar is-hidden" role="region" aria-label="Karşılaştırma çubuğu">
+    <div id="compareBarItems" class="compare-bar-items"></div>
+    <div class="compare-bar-actions">
+      <button id="clearCompareBtn" class="btn btn-secondary btn-sm" type="button" aria-label="Karşılaştırma listesini temizle">
+        Temizle
+      </button>
+      <button id="openCompareBtn" class="btn btn-primary btn-sm" type="button" disabled aria-label="Seçili parfümleri yan yana karşılaştır">
+        Karşılaştır (0/3)
+      </button>
+    </div>
+  </div>
+
+  <div id="compareModal" class="review-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="compareModalTitle">
+    <div class="review-modal compare-modal">
+      <div class="review-modal-head">
+        <div>
+          <span class="review-modal-brand">Yan Yana Kıyaslama</span>
+          <h2 id="compareModalTitle" class="review-modal-title">Parfüm Karşılaştırması</h2>
+        </div>
+        <button id="closeCompareModalBtn" class="btn btn-secondary btn-sm" type="button" aria-label="Karşılaştırma penceresini kapat">
+          Kapat
+        </button>
+      </div>
+      <div id="compareModalBody" class="review-modal-body"></div>
+    </div>
+  </div>
+
+  <aside id="favoritesDrawer" class="drawer-backdrop" aria-label="Favori parfümlerim">
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <h2 class="section-title">Favorilerim</h2>
+        <button id="closeFavoritesBtn" class="btn btn-secondary btn-sm" type="button" aria-label="Favoriler penceresini kapat">
+          Kapat
+        </button>
+      </div>
+      <div id="favoritesList"></div>
+    </div>
+  </aside>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Kokunu Bul — Katalog &amp; Nota Kaşifi</span>
+      <span>Seçkin koleksiyon • Güvenli arama ve karşılaştırma</span>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/js/catalog.js"></script>
+</body>
+</html>

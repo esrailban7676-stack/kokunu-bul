@@ -110,6 +110,46 @@
   background: var(--bg-warm);
 }
 
+.perfume-img-fallback {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-sm);
+  margin-bottom: 1rem;
+  background: linear-gradient(145deg, #F6F1E7 0%, #EADBC2 100%);
+  border: 1px solid rgba(197, 157, 95, 0.28);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  color: var(--accent-gold-dark);
+}
+
+.perfume-img-fallback.is-thumb {
+  width: 56px;
+  height: 56px;
+  aspect-ratio: 1 / 1;
+  margin-bottom: 0;
+  flex-shrink: 0;
+}
+
+.fallback-monogram {
+  font-family: var(--font-serif);
+  font-size: 1.85rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1;
+}
+
+.perfume-img-fallback.is-thumb .fallback-monogram { font-size: 1.15rem; }
+
+.fallback-caption {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
 .perfume-meta {
   display: flex;
   justify-content: space-between;
@@ -169,3 +209,9 @@
 }
 
 .toast.is-visible { opacity: 1; transform: translateY(0); }
+
+.section-cta {
+  display: flex;
+  justify-content: center;
+  margin-top: 2rem;
+}

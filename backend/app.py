@@ -105,9 +105,23 @@ def get_perfumes(
     limit: Optional[int] = Query(default=None, ge=1, le=100),
     gender_style: Optional[str] = Query(default=None, pattern="^(kadın|erkek|unisex)$"),
     price_tier: Optional[str] = Query(default=None, pattern="^(ekonomik|orta|lüks)$"),
+    q: Optional[str] = Query(default=None, max_length=80),
+    season: Optional[str] = Query(default=None, pattern="^(ilkbahar|yaz|sonbahar|kış)$"),
+    note: Optional[str] = Query(default=None, max_length=40, pattern=r"^[a-zA-ZçğıöşüÇĞİÖŞÜ\s\-]+$"),
+    min_rating: Optional[float] = Query(default=None, ge=0.0, le=5.0),
+    sort: str = Query(default="default", pattern="^(default|popular|highest_rated|newest)$"),
 ) -> dict:
-    """Return catalog perfumes with optional filters and short cache."""
-    items = list_perfumes(limit=limit, gender_style=gender_style, price_tier=price_tier)
+    """Return catalog perfumes with parameterized search, filters, sorting, and cache."""
+    items = list_perfumes(
+        limit=limit,
+        gender_style=gender_style,
+        price_tier=price_tier,
+        q=q,
+        season=season,
+        note=note,
+        min_rating=min_rating,
+        sort=sort,
+    )
     response.headers["Cache-Control"] = "public, max-age=120"
     return {"items": items, "total": len(items)}
 

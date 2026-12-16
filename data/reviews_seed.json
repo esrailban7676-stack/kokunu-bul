@@ -178,5 +178,265 @@
     "skin_type": "yağlı",
     "comment": "Dört mevsim kurtarıcı bir koku. Yayılımı ilk üç saat oldukça güçlü, fiyat-performans harika.",
     "created_at": "2026-12-15T11:20:00Z"
+  },
+  {
+    "perfume_name": "İncir Bahçesi",
+    "author_name": "Sude K.",
+    "rating": 5,
+    "longevity_rating": 4,
+    "sillage_rating": 3,
+    "skin_type": "karma",
+    "comment": "Gerçek incir yaprağı gibi doğal ve kremsi. İlkbahar ve yaz aylarında her sıktığımda iltifat alıyorum.",
+    "created_at": "2026-12-14T13:20:00Z"
+  },
+  {
+    "perfume_name": "Sandal & Misk",
+    "author_name": "Oğuzhan T.",
+    "rating": 5,
+    "longevity_rating": 4,
+    "sillage_rating": 3,
+    "skin_type": "kuru",
+    "comment": "Abartısız, çok şık bir ikinci ten parfümü. Ofiste yakın mesafeden harika hissediliyor.",
+    "created_at": "2026-12-15T08:10:00Z"
+  },
+  {
+    "perfume_name": "Koyu Kahve & Vanilya",
+    "author_name": "Aslıhan M.",
+    "rating": 5,
+    "longevity_rating": 5,
+    "sillage_rating": 4,
+    "skin_type": "kuru",
+    "comment": "Kahve açılışı çok gerçekçi, birkaç dakika sonra tatlı vanilyaya dönüyor. Kış akşamları için bayıldım.",
+    "created_at": "2026-12-15T12:40:00Z"
+  },
+  {
+    "perfume_name": "Vişne Kadife",
+    "author_name": "Melis S.",
+    "rating": 5,
+    "longevity_rating": 5,
+    "sillage_rating": 5,
+    "skin_type": "kuru",
+    "comment": "Siyah vişne ve acı badem notası inanılmaz lüks duruyor. Soğuk gecelerde bıraktığı iz gerçekten çok etkileyici.",
+    "created_at": "2026-12-15T14:00:00Z"
+  },
+  {
+    "perfume_name": "Vişne Kadife",
+    "author_name": "Yağmur B.",
+    "rating": 5,
+    "longevity_rating": 5,
+    "sillage_rating": 4,
+    "skin_type": "karma",
+    "comment": "Şekerli ama çocuksu olmayan, koyu ve sofistike bir vişne. Kazakta üç gün sonra bile kokuyor.",
+    "created_at": "2026-12-15T16:25:00Z"
+  },
+  {
+    "perfume_name": "Bergamot & Neroli",
+    "author_name": "Caner U.",
+    "rating": 4,
+    "longevity_rating": 3,
+    "sillage_rating": 3,
+    "skin_type": "yağlı",
+    "comment": "Tatil sabahı gibi tertemiz bir neroli-bergamot birleşimi. Yazın beyaz gömlekle mükemmel gidiyor.",
+    "created_at": "2026-12-15T11:05:00Z"
+  },
+  {
+    "perfume_name": "Fıstık & Krem Vanilya",
+    "author_name": "Cansu R.",
+    "rating": 5,
+    "longevity_rating": 4,
+    "sillage_rating": 4,
+    "skin_type": "kuru",
+    "comment": "Tatlı gurme parfüm arayanlar kesinlikle denemeli! Antep fıstığı ve kremsi vanilya çok özgün olmuş.",
+    "created_at": "2026-12-15T15:30:00Z"
+  },
+  {
+    "perfume_name": "Fıstık & Krem Vanilya",
+    "author_name": "İlayda Ö.",
+    "rating": 4,
+    "longevity_rating": 4,
+    "sillage_rating": 4,
+    "skin_type": "karma",
+    "comment": "İlk sıktığımda fıstık ve kakule çok keyifli açılıyor, sonra yumuşacık bir vanilya pudrasına oturuyor.",
+    "created_at": "2026-12-15T17:15:00Z"
+  },
+  {
+    "perfume_name": "Kakule & Isparta Gülü",
+    "author_name": "Hakan D.",
+    "rating": 5,
+    "longevity_rating": 5,
+    "sillage_rating": 4,
+    "skin_type": "karma",
+    "comment": "Erkek kullanımına da çok yakışan baharatlı, karanlık bir gül. Kakule ve tütsü derinlik katmış.",
+    "created_at": "2026-12-15T18:00:00Z"
+  },
+  {
+    "perfume_name": "Kakule & Isparta Gülü",
+    "author_name": "Nilay F.",
+    "rating": 5,
+    "longevity_rating": 5,
+    "sillage_rating": 4,
+    "skin_type": "kuru",
+    "comment": "Klasik çiçeksi güllerden çok farklı, niş parfümeri kalitesinde. Sonbaharda imza kokum oldu.",
+    "created_at": "2026-12-15T19:10:00Z"
+  },
+  {
+    "perfume_name": "Beyaz Çay & Yasemin",
+    "author_name": "Gamze K.",
+    "rating": 4,
+    "longevity_rating": 3,
+    "sillage_rating": 2,
+    "skin_type": "yağlı",
+    "comment": "Ağır parfüm sevmediğim için tam aradığım temizlik hissi. Gün içinde tazelemesi çok keyifli.",
+    "created_at": "2026-12-14T16:40:00Z"
+  },
+  {
+    "perfume_name": "Ege Deniz Tuzu",
+    "author_name": "Tuna A.",
+    "rating": 5,
+    "longevity_rating": 4,
+    "sillage_rating": 3,
+    "skin_type": "yağlı",
+    "comment": "Sentetik su kokuları gibi değil, gerçek adaçayı ve mineral tuz hissi veriyor. Yazlık favorim.",
+    "created_at": "2026-12-15T10:15:00Z"
+  },
+  {
+    "perfume_name": "Sedir & Lavanta Intense",
+    "author_name": "Onur G.",
+    "rating": 4,
+    "longevity_rating": 4,
+    "sillage_rating": 4,
+    "skin_type": "karma",
+    "comment": "Hem ofiste hem akşam yemeğinde güvenle kullanılan, temiz ama güçlü bir sedir-lavanta dengesi.",
+    "created_at": "2026-12-15T13:50:00Z"
+  },
+  {
+    "perfume_name": "Bal & Portakal Çiçeği",
+    "author_name": "Esra N.",
+    "rating": 5,
+    "longevity_rating": 4,
+    "sillage_rating": 4,
+    "skin_type": "kuru",
+    "comment": "Çiçek balı notası hiç baymıyor, portakal çiçeğiyle güneşli ve çok zarif bir ahenk yakalamış.",
+    "created_at": "2026-12-15T14:45:00Z"
+  },
+  {
+    "perfume_name": "Dumanlı Deri & Oud",
+    "author_name": "Serkan Y.",
+    "rating": 5,
+    "longevity_rating": 5,
+    "sillage_rating": 5,
+    "skin_type": "kuru",
+    "comment": "İki fıs tüm akşam yetiyor. Deri ve safran uyumu çok prestijli, kış davetlerinin yıldızı.",
+    "created_at": "2026-12-15T20:10:00Z"
+  },
+  {
+    "perfume_name": "Pudralı Menekşe",
+    "author_name": "Pelin Ç.",
+    "rating": 4,
+    "longevity_rating": 4,
+    "sillage_rating": 3,
+    "skin_type": "kuru",
+    "comment": "İris ve menekşe sevenler için yumuşacık bir bulut gibi. Zarif ve sakin bir karakteri var.",
+    "created_at": "2026-12-15T09:30:00Z"
+  },
+  {
+    "perfume_name": "Karamel & Siyah Kahve",
+    "author_name": "Berkay T.",
+    "rating": 4,
+    "longevity_rating": 4,
+    "sillage_rating": 4,
+    "skin_type": "karma",
+    "comment": "Fiyatına göre performansı şaşırtıcı derecede iyi. Tuzlu karamel ve kahve kışın çok keyifli.",
+    "created_at": "2026-12-15T16:05:00Z"
+  },
+  {
+    "perfume_name": "Taze İncir & Sedir",
+    "author_name": "Derya M.",
+    "rating": 4,
+    "longevity_rating": 3,
+    "sillage_rating": 3,
+    "skin_type": "yağlı",
+    "comment": "Yeşil incirin tazeliği yazın çok iyi geliyor. Ekonomik serideki en özgün koku bence.",
+    "created_at": "2026-12-14T17:20:00Z"
+  },
+  {
+    "perfume_name": "Gece Amberi Muadil",
+    "author_name": "Furkan E.",
+    "rating": 5,
+    "longevity_rating": 5,
+    "sillage_rating": 4,
+    "skin_type": "kuru",
+    "comment": "Kışın montuma sıkıyorum, günlerce sıcak amber ve tarçın kokusu geliyor. Tam bir fiyat-performans şampiyonu.",
+    "created_at": "2026-12-15T18:30:00Z"
+  },
+  {
+    "perfume_name": "Sümbülteber & İpek",
+    "author_name": "Gizem H.",
+    "rating": 5,
+    "longevity_rating": 5,
+    "sillage_rating": 4,
+    "skin_type": "kuru",
+    "comment": "Beyaz çiçek sevenler için baş döndürücü bir şıklık. Özel davetlerde kesinlikle fark yaratıyor.",
+    "created_at": "2026-12-15T19:45:00Z"
+  },
+  {
+    "perfume_name": "Misket Limonu & Fesleğen",
+    "author_name": "Umut K.",
+    "rating": 4,
+    "longevity_rating": 3,
+    "sillage_rating": 3,
+    "skin_type": "yağlı",
+    "comment": "Fesleğen ve misket limonu ikilisi acayip enerjik. Sıcak havalarda ferahlık arayanlara tavsiye ederim.",
+    "created_at": "2026-12-15T08:50:00Z"
+  },
+  {
+    "perfume_name": "Sandal & Kakule",
+    "author_name": "Başak V.",
+    "rating": 5,
+    "longevity_rating": 4,
+    "sillage_rating": 3,
+    "skin_type": "karma",
+    "comment": "Siyah çay ve sandal ağacı birleşimi çok sakinleştirici. Hem günlük hem ofis için mükemmel bir unisex.",
+    "created_at": "2026-12-15T11:55:00Z"
+  },
+  {
+    "perfume_name": "Pembe Şakayık & Armut",
+    "author_name": "Eylül S.",
+    "rating": 4,
+    "longevity_rating": 3,
+    "sillage_rating": 3,
+    "skin_type": "karma",
+    "comment": "Armut açılışı çok taze ve neşeli. Üniversite ve günlük kullanım için tam bir kurtarıcı.",
+    "created_at": "2026-12-15T13:10:00Z"
+  },
+  {
+    "perfume_name": "Altın Safran & Mür",
+    "author_name": "Alperen C.",
+    "rating": 5,
+    "longevity_rating": 5,
+    "sillage_rating": 5,
+    "skin_type": "kuru",
+    "comment": "Safran ve mür reçinesi inanılmaz derinlikli. Koleksiyonumdaki en uzun ömürlü niş parfüm oldu.",
+    "created_at": "2026-12-15T21:00:00Z"
+  },
+  {
+    "perfume_name": "Badem Sütü & Beyaz Misk",
+    "author_name": "Hande Z.",
+    "rating": 5,
+    "longevity_rating": 4,
+    "sillage_rating": 3,
+    "skin_type": "kuru",
+    "comment": "Tenimle bütünleşen huzurlu bir koku. Badem sütü ve misk yumuşacık bir temizlik hissi bırakıyor.",
+    "created_at": "2026-12-15T15:00:00Z"
+  },
+  {
+    "perfume_name": "Okyanus & Sedir Muadil",
+    "author_name": "Yusuf B.",
+    "rating": 4,
+    "longevity_rating": 4,
+    "sillage_rating": 3,
+    "skin_type": "yağlı",
+    "comment": "Yazlık günlük parfüm arıyordum, sedir alt notası sayesinde diğer deniz kokularından daha kalıcı çıktı.",
+    "created_at": "2026-12-15T12:15:00Z"
   }
 ]

@@ -1,4 +1,5 @@
 import { isFavorite, toggleFavorite } from "./favorites.js";
+import { applyImageFallback } from "./image-fallback.js";
 import { formatRatingText } from "./reviews-render.js";
 
 const TIER_LABELS = {
@@ -49,6 +50,7 @@ function buildPerfumeResultCard(perfume, badgeLabel, isPrimary, handlers) {
   img.decoding = "async";
   img.width = 480;
   img.height = 360;
+  applyImageFallback(img, perfume);
 
   const title = document.createElement("h3");
   title.textContent = perfume.name;

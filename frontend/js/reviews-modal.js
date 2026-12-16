@@ -1,4 +1,5 @@
 import { fetchPerfumeReviews } from "./api.js";
+import { applyImageFallback } from "./image-fallback.js";
 import { createReviewForm } from "./reviews-form.js";
 import {
   SKIN_LABELS,
@@ -58,6 +59,7 @@ function renderModalHeader(perfume) {
   headerPerfume.replaceChildren();
   const thumb = document.createElement("img");
   Object.assign(thumb, { className: "review-modal-thumb", src: perfume.image_url, alt: `${perfume.brand} ${perfume.name}` });
+  applyImageFallback(thumb, perfume);
   const titleWrap = document.createElement("div");
   const brandEl = document.createElement("div");
   brandEl.className = "review-modal-brand";
@@ -125,11 +127,55 @@ function renderPagination(container, pagination, onChangePage) {
   container.append(prev, info, next);
 }
 
+function buildPerfumeProfileBox(perfume) {
+  const box = document.createElement("section");
+  box.className = "review-profile-panel";
+  box.setAttribute("aria-label", "Parfüm notaları ve özellikleri");
+
+  if (perfume.description) {
+    const desc = document.createElement("p");
+    desc.className = "perfume-desc";
+    desc.textContent = perfume.description;
+    box.appendChild(desc);
+  }
+
+  const notes = document.createElement("div");
+  notes.className = "review-profile-notes";
+  [
+    ["Üst Notalar", perfume.top_notes],
+    ["Orta Notalar", perfume.heart_notes],
+    ["Alt Notalar", perfume.base_notes],
+  ].forEach(([label, text]) => {
+    if (!text) return;
+    const item = document.createElement("div");
+    const strong = document.createElement("strong");
+    strong.textContent = `${label}: `;
+    const val = document.createElement("span");
+    val.textContent = text;
+    item.append(strong, val);
+    notes.appendChild(item);
+  });
+  box.appendChild(notes);
+
+  const metaRow = document.createElement("div");
+  metaRow.className = "review-profile-meta";
+  const specs = document.createElement("span");
+  specs.textContent = `Kalıcılık: ${perfume.longevity_score}/5 • Yayılım: ${perfume.sillage_score}/5 • ${(perfume.seasons || []).join(", ")}`;
+  const tryLink = document.createElement("a");
+  tryLink.className = "btn btn-secondary btn-sm";
+  tryLink.href = `/stores.html?perfume=${encodeURIComponent(`${perfume.brand} ${perfume.name}`)}`;
+  tryLink.textContent = "Yakınımda Dene";
+  metaRow.append(specs, tryLink);
+  box.appendChild(metaRow);
+  return box;
+}
+
 export function openReviewsModal(perfume, { onSummaryUpdated, onNotify } = {}) {
   ensureModalShell();
   activeState = { perfume, page: 1, limit: 6, sort: "newest", skinType: "" };
   renderModalHeader(perfume);
 
+  const profileBox = buildPerfumeProfileBox(perfume);
   const summaryPanel = document.createElement("section");
   summaryPanel.className = "review-summary-panel";
   summaryPanel.setAttribute("aria-label", "Puan özeti");
@@ -202,7 +248,7 @@ export function openReviewsModal(perfume, { onSummaryUpdated, onNotify } = {}) {
     },
   });
 
-  modalBodyEl.replaceChildren(summaryPanel, controls, listEl, paginationEl, formEl);
+  modalBodyEl.replaceChildren(profileBox, summaryPanel, controls, listEl, paginationEl, formEl);
   backdropEl.classList.add("is-open");
   document.body.style.overflow = "hidden";
   loadReviews();

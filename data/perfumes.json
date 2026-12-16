@@ -99,7 +99,7 @@
     "longevity_score": 5,
     "sillage_score": 5,
     "description": "Büyüleyici beyaz çiçekler ve derin amber alt yapısıyla kalıcı, iddialı bir gece parfümü.",
-    "image_url": "/assets/perfumes/woody-noir.webp"
+    "image_url": "/assets/perfumes/jasmine-night.webp"
   },
   {
     "name": "Saf Pamuk & İris",
@@ -116,7 +116,7 @@
     "longevity_score": 4,
     "sillage_score": 3,
     "description": "Taze ütülenmiş keten ve zarif iris dokusuyla tenle bütünleşen sakin bir pudralı koku.",
-    "image_url": "/assets/perfumes/floral-rose.webp"
+    "image_url": "/assets/perfumes/iris-cotton.webp"
   },
   {
     "name": "Altın Oud",
@@ -133,7 +133,7 @@
     "longevity_score": 5,
     "sillage_score": 5,
     "description": "Safran, gül ve asil oud reçinesinin buluştuğu yüksek kalıcılığa sahip niş kompozisyon.",
-    "image_url": "/assets/perfumes/amber-gold.webp"
+    "image_url": "/assets/perfumes/golden-oud.webp"
   },
   {
     "name": "Mavi Rüzgar",
@@ -167,7 +167,7 @@
     "longevity_score": 3,
     "sillage_score": 3,
     "description": "Neşeli beyaz şeftali ve taze şakayık buketiyle enerjik, zarif bir ilkbahar kokusu.",
-    "image_url": "/assets/perfumes/floral-rose.webp"
+    "image_url": "/assets/perfumes/peach-peony.webp"
   },
   {
     "name": "Amber Baharat",
@@ -184,7 +184,7 @@
     "longevity_score": 5,
     "sillage_score": 4,
     "description": "Sıcak baharatlar ve tatlı amber dengesiyle kış akşamlarında unutulmaz bir iz bırakır.",
-    "image_url": "/assets/perfumes/amber-gold.webp"
+    "image_url": "/assets/perfumes/spiced-amber.webp"
   },
   {
     "name": "Bergamot & Yeşil Çay",
@@ -201,7 +201,7 @@
     "longevity_score": 3,
     "sillage_score": 2,
     "description": "Minimalist yeşil çay ve parlak bergamot notalarıyla ofiste yormayan ferah bir tercih.",
-    "image_url": "/assets/perfumes/citrus-fresh.webp"
+    "image_url": "/assets/perfumes/green-tea.webp"
   },
   {
     "name": "Deri & Vetiver",
@@ -218,7 +218,7 @@
     "longevity_score": 5,
     "sillage_score": 4,
     "description": "Yumuşak süet deri ve topraksı vetiver birleşimiyle rafine, modern bir maskülen imza.",
-    "image_url": "/assets/perfumes/woody-noir.webp"
+    "image_url": "/assets/perfumes/leather-vetiver.webp"
   },
   {
     "name": "Badem & Tonka",
@@ -235,7 +235,7 @@
     "longevity_score": 4,
     "sillage_score": 3,
     "description": "Yumuşak badem ve sıcak tonka dokusuyla ulaşılabilir, tatlı ama dengeli bir kış kokusu.",
-    "image_url": "/assets/perfumes/amber-gold.webp"
+    "image_url": "/assets/perfumes/almond-tonka.webp"
   },
   {
     "name": "İncir Bahçesi",
@@ -252,7 +252,7 @@
     "longevity_score": 4,
     "sillage_score": 3,
     "description": "Ege güneşinde ısınmış incir yaprakları ve kremsi odunsu tabanıyla özgün bir yaz kokusu.",
-    "image_url": "/assets/perfumes/citrus-fresh.webp"
+    "image_url": "/assets/perfumes/fig-garden.webp"
   },
   {
     "name": "Sandal & Misk",
@@ -269,7 +269,7 @@
     "longevity_score": 4,
     "sillage_score": 3,
     "description": "Sakin, sanatsal ve ikinci ten hissi veren kremsi sandal ağacı kompozisyonu.",
-    "image_url": "/assets/perfumes/lavender-mist.webp"
+    "image_url": "/assets/perfumes/sandal-musk.webp"
   },
   {
     "name": "Klasik Fougère",
@@ -303,7 +303,7 @@
     "longevity_score": 4,
     "sillage_score": 3,
     "description": "Güneşli portakal çiçeği bahçelerini anımsatan ışıltılı ve zarif bir çiçeksi koku.",
-    "image_url": "/assets/perfumes/citrus-fresh.webp"
+    "image_url": "/assets/perfumes/orange-blossom.webp"
   },
   {
     "name": "Koyu Kahve & Vanilya",
@@ -320,7 +320,7 @@
     "longevity_score": 5,
     "sillage_score": 4,
     "description": "Yoğun espresso ve kadifemsi vanilya harmanıyla çekici, modern bir gurme koku.",
-    "image_url": "/assets/perfumes/woody-noir.webp"
+    "image_url": "/assets/perfumes/coffee-vanilla.webp"
   },
   {
     "name": "Kuzey Denizleri",
@@ -354,7 +354,7 @@
     "longevity_score": 4,
     "sillage_score": 4,
     "description": "Klasik şipre-çiçeksi şıklığı günlük bütçeye uygun yüksek performansla sunar.",
-    "image_url": "/assets/perfumes/floral-rose.webp"
+    "image_url": "/assets/perfumes/cardamom-rose.webp"
   },
   {
     "name": "Baharatlı Sedir Muadil",
@@ -371,7 +371,7 @@
     "longevity_score": 4,
     "sillage_score": 4,
     "description": "Dört mevsim kullanılabilen temiz, enerjik ve yüksek yayılımlı modern erkek kokusu.",
-    "image_url": "/assets/perfumes/marine-blue.webp"
+    "image_url": "/assets/perfumes/woody-noir.webp"
   },
   {
     "name": "İpek Misk",
@@ -388,7 +388,7 @@
     "longevity_score": 4,
     "sillage_score": 3,
     "description": "Abartısız lüksün ifadesi: temiz, yumuşak ve cilt ısısıyla güzelleşen ipeksi misk.",
-    "image_url": "/assets/perfumes/lavender-mist.webp"
+    "image_url": "/assets/perfumes/silk-musk.webp"
   },
   {
     "name": "Tütsü & Bergamot",
@@ -405,6 +405,346 @@
     "longevity_score": 5,
     "sillage_score": 4,
     "description": "Dumanlı tütsü ve keskin bergamot kontrastıyla sanatsal, gizemli bir akşam kokusu.",
-    "image_url": "/assets/perfumes/woody-noir.webp"
+    "image_url": "/assets/perfumes/incense-smoke.webp"
+  },
+  {
+    "name": "Vişne Kadife",
+    "brand": "Maison Rouge",
+    "gender_style": "kadın",
+    "top_notes": "Siyah Vişne, Acı Badem, Likör",
+    "heart_notes": "Türk Gülü, Yasemin Sambac, Erik",
+    "base_notes": "Tonka Fasulyesi, Peru Balsamı, Vanilya, Sandal Ağacı",
+    "floral_tags": "meyveli,vanilya,amber",
+    "seasons": "sonbahar,kış",
+    "occasions": "gece,özel",
+    "skin_types": "kuru,karma",
+    "price_tier": "lüks",
+    "longevity_score": 5,
+    "sillage_score": 5,
+    "description": "Yoğun siyah vişne, kavrulmuş badem ve sıcak tonka birleşimiyle baştan çıkarıcı gece imzası.",
+    "image_url": "/assets/perfumes/cherry-velvet.webp"
+  },
+  {
+    "name": "Bergamot & Neroli",
+    "brand": "Casa Amalfi",
+    "gender_style": "unisex",
+    "top_notes": "Amalfi Bergamotu, Yeşil Mandalina, Limon Yaprağı",
+    "heart_notes": "Neroli, Portakal Çiçeği, Lavanta",
+    "base_notes": "Beyaz Misk, Açık Amber, Sedir",
+    "floral_tags": "narenciye,yasemin,deniz",
+    "seasons": "ilkbahar,yaz",
+    "occasions": "günlük,ofis",
+    "skin_types": "karma,yağlı",
+    "price_tier": "orta",
+    "longevity_score": 3,
+    "sillage_score": 3,
+    "description": "İtalyan kıyılarından esinlenen ışıl ışıl bergamot ve taze neroli buketi.",
+    "image_url": "/assets/perfumes/bergamot-neroli.webp"
+  },
+  {
+    "name": "Fıstık & Krem Vanilya",
+    "brand": "Pâtisserie Parfums",
+    "gender_style": "kadın",
+    "top_notes": "Antep Fıstığı, Bergamot, Kakule",
+    "heart_notes": "Yasemin, Beyaz Şeftali, Krem Şanti",
+    "base_notes": "Vanilya, Tonka Fasulyesi, Sandal Ağacı",
+    "floral_tags": "vanilya,meyveli,pudralı",
+    "seasons": "ilkbahar,sonbahar,kış",
+    "occasions": "günlük,gece,özel",
+    "skin_types": "kuru,karma",
+    "price_tier": "orta",
+    "longevity_score": 4,
+    "sillage_score": 4,
+    "description": "Kavrulmuş fıstık ve kadifemsi vanilya notalarıyla tatlı, neşeli ve modern bir gurme dokunuş.",
+    "image_url": "/assets/perfumes/pistachio-cream.webp"
+  },
+  {
+    "name": "Kakule & Isparta Gülü",
+    "brand": "Bosphorus Niche",
+    "gender_style": "unisex",
+    "top_notes": "Yeşil Kakule, Pembe Biber, Safran",
+    "heart_notes": "Isparta Gülü, Sardunya, Tütsü",
+    "base_notes": "Sedir Ağacı, Paçuli, Amber",
+    "floral_tags": "gül,baharatlı,odunsu",
+    "seasons": "ilkbahar,sonbahar,kış",
+    "occasions": "ofis,gece,özel",
+    "skin_types": "kuru,karma,yağlı",
+    "price_tier": "lüks",
+    "longevity_score": 5,
+    "sillage_score": 4,
+    "description": "Baharatlı yeşil kakule ile asil Isparta gülünü buluşturan karakterli Anadolu niş yorumu.",
+    "image_url": "/assets/perfumes/cardamom-rose.webp"
+  },
+  {
+    "name": "Beyaz Çay & Yasemin",
+    "brand": "Linen House",
+    "gender_style": "kadın",
+    "top_notes": "Beyaz Çay, Mandalina, Armut",
+    "heart_notes": "Yasemin Yaprağı, Müget, Frezya",
+    "base_notes": "Temiz Misk, Beyaz Sedir",
+    "floral_tags": "yasemin,narenciye,misk",
+    "seasons": "ilkbahar,yaz",
+    "occasions": "günlük,ofis",
+    "skin_types": "karma,yağlı",
+    "price_tier": "ekonomik",
+    "longevity_score": 3,
+    "sillage_score": 2,
+    "description": "Yalın, huzurlu ve ferah beyaz çay açılışıyla sıcak günlerin zahmetsiz favorisi.",
+    "image_url": "/assets/perfumes/green-tea.webp"
+  },
+  {
+    "name": "Ege Deniz Tuzu",
+    "brand": "Mare Nostrum",
+    "gender_style": "unisex",
+    "top_notes": "Deniz Tuzu, Greyfurt, Biberiye",
+    "heart_notes": "Adaçayı, Mineral Su Notaları, İncir Yaprağı",
+    "base_notes": "Ambrette, Driftwood, Beyaz Misk",
+    "floral_tags": "deniz,narenciye,misk",
+    "seasons": "ilkbahar,yaz",
+    "occasions": "günlük,ofis",
+    "skin_types": "karma,yağlı",
+    "price_tier": "orta",
+    "longevity_score": 4,
+    "sillage_score": 3,
+    "description": "Dalgaların kıyıya vurduğu taze mineral esintiyi adaçayıyla dengeler.",
+    "image_url": "/assets/perfumes/marine-blue.webp"
+  },
+  {
+    "name": "Sedir & Lavanta Intense",
+    "brand": "Atelier Nord",
+    "gender_style": "erkek",
+    "top_notes": "Lavanta, Bergamot, Ardıç",
+    "heart_notes": "Virginia Sediri, Adaçayı, İris",
+    "base_notes": "Amber, Vetiver, Tonka Fasulyesi",
+    "floral_tags": "lavanta,odunsu,amber",
+    "seasons": "ilkbahar,sonbahar,kış",
+    "occasions": "ofis,gece,özel",
+    "skin_types": "kuru,karma,yağlı",
+    "price_tier": "orta",
+    "longevity_score": 4,
+    "sillage_score": 4,
+    "description": "Klasik lavantayı derin sedir ve ılık amberle modernleştiren dengeli imza koku.",
+    "image_url": "/assets/perfumes/lavender-mist.webp"
+  },
+  {
+    "name": "Bal & Portakal Çiçeği",
+    "brand": "Orangerie",
+    "gender_style": "kadın",
+    "top_notes": "Mandalina Çiçeği, Kan Portakalı, Armut",
+    "heart_notes": "Portakal Çiçeği, Yasemin, Çiçek Balı",
+    "base_notes": "Vanilya, Kaşmir Ağacı, Beyaz Misk",
+    "floral_tags": "narenciye,yasemin,vanilya",
+    "seasons": "ilkbahar,yaz,sonbahar",
+    "occasions": "günlük,özel",
+    "skin_types": "kuru,karma",
+    "price_tier": "lüks",
+    "longevity_score": 4,
+    "sillage_score": 4,
+    "description": "Güneşin ısıttığı çiçek balı ve ışıltılı portakal çiçeğinin zarif uyumu.",
+    "image_url": "/assets/perfumes/orange-blossom.webp"
+  },
+  {
+    "name": "Dumanlı Deri & Oud",
+    "brand": "Sultaniye Craft",
+    "gender_style": "erkek",
+    "top_notes": "Safran, Kara Biber, Bergamot",
+    "heart_notes": "İtalyan Derisi, Oud, Tütsü",
+    "base_notes": "Amber, Huş Ağacı, Paçuli",
+    "floral_tags": "odunsu,baharatlı,amber",
+    "seasons": "sonbahar,kış",
+    "occasions": "gece,özel",
+    "skin_types": "kuru,karma",
+    "price_tier": "lüks",
+    "longevity_score": 5,
+    "sillage_score": 5,
+    "description": "Otoriter deri, koyu oud ve tütsü katmanlarıyla yüksek kalıcılıklı prestij kokusu.",
+    "image_url": "/assets/perfumes/leather-vetiver.webp"
+  },
+  {
+    "name": "Pudralı Menekşe",
+    "brand": "Atelier Poudre",
+    "gender_style": "kadın",
+    "top_notes": "Menekşe Yaprağı, Bergamot, Ahududu",
+    "heart_notes": "Menekşe, Floransa İrisi, Gül",
+    "base_notes": "Beyaz Misk, Heliotrop, Sedir",
+    "floral_tags": "pudralı,gül,misk",
+    "seasons": "ilkbahar,sonbahar",
+    "occasions": "günlük,ofis,özel",
+    "skin_types": "kuru,karma",
+    "price_tier": "orta",
+    "longevity_score": 4,
+    "sillage_score": 3,
+    "description": "Nostaljik ama tertemiz menekşe ve iris pudrasıyla zarif bir feminen aura.",
+    "image_url": "/assets/perfumes/iris-cotton.webp"
+  },
+  {
+    "name": "Karamel & Siyah Kahve",
+    "brand": "Roast & Bean",
+    "gender_style": "unisex",
+    "top_notes": "Espresso, Tarçın, Badem",
+    "heart_notes": "Tuzlu Karamel, Sütlü Kahve, Yasemin",
+    "base_notes": "Vanilya, Amber, Sandal Ağacı",
+    "floral_tags": "vanilya,amber,baharatlı",
+    "seasons": "sonbahar,kış",
+    "occasions": "günlük,gece",
+    "skin_types": "kuru,karma",
+    "price_tier": "ekonomik",
+    "longevity_score": 4,
+    "sillage_score": 4,
+    "description": "Soğuk havalarda sıcak bir kahve dükkanı atmosferini tenine taşıyan bütçe dostu gurme.",
+    "image_url": "/assets/perfumes/coffee-vanilla.webp"
+  },
+  {
+    "name": "Taze İncir & Sedir",
+    "brand": "Datça Botanik",
+    "gender_style": "unisex",
+    "top_notes": "Yeşil İncir, Limon, Bergamot",
+    "heart_notes": "İncir Yaprağı, Beyaz Çay, Sardunya",
+    "base_notes": "Sedir Ağacı, Vetiver, Misk",
+    "floral_tags": "meyveli,odunsu,narenciye",
+    "seasons": "ilkbahar,yaz",
+    "occasions": "günlük,ofis",
+    "skin_types": "karma,yağlı",
+    "price_tier": "ekonomik",
+    "longevity_score": 3,
+    "sillage_score": 3,
+    "description": "Doğal yeşil incir ferahlığını kuru sedirle dengeleyen ulaşılabilir Akdeniz kokusu.",
+    "image_url": "/assets/perfumes/fig-garden.webp"
+  },
+  {
+    "name": "Gece Amberi Muadil",
+    "brand": "Essence No.33",
+    "gender_style": "unisex",
+    "top_notes": "Tarçın, Kan Portakalı, Pembe Biber",
+    "heart_notes": "Labdanum, Gül, Lavanta",
+    "base_notes": "Amber, Benzoin, Vanilya",
+    "floral_tags": "amber,vanilya,baharatlı",
+    "seasons": "sonbahar,kış",
+    "occasions": "gece,özel",
+    "skin_types": "kuru,karma",
+    "price_tier": "ekonomik",
+    "longevity_score": 5,
+    "sillage_score": 4,
+    "description": "Reçineli amber ve sıcak baharatları erişilebilir fiyata yüksek kalıcılıkla sunar.",
+    "image_url": "/assets/perfumes/spiced-amber.webp"
+  },
+  {
+    "name": "Sümbülteber & İpek",
+    "brand": "Fleur de Nuit",
+    "gender_style": "kadın",
+    "top_notes": "Armut, Pembe Biber, Mandalina",
+    "heart_notes": "Sümbülteber, Gece Yasemini, Gül",
+    "base_notes": "Sandal Ağacı, Beyaz Misk, Vanilya",
+    "floral_tags": "yasemin,gül,pudralı",
+    "seasons": "ilkbahar,sonbahar,kış",
+    "occasions": "gece,özel",
+    "skin_types": "kuru,karma",
+    "price_tier": "lüks",
+    "longevity_score": 5,
+    "sillage_score": 4,
+    "description": "Kremsi sümbülteber ve ipeksi sandal tabanıyla özel davetlerin başrol kokusu.",
+    "image_url": "/assets/perfumes/jasmine-night.webp"
+  },
+  {
+    "name": "Misket Limonu & Fesleğen",
+    "brand": "Verde Studio",
+    "gender_style": "erkek",
+    "top_notes": "Misket Limonu, Yeşil Mandalina, Bergamot",
+    "heart_notes": "Taze Fesleğen, Kekik, Lavanta",
+    "base_notes": "Vetiver, Sedir, Temiz Misk",
+    "floral_tags": "narenciye,deniz,lavanta",
+    "seasons": "ilkbahar,yaz",
+    "occasions": "günlük,ofis",
+    "skin_types": "karma,yağlı",
+    "price_tier": "orta",
+    "longevity_score": 3,
+    "sillage_score": 3,
+    "description": "Canlandırıcı misket limonu ve aromatik fesleğenle yaz sıcağında maksimum ferahlık.",
+    "image_url": "/assets/perfumes/citrus-fresh.webp"
+  },
+  {
+    "name": "Sandal & Kakule",
+    "brand": "Studio Kyōto",
+    "gender_style": "unisex",
+    "top_notes": "Kakule, İncir Yaprağı, Bergamot",
+    "heart_notes": "Sandal Ağacı, Siyah Çay, İris",
+    "base_notes": "Sedir, Beyaz Misk, Tonka",
+    "floral_tags": "odunsu,baharatlı,misk",
+    "seasons": "ilkbahar,sonbahar,kış",
+    "occasions": "günlük,ofis,özel",
+    "skin_types": "kuru,karma,yağlı",
+    "price_tier": "orta",
+    "longevity_score": 4,
+    "sillage_score": 3,
+    "description": "Sakin çay buharı, baharatlı kakule ve kremsi sandal ağacının meditatif dengesi.",
+    "image_url": "/assets/perfumes/sandal-musk.webp"
+  },
+  {
+    "name": "Pembe Şakayık & Armut",
+    "brand": "Jardin Clair",
+    "gender_style": "kadın",
+    "top_notes": "İngiliz Armudu, Liçi, Bergamot",
+    "heart_notes": "Pembe Şakayık, Gül, Frezya",
+    "base_notes": "Beyaz Misk, Açık Amber, Sedir",
+    "floral_tags": "meyveli,gül,misk",
+    "seasons": "ilkbahar,yaz",
+    "occasions": "günlük,ofis",
+    "skin_types": "kuru,karma,yağlı",
+    "price_tier": "ekonomik",
+    "longevity_score": 3,
+    "sillage_score": 3,
+    "description": "Sulu armut ve taze pembe şakayıkla her yaşa yakışan enerjik günlük parfüm.",
+    "image_url": "/assets/perfumes/peach-peony.webp"
+  },
+  {
+    "name": "Altın Safran & Mür",
+    "brand": "Orient Craft",
+    "gender_style": "unisex",
+    "top_notes": "İran Safranı, Kakule, Bergamot",
+    "heart_notes": "Mür Reçinesi, Tütsü, Türk Gülü",
+    "base_notes": "Altın Amber, Oud, Vanilya",
+    "floral_tags": "amber,baharatlı,odunsu",
+    "seasons": "sonbahar,kış",
+    "occasions": "gece,özel",
+    "skin_types": "kuru,karma",
+    "price_tier": "lüks",
+    "longevity_score": 5,
+    "sillage_score": 5,
+    "description": "Değerli safran ve mistik mür reçinesinin altın amberle harmanlandığı koleksiyon parçası.",
+    "image_url": "/assets/perfumes/golden-oud.webp"
+  },
+  {
+    "name": "Badem Sütü & Beyaz Misk",
+    "brand": "Nuage Atelier",
+    "gender_style": "kadın",
+    "top_notes": "Badem Sütü, Armut Çiçeği, Bergamot",
+    "heart_notes": "Heliotrop, İris, Yasemin",
+    "base_notes": "Beyaz Misk, Vanilya, Kaşmir Ağacı",
+    "floral_tags": "pudralı,vanilya,misk",
+    "seasons": "ilkbahar,sonbahar,kış",
+    "occasions": "günlük,ofis",
+    "skin_types": "kuru,karma",
+    "price_tier": "orta",
+    "longevity_score": 4,
+    "sillage_score": 3,
+    "description": "Yumuşacık badem sütü ve temiz misk dokusuyla sarıp sarmalayan ikinci ten kokusu.",
+    "image_url": "/assets/perfumes/almond-tonka.webp"
+  },
+  {
+    "name": "Okyanus & Sedir Muadil",
+    "brand": "Essence No.41",
+    "gender_style": "erkek",
+    "top_notes": "Deniz Esintisi, Limon, Greyfurt",
+    "heart_notes": "Biberiye, Lavanta, Su Notaları",
+    "base_notes": "Sedir Ağacı, Ambroxan, Misk",
+    "floral_tags": "deniz,odunsu,narenciye",
+    "seasons": "ilkbahar,yaz",
+    "occasions": "günlük,ofis",
+    "skin_types": "karma,yağlı",
+    "price_tier": "ekonomik",
+    "longevity_score": 4,
+    "sillage_score": 3,
+    "description": "Temiz okyanus esintisi ve ferah sedir yapısıyla yaz boyu kurtarıcı ekonomik alternatif.",
+    "image_url": "/assets/perfumes/bergamot-neroli.webp"
   }
 ]

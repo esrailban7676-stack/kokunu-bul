@@ -15,7 +15,7 @@
   <img src="https://img.shields.io/badge/SQLite-1E1E24?style=flat-square&logo=sqlite&logoColor=C59D5F" alt="SQLite" />
   <img src="https://img.shields.io/badge/HTML5%20%E2%80%A2%20CSS3%20%E2%80%A2%20JS-C59D5F?style=flat-square&logoColor=1E1E24" alt="Web Stack" />
   <img src="https://img.shields.io/badge/KVKK%20%E2%80%A2%20Security--First-A67E41?style=flat-square" alt="Security First" />
-  <img src="https://img.shields.io/badge/İlerleme-5%20%2F%209%20Faz-2E7D32?style=flat-square" alt="İlerleme" />
+  <img src="https://img.shields.io/badge/İlerleme-6%20%2F%209%20Faz-2E7D32?style=flat-square" alt="İlerleme" />
 </p>
 
 <br />
@@ -100,7 +100,7 @@ Tüm detaylar ve işaretleme kutuları [TODO.md](TODO.md) dosyasında takip edil
 | **03** | ✅ | Hafta 2 • Gün 7–10 | **Konum ve Parfümcüler** | KVKK konum onayı, Leaflet/OSM haritası, mesafe sıralaması, şehir yedeği | [Detay](fazlar/faz-3-konum-ve-parfumculer.md) |
 | **04** | ✅ | Hafta 2 • Gün 11–13 | **Yorumlar ve Topluluk** | Yıldız, kalıcılık/yayılım barları, cilt tipi filtresi, XSS/SQLi/spam koruması | [Detay](fazlar/faz-4-yorumlar-ve-topluluk.md) |
 | **05** | ✅ | Hafta 2–3 • Gün 14–15 | **Performans, Denetim ve Yayın** | Önbellek/GZip optimizasyonu, güvenlik kontrolü, 404/hata sayfaları, SEO ve yayın | [Detay](fazlar/faz-5-performans-test-ve-yayin.md) |
-| **06** | ◷ | Hafta 3 • Gün 16–17 | **Görseller, Katalog ve Nota Kaşifi** | Özgün `WebP` parfüm fotoğrafları, 40+ katalog, arama/filtre ve karşılaştırma | [Detay](fazlar/faz-6-gorseller-katalog-ve-kasif.md) |
+| **06** | ✅ | Hafta 3 • Gün 16–17 | **Görseller, Katalog ve Nota Kaşifi** | Özgün `WebP` parfüm fotoğrafları, 40+ katalog, arama/filtre ve karşılaştırma | [Detay](fazlar/faz-6-gorseller-katalog-ve-kasif.md) |
 | **07** | ◷ | Hafta 3 • Gün 18–19 | **Koku Kimliği, Katmanlama ve PWA** | Paylaşılabilir PNG kart, layering & muadil önerileri, Koku Gardırobu, PWA | [Detay](fazlar/faz-7-koku-kimligi-katmanlama-ve-pwa.md) |
 | **08** | ◷ | Hafta 3 • Gün 20 | **QR Koku Reçetesi ve Parfümcü Asistanı** | Yerel SVG QR, nota yoğunluk dağılımı (`%`), konsantrasyon ve mobil reçete ekranı | [Detay](fazlar/faz-8-qr-koku-recetesi-ve-parfumcu.md) |
 | **09** | ◷ | Hafta 3 • Gün 21 | **Çiçeksi Tasarım ve Koku Geçmişi** | Botanik/çiçeksi vitrin tasarımı ve kullanılan/beğenilen parfümlerle akıllı kalibrasyon | [Detay](fazlar/faz-9-ciceksi-tasarim-ve-koku-gecmisi.md) |
@@ -122,7 +122,7 @@ if (!(Test-Path .env)) { Copy-Item .env.example .env }; python -m pip install -r
 Tarayıcıda aç: **http://127.0.0.1:8000**
 
 ```bash
-# Tüm otomatik testleri çalıştır (Faz 1–5)
+# Tüm otomatik testleri çalıştır (Faz 1–6)
 python -m unittest discover -s backend/tests -v
 ```
 
@@ -158,8 +158,8 @@ kokunu-bul/
 ├── data/                  # Parfüm kataloğu (perfumes.json) ve örnek yorumlar (reviews_seed.json)
 ├── frontend/              # Modüler HTML5, parfümeri CSS sistemi ve Vanilla JS
 │   ├── assets/perfumes/   # Optimize edilmiş WebP parfüm görselleri
-│   ├── css/               # tokens, layout, styles, quiz, map, reviews
-│   └── js/                # api, main, quiz, results, stores, map, favorites, reviews-*
+│   ├── css/               # tokens, layout, styles, quiz, map, reviews, catalog
+│   └── js/                # api, main, quiz, results, catalog*, compare, stores, map, favorites, reviews-*
 ├── fazlar/                # Faz 01 – Faz 09 uygulama planları
 ├── .env.example           # Örnek ortam değişkenleri
 ├── TODO.md                # Ana görev kontrol listesi

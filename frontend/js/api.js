@@ -62,12 +62,32 @@ export function fetchHealth() {
   return requestJson("/api/health");
 }
 
-export function fetchPerfumes(limit = 6) {
+export function fetchPerfumes(options = 6) {
   const params = new URLSearchParams();
-  if (limit) {
-    params.set("limit", String(limit));
+  if (typeof options === "number") {
+    if (options > 0) params.set("limit", String(options));
+  } else if (options && typeof options === "object") {
+    const {
+      limit,
+      q,
+      season,
+      note,
+      genderStyle,
+      priceTier,
+      minRating,
+      sort,
+    } = options;
+    if (limit) params.set("limit", String(limit));
+    if (q && q.trim()) params.set("q", q.trim().slice(0, 80));
+    if (season) params.set("season", season);
+    if (note) params.set("note", note);
+    if (genderStyle) params.set("gender_style", genderStyle);
+    if (priceTier) params.set("price_tier", priceTier);
+    if (minRating) params.set("min_rating", String(minRating));
+    if (sort && sort !== "default") params.set("sort", sort);
   }
-  return requestJson(`/api/perfumes?${params.toString()}`);
+  const qs = params.toString();
+  return requestJson(qs ? `/api/perfumes?${qs}` : "/api/perfumes");
 }
 
 export function requestRecommendation(answers) {

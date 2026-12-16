@@ -18,19 +18,27 @@ def load_seed_reviews() -> List[Dict[str, Any]]:
 
 
 def seed_reviews() -> int:
-    """Seed realistic starter reviews once when the reviews table is empty."""
+    """Seed realistic starter reviews idempotently without duplicating existing entries."""
     with closing(get_connection()) as conn:
-        existing = conn.execute("SELECT COUNT(*) AS total FROM reviews;").fetchone()
-        if existing and int(existing["total"]) > 0:
-            return 0
-
         perfume_rows = conn.execute("SELECT id, name FROM perfumes;").fetchall()
         id_by_name = {row["name"]: row["id"] for row in perfume_rows}
+
+        existing_rows = conn.execute(
+            "SELECT perfume_id, author_name, created_at FROM reviews;"
+        ).fetchall()
+        existing_keys = {
+            (row["perfume_id"], row["author_name"], row["created_at"])
+            for row in existing_rows
+        }
 
         inserted = 0
         for item in load_seed_reviews():
             perfume_id = id_by_name.get(item["perfume_name"])
             if not perfume_id:
+                continue
+
+            key = (perfume_id, item["author_name"], item["created_at"])
+            if key in existing_keys:
                 continue
 
             conn.execute(
@@ -52,6 +60,7 @@ def seed_reviews() -> int:
                     item["created_at"],
                 ),
             )
+            existing_keys.add(key)
             inserted += 1
 
         conn.commit()

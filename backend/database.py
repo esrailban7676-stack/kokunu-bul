@@ -6,8 +6,10 @@ from typing import Any, Dict, List, Optional
 
 try:
     from backend.cache import perfume_cache
+    from backend.catalog_query import build_perfumes_query, tr_lower
 except ImportError:
     from cache import perfume_cache
+    from catalog_query import build_perfumes_query, tr_lower
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -38,6 +40,7 @@ def get_connection() -> sqlite3.Connection:
     conn = sqlite3.connect(resolve_db_path())
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON;")
+    conn.create_function("TR_LOWER", 1, tr_lower)
     return conn
 
 
@@ -152,48 +155,40 @@ def list_perfumes(
     limit: Optional[int] = None,
     gender_style: Optional[str] = None,
     price_tier: Optional[str] = None,
+    q: Optional[str] = None,
+    season: Optional[str] = None,
+    note: Optional[str] = None,
+    min_rating: Optional[float] = None,
+    sort: str = "default",
 ) -> List[Dict[str, Any]]:
-    """List perfumes with dynamic review averages using cache and parameterized SQL."""
-    cache_key = (str(resolve_db_path()), limit, gender_style, price_tier)
+    """List perfumes with search, filters, sorting, cache, and parameterized SQL."""
+    normalized_q = q.strip() if isinstance(q, str) and q.strip() else None
+    normalized_note = note.strip() if isinstance(note, str) and note.strip() else None
+    cache_key = (
+        str(resolve_db_path()),
+        limit,
+        gender_style,
+        price_tier,
+        normalized_q,
+        season,
+        normalized_note,
+        min_rating,
+        sort,
+    )
     cached = perfume_cache.get(cache_key)
     if cached is not None:
         return cached
 
-    query = """
-        SELECT
-            p.*,
-            COALESCE(r.review_count, 0) AS review_count,
-            COALESCE(r.average_rating, 0.0) AS average_rating,
-            COALESCE(r.average_longevity, 0.0) AS average_longevity,
-            COALESCE(r.average_sillage, 0.0) AS average_sillage
-        FROM perfumes p
-        LEFT JOIN (
-            SELECT
-                perfume_id,
-                COUNT(*) AS review_count,
-                AVG(rating) AS average_rating,
-                AVG(longevity_rating) AS average_longevity,
-                AVG(sillage_rating) AS average_sillage
-            FROM reviews
-            GROUP BY perfume_id
-        ) r ON r.perfume_id = p.id
-        WHERE 1 = 1
-    """
-    params: List[Any] = []
-
-    if gender_style:
-        query += " AND p.gender_style = ?"
-        params.append(gender_style)
-
-    if price_tier:
-        query += " AND p.price_tier = ?"
-        params.append(price_tier)
-
-    query += " ORDER BY p.id ASC"
-
-    if limit is not None:
-        query += " LIMIT ?"
-        params.append(limit)
+    query, params = build_perfumes_query(
+        limit=limit,
+        gender_style=gender_style,
+        price_tier=price_tier,
+        q=normalized_q,
+        season=season,
+        note=normalized_note,
+        min_rating=min_rating,
+        sort=sort,
+    )
 
     with closing(get_connection()) as conn:
         rows = conn.execute(query, params).fetchall()

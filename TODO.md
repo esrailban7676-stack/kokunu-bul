@@ -71,10 +71,10 @@ Detay: `fazlar/faz-5-performans-test-ve-yayin.md`
 ## Faz 6: Kapsamlı Parfüm Görselleri, Zengin Katalog ve Nota Kaşifi (Hafta 3 | Gün 16–17)
 Detay: `fazlar/faz-6-gorseller-katalog-ve-kasif.md`
 
-- [ ] 16–24+ özgün, optimize edilmiş `WebP` parfüm şişesi ve nota atmosfer fotoğrafı
-- [ ] Parfüm kataloğunun 40+ parfüme genişletilmesi ve örnek yorumların zenginleştirilmesi
-- [ ] Katalog & Nota Kaşifi sayfası (`catalog.html`): 300ms debounce'lu arama, nota/mevsim/tarz/bütçe/puan filtresi
-- [ ] Yan yana parfüm karşılaştırma (2–3 parfümde nota piramidi, kalıcılık, yayılım ve puan kıyaslama)
+- [x] 16–24+ özgün, optimize edilmiş `WebP` parfüm şişesi ve nota atmosfer fotoğrafı
+- [x] Parfüm kataloğunun 40+ parfüme genişletilmesi ve örnek yorumların zenginleştirilmesi
+- [x] Katalog & Nota Kaşifi sayfası (`catalog.html`): 300ms debounce'lu arama, nota/mevsim/tarz/bütçe/puan filtresi
+- [x] Yan yana parfüm karşılaştırma (2–3 parfümde nota piramidi, kalıcılık, yayılım ve puan kıyaslama)
 
 ---
 

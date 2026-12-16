@@ -1,4 +1,5 @@
 import { fetchHealth, fetchPerfumes } from "./api.js";
+import { applyImageFallback } from "./image-fallback.js";
 import { openReviewsModal } from "./reviews-modal.js";
 import { formatRatingText } from "./reviews-render.js";
 import { initShell, showToast } from "./ui-shell.js";
@@ -30,6 +31,7 @@ function createPerfumeCard(perfume) {
   img.decoding = "async";
   img.width = 480;
   img.height = 360;
+  applyImageFallback(img, perfume);
 
   const meta = document.createElement("div");
   meta.className = "perfume-meta";
@@ -67,8 +69,8 @@ function createPerfumeCard(perfume) {
   const reviewBtn = document.createElement("button");
   reviewBtn.type = "button";
   reviewBtn.className = "btn btn-secondary btn-sm";
-  reviewBtn.textContent = "Yorumlar";
-  reviewBtn.setAttribute("aria-label", `${perfume.name} yorumlarını aç`);
+  reviewBtn.textContent = "Detay & Yorumlar";
+  reviewBtn.setAttribute("aria-label", `${perfume.name} detaylarını ve yorumlarını aç`);
   reviewBtn.addEventListener("click", () => {
     openReviewsModal(perfume, { onNotify: showToast });
   });
