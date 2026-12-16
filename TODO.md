@@ -43,7 +43,7 @@ Detay: `fazlar/faz-3-konum-ve-parfumculer.md`
 
 ---
 
-## Faz 4: Kullanıcı Yorumları, Puanlama ve Güvenlik (Hafta 2–3 | Gün 12–16)
+## Faz 4: Kullanıcı Yorumları, Puanlama ve Güvenlik (Hafta 2 | Gün 12–14)
 Detay: `fazlar/faz-4-yorumlar-ve-topluluk.md`
 
 - [x] Parfüm bazlı yorum ve puanlama veritabanı tablosu (`reviews`)
@@ -55,7 +55,7 @@ Detay: `fazlar/faz-4-yorumlar-ve-topluluk.md`
 
 ---
 
-## Faz 5: Performans, Güvenlik Denetimi ve Yayın (Hafta 3 | Gün 17–21)
+## Faz 5: Performans, Güvenlik Denetimi ve İlk Yayın (Hafta 3 | Gün 15–16)
 Detay: `fazlar/faz-5-performans-test-ve-yayin.md`
 
 - [ ] Görsel optimizasyonu (`WebP`, `loading="lazy"`) ve CSS/JS küçültme
@@ -65,3 +65,24 @@ Detay: `fazlar/faz-5-performans-test-ve-yayin.md`
 - [ ] Lighthouse hız/erişilebilirlik/SEO ölçümü (Hedef: Performance ≥ 85)
 - [ ] Temel SEO meta etiketleri ve OpenGraph paylaşım kartı
 - [ ] Canlıya alma (Deploy: Render / Railway / Vercel) ve son kontrol
+
+---
+
+## Faz 6: Kapsamlı Parfüm Görselleri, Zengin Katalog ve Nota Kaşifi (Hafta 3 | Gün 17–19)
+Detay: `fazlar/faz-6-gorseller-katalog-ve-kasif.md`
+
+- [ ] 16–24+ özgün, optimize edilmiş `WebP` parfüm şişesi ve nota atmosfer fotoğrafı
+- [ ] Parfüm kataloğunun 40+ parfüme genişletilmesi ve örnek yorumların zenginleştirilmesi
+- [ ] Katalog & Nota Kaşifi sayfası (`catalog.html`): 300ms debounce'lu arama, nota/mevsim/tarz/bütçe/puan filtresi
+- [ ] Yan yana parfüm karşılaştırma (2–3 parfümde nota piramidi, kalıcılık, yayılım ve puan kıyaslama)
+
+---
+
+## Faz 7: Paylaşılabilir Koku Kimliği Kartı, Katmanlama ve PWA (Hafta 3 | Gün 20–21)
+Detay: `fazlar/faz-7-koku-kimligi-katmanlama-ve-pwa.md`
+
+- [ ] Kişiye özel Koku Arketipi ve görsel **Paylaşılabilir Koku Kimliği Kartı**
+- [ ] Tek tıkla PNG kart indirme (Hikaye/Kare) ve paylaşım / bağlantı kopyalama
+- [ ] Koku Katmanlama (Layering) ve "Bunu Sevdiysen Şunu Dene" (benzer/muadil) öneri motoru
+- [ ] Koku Gardırobum (Günlük/Gece/Yaz/Kış rafları) ve tarayıcıda son test sonucu hatırlama
+- [ ] PWA desteği (`manifest.json`, Service Worker ile çevrimdışı favori/son öneri) ve final yayın kontrolü
