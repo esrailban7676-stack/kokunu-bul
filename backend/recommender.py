@@ -1,6 +1,11 @@
-from typing import Any, Dict, List, Literal, Tuple
+from typing import Any, Dict, List, Literal, Optional, Tuple
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field, field_validator
+
+try:
+    from backend.taste_profile import MAX_HISTORY_IDS, compute_history_weights, validate_id_list
+except ImportError:
+    from taste_profile import MAX_HISTORY_IDS, compute_history_weights, validate_id_list
 
 ScentFamily = Literal["gül", "yasemin", "lavanta", "vanilya", "narenciye", "odunsu"]
 SeasonChoice = Literal["ilkbahar", "yaz", "sonbahar", "kış"]
@@ -44,6 +49,14 @@ class QuizAnswers(BaseModel):
     intensity: IntensityChoice
     skin_type: SkinTypeChoice
     budget: BudgetChoice
+    loved_perfume_ids: List[int] = Field(default_factory=list, max_length=MAX_HISTORY_IDS)
+    liked_perfume_ids: List[int] = Field(default_factory=list, max_length=MAX_HISTORY_IDS)
+    disliked_perfume_ids: List[int] = Field(default_factory=list, max_length=MAX_HISTORY_IDS)
+
+    @field_validator("loved_perfume_ids", "liked_perfume_ids", "disliked_perfume_ids")
+    @classmethod
+    def _check_history_ids(cls, values: List[int]) -> List[int]:
+        return validate_id_list(values)
 
 
 def _score_scent(tags: List[str], family: ScentFamily) -> Tuple[float, bool]:
@@ -140,7 +153,11 @@ def _build_reason(
     return f"Bu parfüm {joined}."
 
 
-def score_perfume(perfume: Dict[str, Any], answers: QuizAnswers) -> Dict[str, Any]:
+def score_perfume(
+    perfume: Dict[str, Any],
+    answers: QuizAnswers,
+    history_weights: Optional[Dict[str, Any]] = None,
+) -> Dict[str, Any]:
     scent_pts, scent_hit = _score_scent(perfume["floral_tags"], answers.scent_family)
     season_pts, season_hit = _score_season(perfume["seasons"], answers.season)
     occ_int_pts, occ_hit = _score_occasion_and_intensity(
@@ -149,7 +166,15 @@ def score_perfume(perfume: Dict[str, Any], answers: QuizAnswers) -> Dict[str, An
     skin_pts = _score_skin(perfume, answers.skin_type)
     budget_pts = _score_budget(perfume["price_tier"], answers.budget)
 
-    total = round(min(99.0, max(45.0, scent_pts + season_pts + occ_int_pts + skin_pts + budget_pts)))
+    history_delta = 0.0
+    if history_weights:
+        tag_weights = history_weights["tag_weights"]
+        history_delta = sum(tag_weights.get(t, 0.0) for t in perfume.get("floral_tags", [])) * 2.5
+        history_delta = max(-14.0, min(12.0, history_delta))
+
+    total = round(
+        min(99.0, max(45.0, scent_pts + season_pts + occ_int_pts + skin_pts + budget_pts + history_delta))
+    )
     return {
         **perfume,
         "match_score": int(total),
@@ -159,7 +184,21 @@ def score_perfume(perfume: Dict[str, Any], answers: QuizAnswers) -> Dict[str, An
 
 def recommend_perfumes(perfumes: List[Dict[str, Any]], answers: QuizAnswers) -> Dict[str, Any]:
     """Rank perfumes by weighted match score and return primary, 2 alternatives, and a dupe option."""
-    scored = [score_perfume(item, answers) for item in perfumes]
+    history_weights = None
+    if answers.loved_perfume_ids or answers.liked_perfume_ids or answers.disliked_perfume_ids:
+        history_weights = compute_history_weights(
+            perfumes,
+            answers.loved_perfume_ids,
+            answers.liked_perfume_ids,
+            answers.disliked_perfume_ids,
+        )
+
+    excluded_ids = history_weights["used_ids"] if history_weights else set()
+    pool = [item for item in perfumes if item["id"] not in excluded_ids]
+    if len(pool) < 3:
+        pool = perfumes
+
+    scored = [score_perfume(item, answers, history_weights) for item in pool]
     scored.sort(
         key=lambda item: (item["match_score"], item["longevity_score"], -item["id"]),
         reverse=True,

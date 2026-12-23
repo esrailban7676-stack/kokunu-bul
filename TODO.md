@@ -103,8 +103,8 @@ Detay: `fazlar/faz-8-qr-koku-recetesi-ve-parfumcu.md`
 ## Faz 9: Çiçeksi Lüks Karşılama Tasarımı ve Koku Geçmişi (Hafta 3 | Gün 21)
 Detay: `fazlar/faz-9-ciceksi-tasarim-ve-koku-gecmisi.md`
 
-- [ ] Çiçeksi ve botanik editöryal karşılama (Isparta gülü, yasemin, lavanta SVG dokuları, gül-pudra vurgular, `prefers-reduced-motion` uyumlu zarif hareketler)
-- [ ] Girişte **"Daha Önce Hangi Parfümleri Kullandın?"** seçici (`♥ Bayıldım`, `👍 Beğendim`, `✕ Bana Uymadı`)
-- [ ] Koku geçmişine göre öneri motoru kalibrasyonu (beğenilen notalara artı, beğenilmeyenlere eksi puan, kullanılanları tekrar önermeme)
-- [ ] Ana sayfada anlık kişiselleştirilmiş "Beğendiklerine Göre Keşifler" şeridi ve LocalStorage tabanlı KVKK dostu saklama
-- [ ] Girdi doğrulama, XSS/SQLi kontrolü ve Faz 1–9 uçtan uca test doğrulaması
+- [x] Çiçeksi ve botanik editöryal karşılama (Isparta gülü, yasemin, lavanta SVG dokuları, gül-pudra vurgular, `prefers-reduced-motion` uyumlu zarif hareketler)
+- [x] Girişte **"Daha Önce Hangi Parfümleri Kullandın?"** seçici (`♥ Bayıldım`, `👍 Beğendim`, `✕ Bana Uymadı`)
+- [x] Koku geçmişine göre öneri motoru kalibrasyonu (beğenilen notalara artı, beğenilmeyenlere eksi puan, kullanılanları tekrar önermeme)
+- [x] Ana sayfada anlık kişiselleştirilmiş "Beğendiklerine Göre Keşifler" şeridi ve LocalStorage tabanlı KVKK dostu saklama
+- [x] Girdi doğrulama, XSS/SQLi kontrolü ve Faz 1–9 uçtan uca test doğrulaması

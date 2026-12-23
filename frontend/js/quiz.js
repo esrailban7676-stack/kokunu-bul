@@ -3,6 +3,7 @@ import { QUIZ_STEPS } from "./quiz-data.js";
 import { renderRecommendations } from "./results.js";
 import { openReviewsModal } from "./reviews-modal.js";
 import { renderScentIdentityCard } from "./scent-card.js";
+import { getHistoryPayload } from "./scent-history.js";
 import { initShell, showToast } from "./ui-shell.js";
 
 const LAST_QUIZ_KEY = "kokunu_bul_last_quiz_v1";
@@ -132,7 +133,12 @@ async function submitQuiz() {
   resultsContainer.appendChild(loading);
 
   try {
-    const data = await requestRecommendation(answers);
+    const history = getHistoryPayload();
+    const payload = {
+      ...answers,
+      ...history,
+    };
+    const data = await requestRecommendation(payload);
     saveLastResult(data);
     displayResults(data);
   } catch (error) {

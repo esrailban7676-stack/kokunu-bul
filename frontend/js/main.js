@@ -3,6 +3,7 @@ import { applyImageFallback } from "./image-fallback.js";
 import { openQrRecipeModal } from "./qr-modal.js";
 import { openReviewsModal } from "./reviews-modal.js";
 import { formatRatingText } from "./reviews-render.js";
+import { initTasteOnboarding } from "./taste-onboarding.js";
 import { initShell, showToast } from "./ui-shell.js";
 
 const perfumeGrid = document.getElementById("perfumeGrid");
@@ -151,3 +152,4 @@ initShell({
 });
 loadHealthStatus();
 loadCatalogPreview();
+initTasteOnboarding();

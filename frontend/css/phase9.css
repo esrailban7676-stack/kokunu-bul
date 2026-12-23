@@ -1,0 +1,233 @@
+/* Phase 9: Floral Luxury Hero & Scent History Onboarding */
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(circle at 88% 14%, var(--bg-rose-soft) 0%, transparent 48%),
+    radial-gradient(circle at 12% 82%, rgba(197, 157, 95, 0.11) 0%, transparent 42%);
+}
+
+.floral-ornament {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.72;
+  will-change: transform;
+}
+
+.floral-ornament--top-right {
+  top: -18px;
+  right: -24px;
+  width: clamp(190px, 26vw, 310px);
+  color: var(--accent-rose);
+}
+
+.floral-ornament--bottom-left {
+  bottom: -24px;
+  left: -20px;
+  width: clamp(160px, 22vw, 250px);
+  color: var(--accent-gold);
+  opacity: 0.52;
+}
+
+.hero-grid {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-card-stage {
+  position: relative;
+}
+
+.floral-float-tag {
+  position: absolute;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.42rem 0.78rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(217, 167, 160, 0.55);
+  box-shadow: 0 8px 20px rgba(30, 30, 36, 0.08);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent-rose-dark);
+  backdrop-filter: blur(6px);
+  animation: petalFloat 6s ease-in-out infinite;
+}
+
+.floral-float-tag--rose { top: 14px; left: -12px; }
+.floral-float-tag--jasmine { top: 44%; right: -10px; animation-delay: 1.5s; }
+.floral-float-tag--amber { bottom: 76px; left: 14px; animation-delay: 3s; color: var(--accent-gold-dark); }
+
+@keyframes petalFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+.taste-section {
+  padding: 2.5rem 0;
+  background: linear-gradient(180deg, var(--bg-rose-soft) 0%, var(--bg-ivory) 100%);
+  border-top: 1px solid rgba(217, 167, 160, 0.35);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.taste-shell {
+  background: var(--bg-surface);
+  border: 1px solid rgba(217, 167, 160, 0.45);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-card);
+}
+
+.taste-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.15rem;
+}
+
+.taste-head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.taste-search-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.taste-search-input {
+  flex: 1 1 240px;
+  padding: 0.68rem 0.95rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--bg-ivory);
+  color: var(--text-primary);
+  font: inherit;
+}
+
+.taste-stats-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  background: var(--bg-rose-soft);
+  color: var(--accent-rose-dark);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.taste-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 0.75rem;
+}
+
+.taste-item-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.85rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-ivory);
+  transition: transform var(--transition), border-color var(--transition);
+}
+
+.taste-item-card.has-reaction {
+  border-color: var(--accent-rose);
+  background: var(--bg-rose-soft);
+}
+
+.taste-item-brand { font-size: 0.75rem; color: var(--text-muted); }
+.taste-item-name { font-weight: 700; font-size: 0.95rem; margin: 0.1rem 0; }
+.taste-item-notes { font-size: 0.78rem; color: var(--text-muted); }
+
+.reaction-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.reaction-btn {
+  flex: 1 1 auto;
+  padding: 0.36rem 0.5rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 0.76rem;
+  font-weight: 600;
+  transition: background var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.reaction-btn.is-active[data-reaction="loved"] {
+  background: var(--accent-rose-dark);
+  color: #fff;
+  border-color: var(--accent-rose-dark);
+}
+
+.reaction-btn.is-active[data-reaction="liked"] {
+  background: var(--accent-gold-dark);
+  color: #fff;
+  border-color: var(--accent-gold-dark);
+}
+
+.reaction-btn.is-active[data-reaction="disliked"] {
+  background: var(--text-primary);
+  color: #fff;
+  border-color: var(--text-primary);
+}
+
+.taste-discoveries {
+  margin-top: 1.35rem;
+  padding-top: 1.2rem;
+  border-top: 1px dashed rgba(197, 157, 95, 0.45);
+}
+
+.taste-discoveries-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.9rem;
+  margin-top: 0.8rem;
+}
+
+.taste-discovery-card {
+  padding: 0.95rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-ivory);
+  border: 1px solid rgba(197, 157, 95, 0.38);
+}
+
+.taste-match-badge {
+  display: inline-block;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: var(--accent-gold-soft);
+  color: var(--accent-gold-dark);
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+@media (max-width: 640px) {
+  .floral-float-tag { display: none; }
+  .taste-shell { padding: 1.1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floral-float-tag,
+  .floral-ornament,
+  .taste-item-card,
+  .reaction-btn {
+    animation: none !important;
+    transition: none !important;
+  }
+}

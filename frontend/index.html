@@ -29,6 +29,7 @@
   <link rel="stylesheet" href="/css/reviews.css">
   <link rel="stylesheet" href="/css/phase7.css">
   <link rel="stylesheet" href="/css/phase8.css">
+  <link rel="stylesheet" href="/css/phase9.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">İçeriğe geç</a>
@@ -64,6 +65,21 @@
 
   <main id="main-content">
     <section id="top" class="hero">
+      <svg class="floral-ornament floral-ornament--top-right" viewBox="0 0 240 240" fill="none" aria-hidden="true">
+        <circle cx="170" cy="65" r="52" fill="currentColor" fill-opacity="0.16"/>
+        <path d="M165 28c14 14 16 38 4 54-12 16-36 20-52 8 10-16 14-34 8-52 14-8 28-12 40-10z" stroke="currentColor" stroke-width="1.6"/>
+        <path d="M132 108c18-12 42-8 56 8-16 18-42 22-62 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M196 112c-8 24-26 44-50 54M178 142c12 4 22 14 26 26" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        <circle cx="108" cy="54" r="6" stroke="currentColor" stroke-width="1.3"/>
+        <circle cx="94" cy="70" r="4" fill="currentColor" fill-opacity="0.35"/>
+      </svg>
+
+      <svg class="floral-ornament floral-ornament--bottom-left" viewBox="0 0 220 220" fill="none" aria-hidden="true">
+        <path d="M24 196c24-38 56-68 96-88M52 152c-12-18-10-40 4-54 14 14 18 36 8 54" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M84 134c14-14 36-16 52-4-12 18-32 24-52 16" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        <circle cx="132" cy="96" r="14" stroke="currentColor" stroke-width="1.3" stroke-dasharray="3 3"/>
+      </svg>
+
       <div class="container hero-grid">
         <div>
           <span class="eyebrow">Kişisel Parfümeri Rehberi</span>
@@ -97,24 +113,71 @@
           </div>
         </div>
 
-        <aside class="hero-card" aria-label="Öne çıkan imza koku">
-          <img
-            class="hero-card-img"
-            src="/assets/perfumes/amber-gold.webp"
-            alt="Altın amber tonlarında parfüm şişesi görseli"
-            width="640"
-            height="480"
-            decoding="async"
-            fetchpriority="high"
-          >
-          <div class="hero-card-caption">
-            <div>
-              <strong>İmza Koku Eşleşmesi</strong>
-              <p class="perfume-desc">Nota piramidi, kalıcılık ve cilt uyumu birlikte değerlendirilir.</p>
+        <div class="hero-card-stage">
+          <span class="floral-float-tag floral-float-tag--rose" aria-hidden="true">🌹 Isparta Gülü</span>
+          <span class="floral-float-tag floral-float-tag--jasmine" aria-hidden="true">🤍 Gece Yasemini</span>
+          <span class="floral-float-tag floral-float-tag--amber" aria-hidden="true">✨ Sıcak Amber</span>
+
+          <aside class="hero-card" aria-label="Öne çıkan imza koku">
+            <img
+              class="hero-card-img"
+              src="/assets/perfumes/amber-gold.webp"
+              alt="Altın amber tonlarında parfüm şişesi görseli"
+              width="640"
+              height="480"
+              decoding="async"
+              fetchpriority="high"
+            >
+            <div class="hero-card-caption">
+              <div>
+                <strong>İmza Koku Eşleşmesi</strong>
+                <p class="perfume-desc">Nota piramidi, kalıcılık ve cilt uyumu birlikte değerlendirilir.</p>
+              </div>
+              <span class="tag-pill">EDP</span>
             </div>
-            <span class="tag-pill">EDP</span>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="tasteOnboardingSection" class="taste-section" aria-labelledby="taste-title">
+      <div class="container">
+        <div class="taste-shell">
+          <div class="taste-head">
+            <div>
+              <span class="eyebrow">Koku Geçmişinle Başla</span>
+              <h2 id="taste-title" class="section-title">Daha Önce Hangi Parfümleri Kullandın?</h2>
+              <p class="section-desc">
+                Sevdiğin ve sana ağır gelen parfümleri işaretle; öneri motorumuz hem burada hem testte zevkine göre kalibre edilsin. Tarayıcında saklanır, sunucuda tutulmaz.
+              </p>
+            </div>
+            <div class="taste-head-actions">
+              <span id="tasteStatsPill" class="taste-stats-pill">Henüz parfüm seçilmedi</span>
+              <button id="tasteResetBtn" type="button" class="btn btn-secondary btn-sm">Sıfırla</button>
+              <button id="tasteToggleBtn" type="button" class="btn btn-secondary btn-sm" aria-expanded="true">Geç / Gizle</button>
+            </div>
           </div>
-        </aside>
+
+          <div id="tasteBodyWrap">
+            <div class="taste-search-row">
+              <input
+                id="tasteSearchInput"
+                class="taste-search-input"
+                type="search"
+                maxlength="80"
+                placeholder="Parfüm, marka veya nota ara (ör. gül, vanilya, oud)..."
+                aria-label="Koku geçmişi için parfüm ara"
+              >
+            </div>
+            <div id="tastePickerGrid" class="taste-picker-grid" aria-live="polite"></div>
+
+            <div id="tasteDiscoveriesWrap" class="taste-discoveries is-hidden">
+              <h3>Beğendiklerine Göre Sana Özel 3 Yeni Keşif</h3>
+              <p id="tasteDiscoveriesSummary" class="section-desc"></p>
+              <div id="tasteDiscoveriesGrid" class="taste-discoveries-grid"></div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 

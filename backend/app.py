@@ -20,6 +20,7 @@ try:
     from backend.qr import generate_qr_svg
     from backend.recipe import build_perfume_recipe
     from backend.recommender import QuizAnswers, recommend_perfumes
+    from backend.taste_profile import TasteProfileRequest, build_taste_profile
     from backend.reviews import (
         ReviewCreate,
         create_perfume_review,
@@ -42,6 +43,7 @@ except ImportError:
     from qr import generate_qr_svg
     from recipe import build_perfume_recipe
     from recommender import QuizAnswers, recommend_perfumes
+    from taste_profile import TasteProfileRequest, build_taste_profile
     from reviews import (
         ReviewCreate,
         create_perfume_review,
@@ -137,6 +139,13 @@ def recommend_scents(answers: QuizAnswers) -> dict:
     """Calculate personalized perfume recommendations from validated quiz answers."""
     catalog = list_perfumes()
     return recommend_perfumes(catalog, answers)
+
+
+@app.post("/api/taste-profile", dependencies=[Depends(api_rate_limiter)])
+def calculate_taste_profile(payload: TasteProfileRequest) -> dict:
+    """Calibrate new perfume discoveries from user's past liked/disliked perfumes."""
+    catalog = list_perfumes()
+    return build_taste_profile(catalog, payload)
 
 
 @app.get("/api/perfumes/{perfume_id}/pairings", dependencies=[Depends(api_rate_limiter)])

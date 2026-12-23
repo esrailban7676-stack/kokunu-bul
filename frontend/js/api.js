@@ -98,6 +98,14 @@ export function requestRecommendation(answers) {
   });
 }
 
+export function requestTasteProfile(payload) {
+  return requestJson("/api/taste-profile", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+}
+
 export function fetchNearbyShops(lat, lng, radius = 5000) {
   const params = new URLSearchParams({
     lat: String(lat),

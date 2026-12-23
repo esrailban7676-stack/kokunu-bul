@@ -7,6 +7,9 @@
   --accent-gold: #C59D5F;
   --accent-gold-dark: #8A6329;
   --accent-gold-soft: rgba(197, 157, 95, 0.14);
+  --accent-rose: #D9A7A0;
+  --accent-rose-dark: #8F4F48;
+  --bg-rose-soft: #F6ECEA;
   --border-subtle: rgba(30, 30, 36, 0.09);
   --shadow-card: 0 10px 30px rgba(30, 30, 36, 0.06);
   --shadow-hover: 0 18px 36px rgba(30, 30, 36, 0.1);
