@@ -1,0 +1,233 @@
+/* Phase 8: QR Perfumer Recipe & Note Intensity Bars */
+
+.qr-modal {
+  max-width: 520px;
+}
+
+.qr-perfume-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.qr-perfume-head h3 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.recipe-conc-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: rgba(197, 157, 95, 0.16);
+  color: #8b6930;
+  border: 1px solid rgba(197, 157, 95, 0.45);
+  white-space: nowrap;
+}
+
+.qr-code-box {
+  display: flex;
+  justify-content: center;
+  padding: 1rem;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  margin-bottom: 0.85rem;
+}
+
+.qr-code-box svg {
+  max-width: 220px;
+  height: auto;
+  display: block;
+}
+
+.qr-scan-hint {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  text-align: center;
+  margin: 0 0 1rem;
+}
+
+.qr-mini-summary {
+  background: var(--bg-soft, #f3efe8);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 0.9rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.qr-mini-summary h4 {
+  margin: 0 0 0.65rem;
+  font-size: 0.92rem;
+}
+
+.note-pct-bars {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.note-pct-row {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.note-pct-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  color: var(--text);
+}
+
+.note-pct-track {
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(30, 30, 36, 0.1);
+  overflow: hidden;
+}
+
+.note-pct-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+
+.note-pct-fill.is-top {
+  background: #d8ad64;
+}
+
+.note-pct-fill.is-heart {
+  background: #b56c6e;
+}
+
+.note-pct-fill.is-base {
+  background: #4e423d;
+}
+
+.qr-modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  justify-content: center;
+}
+
+/* Mobile-first recipe.html */
+.recipe-shell {
+  padding: 1.5rem 0 3rem;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.recipe-card {
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg, 18px);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-sm);
+  display: grid;
+  gap: 1.15rem;
+}
+
+.recipe-hero {
+  display: grid;
+  grid-template-columns: 92px 1fr;
+  gap: 1rem;
+  align-items: center;
+}
+
+.recipe-hero img {
+  width: 92px;
+  height: 92px;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+}
+
+.recipe-brand {
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.recipe-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.2rem 0 0.35rem;
+}
+
+.recipe-title-row h1 {
+  margin: 0;
+  font-size: clamp(1.3rem, 3.8vw, 1.75rem);
+}
+
+.recipe-advice-box {
+  background: rgba(197, 157, 95, 0.12);
+  border-left: 4px solid var(--accent, #c59d5f);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  padding: 0.85rem 1rem;
+  font-size: 0.92rem;
+}
+
+.recipe-advice-box strong {
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.recipe-alt-grid {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 640px) {
+  .recipe-alt-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.recipe-alt-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 0.85rem;
+  background: var(--bg-soft, #faf8f5);
+  display: grid;
+  gap: 0.35rem;
+  text-decoration: none;
+  color: inherit;
+}
+
+.recipe-alt-card:hover {
+  border-color: var(--accent, #c59d5f);
+}
+
+.recipe-alt-brand {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.recipe-alt-name {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.recipe-alt-reason {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.recipe-review-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--border);
+}

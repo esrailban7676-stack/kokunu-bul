@@ -133,3 +133,13 @@ export function submitPerfumeReview(perfumeId, payload) {
 export function fetchPerfumePairings(perfumeId) {
   return requestJson(`/api/perfumes/${encodeURIComponent(perfumeId)}/pairings`);
 }
+
+export function fetchPerfumeRecipe(perfumeId, { skin = "", intensity = "" } = {}) {
+  const params = new URLSearchParams();
+  if (skin) params.set("skin", skin);
+  if (intensity) params.set("intensity", intensity);
+  const qs = params.toString();
+  return requestJson(
+    `/api/perfumes/${encodeURIComponent(perfumeId)}/recipe${qs ? `?${qs}` : ""}`
+  );
+}

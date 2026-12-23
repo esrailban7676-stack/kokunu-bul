@@ -64,12 +64,29 @@ def init_db() -> None:
                 price_tier TEXT NOT NULL,
                 longevity_score INTEGER NOT NULL CHECK (longevity_score BETWEEN 1 AND 5),
                 sillage_score INTEGER NOT NULL CHECK (sillage_score BETWEEN 1 AND 5),
+                top_pct INTEGER NOT NULL DEFAULT 25 CHECK (top_pct BETWEEN 5 AND 80),
+                heart_pct INTEGER NOT NULL DEFAULT 40 CHECK (heart_pct BETWEEN 5 AND 80),
+                base_pct INTEGER NOT NULL DEFAULT 35 CHECK (base_pct BETWEEN 5 AND 80),
+                concentration TEXT NOT NULL DEFAULT 'EDP' CHECK (concentration IN ('EDT', 'EDP', 'Extrait')),
                 description TEXT NOT NULL,
                 image_url TEXT NOT NULL,
                 UNIQUE (name, brand)
             );
             """
         )
+        existing_cols = {
+            row["name"]
+            for row in conn.execute("PRAGMA table_info(perfumes);").fetchall()
+        }
+        migrations = {
+            "top_pct": "ALTER TABLE perfumes ADD COLUMN top_pct INTEGER NOT NULL DEFAULT 25;",
+            "heart_pct": "ALTER TABLE perfumes ADD COLUMN heart_pct INTEGER NOT NULL DEFAULT 40;",
+            "base_pct": "ALTER TABLE perfumes ADD COLUMN base_pct INTEGER NOT NULL DEFAULT 35;",
+            "concentration": "ALTER TABLE perfumes ADD COLUMN concentration TEXT NOT NULL DEFAULT 'EDP';",
+        }
+        for col_name, alter_sql in migrations.items():
+            if col_name not in existing_cols:
+                conn.execute(alter_sql)
         conn.execute(
             "CREATE INDEX IF NOT EXISTS idx_perfumes_gender_style ON perfumes(gender_style);"
         )
@@ -127,6 +144,10 @@ def _row_to_perfume(row: sqlite3.Row) -> Dict[str, Any]:
         "price_tier": row["price_tier"],
         "longevity_score": row["longevity_score"],
         "sillage_score": row["sillage_score"],
+        "top_pct": int(row["top_pct"]) if "top_pct" in keys and row["top_pct"] is not None else 25,
+        "heart_pct": int(row["heart_pct"]) if "heart_pct" in keys and row["heart_pct"] is not None else 40,
+        "base_pct": int(row["base_pct"]) if "base_pct" in keys and row["base_pct"] is not None else 35,
+        "concentration": row["concentration"] if "concentration" in keys and row["concentration"] else "EDP",
         "description": row["description"],
         "image_url": row["image_url"],
         "review_count": int(row["review_count"]) if "review_count" in keys else 0,

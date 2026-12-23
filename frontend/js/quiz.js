@@ -91,6 +91,8 @@ function displayResults(data) {
   quizSection.classList.add("is-hidden");
   resultsSection.classList.remove("is-hidden");
   renderRecommendations(resultsContainer, data, {
+    skinType: answers.skin_type || "",
+    onNotify: showToast,
     onTryNearby: (p) => {
       const query = encodeURIComponent(`${p.brand} ${p.name}`);
       window.location.href = `/stores.html?perfume=${query}`;

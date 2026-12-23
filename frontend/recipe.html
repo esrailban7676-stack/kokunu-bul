@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Parfümcü Asistanı — Nota yoğunluk dağılımı, esans konsantrasyonu ve en yakın alternatiflerle mobil QR koku reçetesi.">
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#FAF8F5">
+  <title>Parfümcü Reçetesi — Kokunu Bul</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" href="/assets/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/reviews.css">
+  <link rel="stylesheet" href="/css/phase8.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">İçeriğe geç</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark">K</span>
+        <span>Kokunu Bul</span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Menüyü aç" aria-expanded="false">Menü</button>
+      <nav class="nav-links" aria-label="Ana gezinme">
+        <a href="/">Ana Sayfa</a>
+        <a href="/catalog.html">Katalog</a>
+        <a href="/quiz.html">Koku Testi</a>
+        <a href="/stores.html">Parfümcüler</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container recipe-shell">
+    <section id="recipeContainer" aria-live="polite"></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Kokunu Bul • QR Parfümcü Asistanı</p>
+      <p class="footer-note">Cilt ve yoğunluk tercihlerin yalnızca bu ekranda kullanılır, kaydedilmez (KVKK uyumlu).</p>
+    </div>
+  </footer>
+
+  <script type="module" src="/js/recipe.js"></script>
+</body>
+</html>

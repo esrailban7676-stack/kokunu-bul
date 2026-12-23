@@ -3,7 +3,7 @@ from pathlib import Path
 from typing import Optional
 
 from dotenv import load_dotenv
-from fastapi import Depends, FastAPI, Path as PathParam, Query, Response
+from fastapi import Depends, FastAPI, HTTPException, Path as PathParam, Query, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
 
@@ -14,9 +14,11 @@ load_dotenv(BASE_DIR / ".env")
 
 try:
     from backend.cache import CachedStaticFiles
-    from backend.database import get_perfume_count, init_db, list_perfumes
+    from backend.database import get_perfume_count, init_db, list_perfumes, perfume_exists
     from backend.errors import register_error_handlers
     from backend.pairings import get_perfume_pairings
+    from backend.qr import generate_qr_svg
+    from backend.recipe import build_perfume_recipe
     from backend.recommender import QuizAnswers, recommend_perfumes
     from backend.reviews import (
         ReviewCreate,
@@ -34,9 +36,11 @@ try:
     from backend.shops import find_nearby_shops
 except ImportError:
     from cache import CachedStaticFiles
-    from database import get_perfume_count, init_db, list_perfumes
+    from database import get_perfume_count, init_db, list_perfumes, perfume_exists
     from errors import register_error_handlers
     from pairings import get_perfume_pairings
+    from qr import generate_qr_svg
+    from recipe import build_perfume_recipe
     from recommender import QuizAnswers, recommend_perfumes
     from reviews import (
         ReviewCreate,
@@ -145,6 +149,46 @@ def get_pairings(
     result = get_perfume_pairings(catalog, perfume_id)
     response.headers["Cache-Control"] = "public, max-age=120"
     return result
+
+
+@app.get("/api/perfumes/{perfume_id}/recipe", dependencies=[Depends(api_rate_limiter)])
+def get_perfume_recipe(
+    response: Response,
+    perfume_id: int = PathParam(..., ge=1),
+    skin: Optional[str] = Query(default=None, pattern="^(kuru|karma|yağlı)$"),
+    intensity: Optional[str] = Query(default=None, pattern="^(hafif|dengeli|yoğun)$"),
+) -> dict:
+    """Return KVKK-compliant perfumer recipe card with note percentages and alternatives."""
+    catalog = list_perfumes()
+    result = build_perfume_recipe(catalog, perfume_id, skin=skin, intensity=intensity)
+    response.headers["Cache-Control"] = "no-store"
+    return result
+
+
+@app.get("/api/perfumes/{perfume_id}/qr.svg", dependencies=[Depends(api_rate_limiter)])
+def get_perfume_qr_svg(
+    request: Request,
+    perfume_id: int = PathParam(..., ge=1),
+    skin: Optional[str] = Query(default=None, pattern="^(kuru|karma|yağlı)$"),
+    intensity: Optional[str] = Query(default=None, pattern="^(hafif|dengeli|yoğun)$"),
+) -> Response:
+    """Generate a local, zero-external-API SVG QR code for the perfumer recipe URL."""
+    if not perfume_exists(perfume_id):
+        raise HTTPException(status_code=404, detail="Parfüm bulunamadı.")
+
+    base = str(request.base_url).rstrip("/")
+    params = [f"id={perfume_id}"]
+    if skin:
+        params.append(f"skin={skin}")
+    if intensity:
+        params.append(f"intensity={intensity}")
+    recipe_url = f"{base}/recipe.html?{'&'.join(params)}"
+    svg = generate_qr_svg(recipe_url)
+    return Response(
+        content=svg,
+        media_type="image/svg+xml",
+        headers={"Cache-Control": "public, max-age=300"},
+    )
 
 
 @app.get("/api/perfumes/{perfume_id}/reviews", dependencies=[Depends(api_rate_limiter)])

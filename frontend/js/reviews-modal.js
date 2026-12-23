@@ -1,6 +1,7 @@
 import { fetchPerfumeReviews } from "./api.js";
 import { applyImageFallback } from "./image-fallback.js";
 import { createPairingsSection } from "./pairings-view.js";
+import { openQrRecipeModal } from "./qr-modal.js";
 import { createReviewForm } from "./reviews-form.js";
 import {
   SKIN_LABELS,
@@ -166,7 +167,12 @@ function buildPerfumeProfileBox(perfume) {
   tryLink.className = "btn btn-secondary btn-sm";
   tryLink.href = `/stores.html?perfume=${encodeURIComponent(`${perfume.brand} ${perfume.name}`)}`;
   tryLink.textContent = "Yakınımda Dene";
-  metaRow.append(specs, tryLink);
+  const qrBtn = document.createElement("button");
+  qrBtn.type = "button";
+  qrBtn.className = "btn btn-secondary btn-sm";
+  qrBtn.textContent = "📱 Parfümcüye Göster (QR)";
+  qrBtn.addEventListener("click", () => openQrRecipeModal(perfume));
+  metaRow.append(specs, qrBtn, tryLink);
   box.appendChild(metaRow);
   return box;
 }

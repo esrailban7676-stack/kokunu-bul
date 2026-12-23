@@ -1,10 +1,11 @@
-const CACHE_NAME = "kokunu-bul-shell-v7";
+const CACHE_NAME = "kokunu-bul-shell-v8";
 const SHELL_ASSETS = [
   "/",
   "/index.html",
   "/quiz.html",
   "/catalog.html",
   "/stores.html",
+  "/recipe.html",
   "/manifest.json",
   "/assets/favicon.svg",
   "/css/tokens.css",
@@ -14,12 +15,16 @@ const SHELL_ASSETS = [
   "/css/catalog.css",
   "/css/reviews.css",
   "/css/phase7.css",
+  "/css/phase8.css",
   "/js/api.js",
   "/js/ui-shell.js",
   "/js/favorites.js",
   "/js/quiz.js",
   "/js/results.js",
   "/js/scent-card.js",
+  "/js/qr.js",
+  "/js/qr-modal.js",
+  "/js/recipe.js",
 ];
 
 self.addEventListener("install", (event) => {

@@ -1,5 +1,6 @@
 import { isFavorite, toggleFavorite } from "./favorites.js";
 import { applyImageFallback } from "./image-fallback.js";
+import { openQrRecipeModal } from "./qr-modal.js";
 import { formatRatingText } from "./reviews-render.js";
 
 const TIER_LABELS = {
@@ -123,7 +124,19 @@ function buildPerfumeResultCard(perfume, badgeLabel, isPrimary, handlers) {
     handlers.onFavoriteToggled(perfume, nowFav);
   });
 
-  actions.append(tryBtn, reviewBtn, favBtn);
+  const qrBtn = document.createElement("button");
+  qrBtn.type = "button";
+  qrBtn.className = "btn btn-secondary btn-sm";
+  qrBtn.textContent = "📱 Parfümcüye Göster (QR)";
+  qrBtn.addEventListener("click", () => {
+    openQrRecipeModal(perfume, {
+      skin: handlers.skinType || "",
+      intensity: handlers.intensity || "",
+      onNotify: handlers.onNotify,
+    });
+  });
+
+  actions.append(tryBtn, qrBtn, reviewBtn, favBtn);
   card.append(topBar, img, title, ratingChip, reason, pyramid, scores, seasonsRow, actions);
   return card;
 }

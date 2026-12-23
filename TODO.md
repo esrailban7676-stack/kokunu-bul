@@ -92,11 +92,11 @@ Detay: `fazlar/faz-7-koku-kimligi-katmanlama-ve-pwa.md`
 ## Faz 8: QR Koku Reçetesi ve Parfümcü Asistanı (Hafta 3 | Gün 20)
 Detay: `fazlar/faz-8-qr-koku-recetesi-ve-parfumcu.md`
 
-- [ ] Parfümlere nota yoğunluk yüzdeleri ve önerilen konsantrasyon (`EDT / EDP / Extrait`) verisi eklenmesi
-- [ ] KVKK uyumlu `GET /api/perfumes/{id}/recipe` uç noktası (cilt tipi & yoğunluk tercihine göre parfümcü özeti + en yakın 3 alternatif)
-- [ ] Harici servissiz yerel **SVG QR Kod** üretimi ve "Parfümcüye Göster" modalı (çevrimdışı özet + PNG indir)
-- [ ] Mobil öncelikli `recipe.html` Parfümcü Reçete sayfası (görsel nota yoğunluk çubukları + tek tıkla yorum bağlantısı)
-- [ ] Parametre doğrulama, XSS/SQLi testleri ve uçtan uca doğrulama
+- [x] Parfümlere nota yoğunluk yüzdeleri ve önerilen konsantrasyon (`EDT / EDP / Extrait`) verisi eklenmesi
+- [x] KVKK uyumlu `GET /api/perfumes/{id}/recipe` uç noktası (cilt tipi & yoğunluk tercihine göre parfümcü özeti + en yakın 3 alternatif)
+- [x] Harici servissiz yerel **SVG QR Kod** üretimi ve "Parfümcüye Göster" modalı (çevrimdışı özet + PNG indir)
+- [x] Mobil öncelikli `recipe.html` Parfümcü Reçete sayfası (görsel nota yoğunluk çubukları + tek tıkla yorum bağlantısı)
+- [x] Parametre doğrulama, XSS/SQLi testleri ve uçtan uca doğrulama
 
 ---
 

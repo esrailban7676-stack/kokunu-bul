@@ -1,5 +1,6 @@
 import { isFavorite } from "./favorites.js";
 import { applyImageFallback } from "./image-fallback.js";
+import { openQrRecipeModal } from "./qr-modal.js";
 import { formatRatingText } from "./reviews-render.js";
 
 export const TIER_LABELS = {
@@ -165,7 +166,14 @@ export function createCatalogCard(perfume, handlers) {
   cmpBtn.textContent = cmpActive ? "✓ Kıyas" : "⇄ Kıyas";
   cmpBtn.addEventListener("click", () => handlers.onToggleCompare(perfume));
 
-  actions.append(detailBtn, favBtn, cmpBtn);
+  const qrBtn = document.createElement("button");
+  qrBtn.type = "button";
+  qrBtn.className = "btn btn-secondary btn-icon-action";
+  qrBtn.setAttribute("aria-label", `${perfume.name} QR reçetesini göster`);
+  qrBtn.textContent = "📱 QR";
+  qrBtn.addEventListener("click", () => openQrRecipeModal(perfume));
+
+  actions.append(detailBtn, qrBtn, favBtn, cmpBtn);
   card.append(img, meta, topRow, desc, notesBox, metrics, tagRow, actions);
   return card;
 }

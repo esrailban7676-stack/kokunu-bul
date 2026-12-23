@@ -25,15 +25,42 @@ def seed_perfumes() -> int:
 
     with closing(get_connection()) as conn:
         for item in perfumes:
+            top_pct = int(item.get("top_pct", 25))
+            heart_pct = int(item.get("heart_pct", 40))
+            base_pct = int(item.get("base_pct", 35))
+            concentration = item.get("concentration", "EDP")
+
             existing = conn.execute(
-                "SELECT id, image_url FROM perfumes WHERE name = ? AND brand = ? LIMIT 1;",
+                """
+                SELECT id, image_url, top_pct, heart_pct, base_pct, concentration
+                FROM perfumes
+                WHERE name = ? AND brand = ?
+                LIMIT 1;
+                """,
                 (item["name"], item["brand"]),
             ).fetchone()
             if existing is not None:
-                if existing["image_url"] != item["image_url"]:
+                if (
+                    existing["image_url"] != item["image_url"]
+                    or existing["top_pct"] != top_pct
+                    or existing["heart_pct"] != heart_pct
+                    or existing["base_pct"] != base_pct
+                    or existing["concentration"] != concentration
+                ):
                     conn.execute(
-                        "UPDATE perfumes SET image_url = ? WHERE id = ?;",
-                        (item["image_url"], existing["id"]),
+                        """
+                        UPDATE perfumes
+                        SET image_url = ?, top_pct = ?, heart_pct = ?, base_pct = ?, concentration = ?
+                        WHERE id = ?;
+                        """,
+                        (
+                            item["image_url"],
+                            top_pct,
+                            heart_pct,
+                            base_pct,
+                            concentration,
+                            existing["id"],
+                        ),
                     )
                     updated_images += 1
                 continue
@@ -45,8 +72,9 @@ def seed_perfumes() -> int:
                     top_notes, heart_notes, base_notes,
                     floral_tags, seasons, occasions, skin_types,
                     price_tier, longevity_score, sillage_score,
+                    top_pct, heart_pct, base_pct, concentration,
                     description, image_url
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
                 """,
                 (
                     item["name"],
@@ -62,6 +90,10 @@ def seed_perfumes() -> int:
                     item["price_tier"],
                     int(item["longevity_score"]),
                     int(item["sillage_score"]),
+                    top_pct,
+                    heart_pct,
+                    base_pct,
+                    concentration,
                     item["description"],
                     item["image_url"],
                 ),

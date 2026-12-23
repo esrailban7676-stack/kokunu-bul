@@ -14,7 +14,11 @@
     "longevity_score": 4,
     "sillage_score": 4,
     "description": "Taze Isparta gülü ve yumuşak beyaz misk uyumuyla zarif, zamansız bir imza koku.",
-    "image_url": "/assets/perfumes/floral-rose.webp"
+    "image_url": "/assets/perfumes/floral-rose.webp",
+    "top_pct": 24,
+    "heart_pct": 46,
+    "base_pct": 30,
+    "concentration": "EDP"
   },
   {
     "name": "Velvet Vanilya",
@@ -31,7 +35,11 @@
     "longevity_score": 5,
     "sillage_score": 4,
     "description": "Kremsi vanilya ve sıcak tonka notalarıyla soğuk akşamlara sarılan sofistike bir koku.",
-    "image_url": "/assets/perfumes/amber-gold.webp"
+    "image_url": "/assets/perfumes/amber-gold.webp",
+    "top_pct": 14,
+    "heart_pct": 34,
+    "base_pct": 52,
+    "concentration": "Extrait"
   },
   {
     "name": "Akdeniz Esintisi",
@@ -48,7 +56,11 @@
     "longevity_score": 3,
     "sillage_score": 3,
     "description": "Ferah narenciye açılışı ve temiz deniz tuzu dokunuşuyla enerjik bir yaz klasiği.",
-    "image_url": "/assets/perfumes/citrus-fresh.webp"
+    "image_url": "/assets/perfumes/citrus-fresh.webp",
+    "top_pct": 42,
+    "heart_pct": 37,
+    "base_pct": 21,
+    "concentration": "EDT"
   },
   {
     "name": "Noir Sedir",
@@ -65,7 +77,11 @@
     "longevity_score": 5,
     "sillage_score": 4,
     "description": "Kuru sedir ve aromatik lavantanın dengeli gücüyle karizmatik bir duruş sunar.",
-    "image_url": "/assets/perfumes/woody-noir.webp"
+    "image_url": "/assets/perfumes/woody-noir.webp",
+    "top_pct": 14,
+    "heart_pct": 34,
+    "base_pct": 52,
+    "concentration": "Extrait"
   },
   {
     "name": "Lavanta & Adaçayı",
@@ -82,7 +98,11 @@
     "longevity_score": 3,
     "sillage_score": 3,
     "description": "Dingin, temiz ve doğal aromatik profiliyle her gün rahatlıkla kullanılabilen ferah koku.",
-    "image_url": "/assets/perfumes/lavender-mist.webp"
+    "image_url": "/assets/perfumes/lavender-mist.webp",
+    "top_pct": 42,
+    "heart_pct": 37,
+    "base_pct": 21,
+    "concentration": "EDT"
   },
   {
     "name": "Gece Yasemini",
@@ -99,7 +119,11 @@
     "longevity_score": 5,
     "sillage_score": 5,
     "description": "Büyüleyici beyaz çiçekler ve derin amber alt yapısıyla kalıcı, iddialı bir gece parfümü.",
-    "image_url": "/assets/perfumes/jasmine-night.webp"
+    "image_url": "/assets/perfumes/jasmine-night.webp",
+    "top_pct": 14,
+    "heart_pct": 34,
+    "base_pct": 52,
+    "concentration": "Extrait"
   },
   {
     "name": "Saf Pamuk & İris",
@@ -116,7 +140,11 @@
     "longevity_score": 4,
     "sillage_score": 3,
     "description": "Taze ütülenmiş keten ve zarif iris dokusuyla tenle bütünleşen sakin bir pudralı koku.",
-    "image_url": "/assets/perfumes/iris-cotton.webp"
+    "image_url": "/assets/perfumes/iris-cotton.webp",
+    "top_pct": 24,
+    "heart_pct": 46,
+    "base_pct": 30,
+    "concentration": "EDP"
   },
   {
     "name": "Altın Oud",
@@ -133,7 +161,11 @@
     "longevity_score": 5,
     "sillage_score": 5,
     "description": "Safran, gül ve asil oud reçinesinin buluştuğu yüksek kalıcılığa sahip niş kompozisyon.",
-    "image_url": "/assets/perfumes/golden-oud.webp"
+    "image_url": "/assets/perfumes/golden-oud.webp",
+    "top_pct": 14,
+    "heart_pct": 34,
+    "base_pct": 52,
+    "concentration": "Extrait"
   },
   {
     "name": "Mavi Rüzgar",
@@ -150,7 +182,11 @@
     "longevity_score": 3,
     "sillage_score": 3,
     "description": "Sıcak günlerde serinlik veren, sportif ve temiz çizgili modern bir deniz parfümü.",
-    "image_url": "/assets/perfumes/marine-blue.webp"
+    "image_url": "/assets/perfumes/marine-blue.webp",
+    "top_pct": 42,
+    "heart_pct": 37,
+    "base_pct": 21,
+    "concentration": "EDT"
   },
   {
     "name": "Şeftali & Şakayık",
@@ -167,7 +203,11 @@
     "longevity_score": 3,
     "sillage_score": 3,
     "description": "Neşeli beyaz şeftali ve taze şakayık buketiyle enerjik, zarif bir ilkbahar kokusu.",
-    "image_url": "/assets/perfumes/peach-peony.webp"
+    "image_url": "/assets/perfumes/peach-peony.webp",
+    "top_pct": 28,
+    "heart_pct": 46,
+    "base_pct": 26,
+    "concentration": "EDT"
   },
   {
     "name": "Amber Baharat",
@@ -184,7 +224,11 @@
     "longevity_score": 5,
     "sillage_score": 4,
     "description": "Sıcak baharatlar ve tatlı amber dengesiyle kış akşamlarında unutulmaz bir iz bırakır.",
-    "image_url": "/assets/perfumes/spiced-amber.webp"
+    "image_url": "/assets/perfumes/spiced-amber.webp",
+    "top_pct": 14,
+    "heart_pct": 34,
+    "base_pct": 52,
+    "concentration": "Extrait"
   },
   {
     "name": "Bergamot & Yeşil Çay",
@@ -201,7 +245,11 @@
     "longevity_score": 3,
     "sillage_score": 2,
     "description": "Minimalist yeşil çay ve parlak bergamot notalarıyla ofiste yormayan ferah bir tercih.",
-    "image_url": "/assets/perfumes/green-tea.webp"
+    "image_url": "/assets/perfumes/green-tea.webp",
+    "top_pct": 42,
+    "heart_pct": 37,
+    "base_pct": 21,
+    "concentration": "EDT"
   },
   {
     "name": "Deri & Vetiver",
@@ -218,7 +266,11 @@
     "longevity_score": 5,
     "sillage_score": 4,
     "description": "Yumuşak süet deri ve topraksı vetiver birleşimiyle rafine, modern bir maskülen imza.",
-    "image_url": "/assets/perfumes/leather-vetiver.webp"
+    "image_url": "/assets/perfumes/leather-vetiver.webp",
+    "top_pct": 14,
+    "heart_pct": 34,
+    "base_pct": 52,
+    "concentration": "Extrait"
   },
   {
     "name": "Badem & Tonka",
@@ -235,7 +287,11 @@
     "longevity_score": 4,
     "sillage_score": 3,
     "description": "Yumuşak badem ve sıcak tonka dokusuyla ulaşılabilir, tatlı ama dengeli bir kış kokusu.",
-    "image_url": "/assets/perfumes/almond-tonka.webp"
+    "image_url": "/assets/perfumes/almond-tonka.webp",
+    "top_pct": 18,
+    "heart_pct": 34,
+    "base_pct": 48,
+    "concentration": "EDP"
   },
   {
     "name": "İncir Bahçesi",
@@ -252,7 +308,11 @@
     "longevity_score": 4,
     "sillage_score": 3,
     "description": "Ege güneşinde ısınmış incir yaprakları ve kremsi odunsu tabanıyla özgün bir yaz kokusu.",
-    "image_url": "/assets/perfumes/fig-garden.webp"
+    "image_url": "/assets/perfumes/fig-garden.webp",
+    "top_pct": 18,
+    "heart_pct": 34,
+    "base_pct": 48,
+    "concentration": "EDP"
   },
   {
     "name": "Sandal & Misk",
@@ -269,7 +329,11 @@
     "longevity_score": 4,
     "sillage_score": 3,
     "description": "Sakin, sanatsal ve ikinci ten hissi veren kremsi sandal ağacı kompozisyonu.",
-    "image_url": "/assets/perfumes/sandal-musk.webp"
+    "image_url": "/assets/perfumes/sandal-musk.webp",
+    "top_pct": 18,
+    "heart_pct": 34,
+    "base_pct": 48,
+    "concentration": "EDP"
   },
   {
     "name": "Klasik Fougère",
@@ -286,7 +350,11 @@
     "longevity_score": 4,
     "sillage_score": 3,
     "description": "Temiz berber dükkanı ferahlığını modern çizgilerle birleştiren güvenilir ofis klasiği.",
-    "image_url": "/assets/perfumes/lavender-mist.webp"
+    "image_url": "/assets/perfumes/lavender-mist.webp",
+    "top_pct": 38,
+    "heart_pct": 37,
+    "base_pct": 25,
+    "concentration": "EDP"
   },
   {
     "name": "Portakal Çiçeği",
@@ -303,7 +371,11 @@
     "longevity_score": 4,
     "sillage_score": 3,
     "description": "Güneşli portakal çiçeği bahçelerini anımsatan ışıltılı ve zarif bir çiçeksi koku.",
-    "image_url": "/assets/perfumes/orange-blossom.webp"
+    "image_url": "/assets/perfumes/orange-blossom.webp",
+    "top_pct": 38,
+    "heart_pct": 37,
+    "base_pct": 25,
+    "concentration": "EDP"
   },
   {
     "name": "Koyu Kahve & Vanilya",
@@ -320,7 +392,11 @@
     "longevity_score": 5,
     "sillage_score": 4,
     "description": "Yoğun espresso ve kadifemsi vanilya harmanıyla çekici, modern bir gurme koku.",
-    "image_url": "/assets/perfumes/coffee-vanilla.webp"
+    "image_url": "/assets/perfumes/coffee-vanilla.webp",
+    "top_pct": 14,
+    "heart_pct": 34,
+    "base_pct": 52,
+    "concentration": "Extrait"
   },
   {
     "name": "Kuzey Denizleri",
@@ -337,7 +413,11 @@
     "longevity_score": 4,
     "sillage_score": 3,
     "description": "Kristal berraklığında mineral notalar ve taze selviyle uzun süre canlı kalan ferahlık.",
-    "image_url": "/assets/perfumes/marine-blue.webp"
+    "image_url": "/assets/perfumes/marine-blue.webp",
+    "top_pct": 38,
+    "heart_pct": 37,
+    "base_pct": 25,
+    "concentration": "EDP"
   },
   {
     "name": "Gül & Paçuli Muadil",
@@ -354,7 +434,11 @@
     "longevity_score": 4,
     "sillage_score": 4,
     "description": "Klasik şipre-çiçeksi şıklığı günlük bütçeye uygun yüksek performansla sunar.",
-    "image_url": "/assets/perfumes/cardamom-rose.webp"
+    "image_url": "/assets/perfumes/cardamom-rose.webp",
+    "top_pct": 18,
+    "heart_pct": 34,
+    "base_pct": 48,
+    "concentration": "EDP"
   },
   {
     "name": "Baharatlı Sedir Muadil",
@@ -371,7 +455,11 @@
     "longevity_score": 4,
     "sillage_score": 4,
     "description": "Dört mevsim kullanılabilen temiz, enerjik ve yüksek yayılımlı modern erkek kokusu.",
-    "image_url": "/assets/perfumes/woody-noir.webp"
+    "image_url": "/assets/perfumes/woody-noir.webp",
+    "top_pct": 18,
+    "heart_pct": 34,
+    "base_pct": 48,
+    "concentration": "EDP"
   },
   {
     "name": "İpek Misk",
@@ -388,7 +476,11 @@
     "longevity_score": 4,
     "sillage_score": 3,
     "description": "Abartısız lüksün ifadesi: temiz, yumuşak ve cilt ısısıyla güzelleşen ipeksi misk.",
-    "image_url": "/assets/perfumes/silk-musk.webp"
+    "image_url": "/assets/perfumes/silk-musk.webp",
+    "top_pct": 24,
+    "heart_pct": 46,
+    "base_pct": 30,
+    "concentration": "EDP"
   },
   {
     "name": "Tütsü & Bergamot",
@@ -405,7 +497,11 @@
     "longevity_score": 5,
     "sillage_score": 4,
     "description": "Dumanlı tütsü ve keskin bergamot kontrastıyla sanatsal, gizemli bir akşam kokusu.",
-    "image_url": "/assets/perfumes/incense-smoke.webp"
+    "image_url": "/assets/perfumes/incense-smoke.webp",
+    "top_pct": 14,
+    "heart_pct": 34,
+    "base_pct": 52,
+    "concentration": "Extrait"
   },
   {
     "name": "Vişne Kadife",
@@ -422,7 +518,11 @@
     "longevity_score": 5,
     "sillage_score": 5,
     "description": "Yoğun siyah vişne, kavrulmuş badem ve sıcak tonka birleşimiyle baştan çıkarıcı gece imzası.",
-    "image_url": "/assets/perfumes/cherry-velvet.webp"
+    "image_url": "/assets/perfumes/cherry-velvet.webp",
+    "top_pct": 14,
+    "heart_pct": 34,
+    "base_pct": 52,
+    "concentration": "Extrait"
   },
   {
     "name": "Bergamot & Neroli",
@@ -439,7 +539,11 @@
     "longevity_score": 3,
     "sillage_score": 3,
     "description": "İtalyan kıyılarından esinlenen ışıl ışıl bergamot ve taze neroli buketi.",
-    "image_url": "/assets/perfumes/bergamot-neroli.webp"
+    "image_url": "/assets/perfumes/bergamot-neroli.webp",
+    "top_pct": 42,
+    "heart_pct": 37,
+    "base_pct": 21,
+    "concentration": "EDT"
   },
   {
     "name": "Fıstık & Krem Vanilya",
@@ -456,7 +560,11 @@
     "longevity_score": 4,
     "sillage_score": 4,
     "description": "Kavrulmuş fıstık ve kadifemsi vanilya notalarıyla tatlı, neşeli ve modern bir gurme dokunuş.",
-    "image_url": "/assets/perfumes/pistachio-cream.webp"
+    "image_url": "/assets/perfumes/pistachio-cream.webp",
+    "top_pct": 18,
+    "heart_pct": 34,
+    "base_pct": 48,
+    "concentration": "EDP"
   },
   {
     "name": "Kakule & Isparta Gülü",
@@ -473,7 +581,11 @@
     "longevity_score": 5,
     "sillage_score": 4,
     "description": "Baharatlı yeşil kakule ile asil Isparta gülünü buluşturan karakterli Anadolu niş yorumu.",
-    "image_url": "/assets/perfumes/cardamom-rose.webp"
+    "image_url": "/assets/perfumes/cardamom-rose.webp",
+    "top_pct": 14,
+    "heart_pct": 34,
+    "base_pct": 52,
+    "concentration": "Extrait"
   },
   {
     "name": "Beyaz Çay & Yasemin",
@@ -490,7 +602,11 @@
     "longevity_score": 3,
     "sillage_score": 2,
     "description": "Yalın, huzurlu ve ferah beyaz çay açılışıyla sıcak günlerin zahmetsiz favorisi.",
-    "image_url": "/assets/perfumes/green-tea.webp"
+    "image_url": "/assets/perfumes/green-tea.webp",
+    "top_pct": 42,
+    "heart_pct": 37,
+    "base_pct": 21,
+    "concentration": "EDT"
   },
   {
     "name": "Ege Deniz Tuzu",
@@ -507,7 +623,11 @@
     "longevity_score": 4,
     "sillage_score": 3,
     "description": "Dalgaların kıyıya vurduğu taze mineral esintiyi adaçayıyla dengeler.",
-    "image_url": "/assets/perfumes/marine-blue.webp"
+    "image_url": "/assets/perfumes/marine-blue.webp",
+    "top_pct": 38,
+    "heart_pct": 37,
+    "base_pct": 25,
+    "concentration": "EDP"
   },
   {
     "name": "Sedir & Lavanta Intense",
@@ -524,7 +644,11 @@
     "longevity_score": 4,
     "sillage_score": 4,
     "description": "Klasik lavantayı derin sedir ve ılık amberle modernleştiren dengeli imza koku.",
-    "image_url": "/assets/perfumes/lavender-mist.webp"
+    "image_url": "/assets/perfumes/lavender-mist.webp",
+    "top_pct": 18,
+    "heart_pct": 34,
+    "base_pct": 48,
+    "concentration": "EDP"
   },
   {
     "name": "Bal & Portakal Çiçeği",
@@ -541,7 +665,11 @@
     "longevity_score": 4,
     "sillage_score": 4,
     "description": "Güneşin ısıttığı çiçek balı ve ışıltılı portakal çiçeğinin zarif uyumu.",
-    "image_url": "/assets/perfumes/orange-blossom.webp"
+    "image_url": "/assets/perfumes/orange-blossom.webp",
+    "top_pct": 38,
+    "heart_pct": 37,
+    "base_pct": 25,
+    "concentration": "EDP"
   },
   {
     "name": "Dumanlı Deri & Oud",
@@ -558,7 +686,11 @@
     "longevity_score": 5,
     "sillage_score": 5,
     "description": "Otoriter deri, koyu oud ve tütsü katmanlarıyla yüksek kalıcılıklı prestij kokusu.",
-    "image_url": "/assets/perfumes/leather-vetiver.webp"
+    "image_url": "/assets/perfumes/leather-vetiver.webp",
+    "top_pct": 14,
+    "heart_pct": 34,
+    "base_pct": 52,
+    "concentration": "Extrait"
   },
   {
     "name": "Pudralı Menekşe",
@@ -575,7 +707,11 @@
     "longevity_score": 4,
     "sillage_score": 3,
     "description": "Nostaljik ama tertemiz menekşe ve iris pudrasıyla zarif bir feminen aura.",
-    "image_url": "/assets/perfumes/iris-cotton.webp"
+    "image_url": "/assets/perfumes/iris-cotton.webp",
+    "top_pct": 24,
+    "heart_pct": 46,
+    "base_pct": 30,
+    "concentration": "EDP"
   },
   {
     "name": "Karamel & Siyah Kahve",
@@ -592,7 +728,11 @@
     "longevity_score": 4,
     "sillage_score": 4,
     "description": "Soğuk havalarda sıcak bir kahve dükkanı atmosferini tenine taşıyan bütçe dostu gurme.",
-    "image_url": "/assets/perfumes/coffee-vanilla.webp"
+    "image_url": "/assets/perfumes/coffee-vanilla.webp",
+    "top_pct": 18,
+    "heart_pct": 34,
+    "base_pct": 48,
+    "concentration": "EDP"
   },
   {
     "name": "Taze İncir & Sedir",
@@ -609,7 +749,11 @@
     "longevity_score": 3,
     "sillage_score": 3,
     "description": "Doğal yeşil incir ferahlığını kuru sedirle dengeleyen ulaşılabilir Akdeniz kokusu.",
-    "image_url": "/assets/perfumes/fig-garden.webp"
+    "image_url": "/assets/perfumes/fig-garden.webp",
+    "top_pct": 42,
+    "heart_pct": 37,
+    "base_pct": 21,
+    "concentration": "EDT"
   },
   {
     "name": "Gece Amberi Muadil",
@@ -626,7 +770,11 @@
     "longevity_score": 5,
     "sillage_score": 4,
     "description": "Reçineli amber ve sıcak baharatları erişilebilir fiyata yüksek kalıcılıkla sunar.",
-    "image_url": "/assets/perfumes/spiced-amber.webp"
+    "image_url": "/assets/perfumes/spiced-amber.webp",
+    "top_pct": 14,
+    "heart_pct": 34,
+    "base_pct": 52,
+    "concentration": "Extrait"
   },
   {
     "name": "Sümbülteber & İpek",
@@ -643,7 +791,11 @@
     "longevity_score": 5,
     "sillage_score": 4,
     "description": "Kremsi sümbülteber ve ipeksi sandal tabanıyla özel davetlerin başrol kokusu.",
-    "image_url": "/assets/perfumes/jasmine-night.webp"
+    "image_url": "/assets/perfumes/jasmine-night.webp",
+    "top_pct": 20,
+    "heart_pct": 46,
+    "base_pct": 34,
+    "concentration": "Extrait"
   },
   {
     "name": "Misket Limonu & Fesleğen",
@@ -660,7 +812,11 @@
     "longevity_score": 3,
     "sillage_score": 3,
     "description": "Canlandırıcı misket limonu ve aromatik fesleğenle yaz sıcağında maksimum ferahlık.",
-    "image_url": "/assets/perfumes/citrus-fresh.webp"
+    "image_url": "/assets/perfumes/citrus-fresh.webp",
+    "top_pct": 42,
+    "heart_pct": 37,
+    "base_pct": 21,
+    "concentration": "EDT"
   },
   {
     "name": "Sandal & Kakule",
@@ -677,7 +833,11 @@
     "longevity_score": 4,
     "sillage_score": 3,
     "description": "Sakin çay buharı, baharatlı kakule ve kremsi sandal ağacının meditatif dengesi.",
-    "image_url": "/assets/perfumes/sandal-musk.webp"
+    "image_url": "/assets/perfumes/sandal-musk.webp",
+    "top_pct": 18,
+    "heart_pct": 34,
+    "base_pct": 48,
+    "concentration": "EDP"
   },
   {
     "name": "Pembe Şakayık & Armut",
@@ -694,7 +854,11 @@
     "longevity_score": 3,
     "sillage_score": 3,
     "description": "Sulu armut ve taze pembe şakayıkla her yaşa yakışan enerjik günlük parfüm.",
-    "image_url": "/assets/perfumes/peach-peony.webp"
+    "image_url": "/assets/perfumes/peach-peony.webp",
+    "top_pct": 28,
+    "heart_pct": 46,
+    "base_pct": 26,
+    "concentration": "EDT"
   },
   {
     "name": "Altın Safran & Mür",
@@ -711,7 +875,11 @@
     "longevity_score": 5,
     "sillage_score": 5,
     "description": "Değerli safran ve mistik mür reçinesinin altın amberle harmanlandığı koleksiyon parçası.",
-    "image_url": "/assets/perfumes/golden-oud.webp"
+    "image_url": "/assets/perfumes/golden-oud.webp",
+    "top_pct": 14,
+    "heart_pct": 34,
+    "base_pct": 52,
+    "concentration": "Extrait"
   },
   {
     "name": "Badem Sütü & Beyaz Misk",
@@ -728,7 +896,11 @@
     "longevity_score": 4,
     "sillage_score": 3,
     "description": "Yumuşacık badem sütü ve temiz misk dokusuyla sarıp sarmalayan ikinci ten kokusu.",
-    "image_url": "/assets/perfumes/almond-tonka.webp"
+    "image_url": "/assets/perfumes/almond-tonka.webp",
+    "top_pct": 18,
+    "heart_pct": 34,
+    "base_pct": 48,
+    "concentration": "EDP"
   },
   {
     "name": "Okyanus & Sedir Muadil",
@@ -745,6 +917,10 @@
     "longevity_score": 4,
     "sillage_score": 3,
     "description": "Temiz okyanus esintisi ve ferah sedir yapısıyla yaz boyu kurtarıcı ekonomik alternatif.",
-    "image_url": "/assets/perfumes/bergamot-neroli.webp"
+    "image_url": "/assets/perfumes/bergamot-neroli.webp",
+    "top_pct": 38,
+    "heart_pct": 37,
+    "base_pct": 25,
+    "concentration": "EDP"
   }
 ]

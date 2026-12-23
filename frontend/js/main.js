@@ -1,5 +1,6 @@
 import { fetchHealth, fetchPerfumes } from "./api.js";
 import { applyImageFallback } from "./image-fallback.js";
+import { openQrRecipeModal } from "./qr-modal.js";
 import { openReviewsModal } from "./reviews-modal.js";
 import { formatRatingText } from "./reviews-render.js";
 import { initShell, showToast } from "./ui-shell.js";
@@ -75,7 +76,16 @@ function createPerfumeCard(perfume) {
     openReviewsModal(perfume, { onNotify: showToast });
   });
 
-  footer.append(ratingChip, reviewBtn);
+  const qrBtn = document.createElement("button");
+  qrBtn.type = "button";
+  qrBtn.className = "btn btn-secondary btn-sm";
+  qrBtn.textContent = "📱 QR Reçete";
+  qrBtn.setAttribute("aria-label", `${perfume.name} QR reçetesini aç`);
+  qrBtn.addEventListener("click", () => {
+    openQrRecipeModal(perfume, { onNotify: showToast });
+  });
+
+  footer.append(ratingChip, qrBtn, reviewBtn);
   card.append(img, meta, title, desc, tagRow, footer);
   return card;
 }
