@@ -129,3 +129,7 @@ export function submitPerfumeReview(perfumeId, payload) {
     body: JSON.stringify(payload),
   });
 }
+
+export function fetchPerfumePairings(perfumeId) {
+  return requestJson(`/api/perfumes/${encodeURIComponent(perfumeId)}/pairings`);
+}

@@ -1,0 +1,141 @@
+.scent-identity-card {
+  background: linear-gradient(145deg, #faf8f5 0%, #f1e8da 100%);
+  border: 1.5px solid #c59d5f;
+  border-radius: 18px;
+  padding: 22px;
+  margin-bottom: 24px;
+  box-shadow: 0 12px 30px rgba(30, 30, 36, 0.06);
+}
+
+.identity-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.identity-title {
+  margin: 8px 0 6px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: clamp(1.6rem, 3vw, 2.15rem);
+  color: #1e1e24;
+}
+
+.identity-axes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px 18px;
+  margin: 16px 0;
+}
+
+.axis-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.88rem;
+  margin-bottom: 5px;
+}
+
+.axis-track {
+  height: 8px;
+  border-radius: 999px;
+  background: #e7dfd3;
+  overflow: hidden;
+}
+
+.axis-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #c59d5f, #9c7840);
+}
+
+.identity-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.last-quiz-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  margin-bottom: 18px;
+  border-radius: 12px;
+  background: #f5efe6;
+  border: 1px solid #e2d5c1;
+}
+
+.pairings-section {
+  display: grid;
+  gap: 16px;
+  padding: 14px;
+  border-radius: 14px;
+  background: #faf8f5;
+  border: 1px solid #e7dfd3;
+}
+
+.pairing-group-title {
+  margin: 0 0 10px;
+  font-size: 1rem;
+  color: #1e1e24;
+}
+
+.pairing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+}
+
+.pairing-card {
+  background: #fff;
+  border: 1px solid #e7dfd3;
+  border-radius: 12px;
+  padding: 12px;
+  display: grid;
+  gap: 8px;
+}
+
+.pairing-card-head {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.pairing-thumb {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.pairing-name {
+  display: block;
+  font-size: 0.92rem;
+  margin-top: 4px;
+}
+
+.wardrobe-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.wardrobe-item {
+  align-items: flex-start;
+}
+
+.wardrobe-shelf-select {
+  margin-top: 6px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  border: 1px solid #d7cbb8;
+  background: #faf8f5;
+  font-size: 0.82rem;
+  color: #1e1e24;
+}

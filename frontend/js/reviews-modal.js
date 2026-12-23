@@ -1,5 +1,6 @@
 import { fetchPerfumeReviews } from "./api.js";
 import { applyImageFallback } from "./image-fallback.js";
+import { createPairingsSection } from "./pairings-view.js";
 import { createReviewForm } from "./reviews-form.js";
 import {
   SKIN_LABELS,
@@ -248,7 +249,19 @@ export function openReviewsModal(perfume, { onSummaryUpdated, onNotify } = {}) {
     },
   });
 
-  modalBodyEl.replaceChildren(profileBox, summaryPanel, controls, listEl, paginationEl, formEl);
+  const pairingsSection = createPairingsSection(perfume.id, {
+    onSelectPerfume: (selected) => openReviewsModal(selected, { onSummaryUpdated, onNotify }),
+  });
+
+  modalBodyEl.replaceChildren(
+    profileBox,
+    pairingsSection,
+    summaryPanel,
+    controls,
+    listEl,
+    paginationEl,
+    formEl
+  );
   backdropEl.classList.add("is-open");
   document.body.style.overflow = "hidden";
   loadReviews();

@@ -107,4 +107,8 @@ export function initShell({ onFavoriteRemoved, onReconnect } = {}) {
 
   updateFavoriteBadges();
   initConnectivityMonitor(onReconnect);
+
+  if ("serviceWorker" in navigator && window.location.protocol !== "file:") {
+    navigator.serviceWorker.register("/sw.js").catch(() => {});
+  }
 }

@@ -2,7 +2,10 @@ import { requestRecommendation } from "./api.js";
 import { QUIZ_STEPS } from "./quiz-data.js";
 import { renderRecommendations } from "./results.js";
 import { openReviewsModal } from "./reviews-modal.js";
+import { renderScentIdentityCard } from "./scent-card.js";
 import { initShell, showToast } from "./ui-shell.js";
+
+const LAST_QUIZ_KEY = "kokunu_bul_last_quiz_v1";
 
 const stepLabel = document.getElementById("stepLabel");
 const progressPercent = document.getElementById("progressPercent");
@@ -63,6 +66,60 @@ function renderStep() {
   nextBtn.textContent = currentStep === QUIZ_STEPS.length - 1 ? "Kokumu Bul" : "İleri";
 }
 
+function saveLastResult(data) {
+  try {
+    window.localStorage.setItem(
+      LAST_QUIZ_KEY,
+      JSON.stringify({ data, savedAt: new Date().toISOString() })
+    );
+  } catch (_err) {
+    // Ignore storage errors in private mode
+  }
+}
+
+function getLastResult() {
+  try {
+    const raw = window.localStorage.getItem(LAST_QUIZ_KEY);
+    const parsed = raw ? JSON.parse(raw) : null;
+    return parsed?.data?.primary ? parsed.data : null;
+  } catch (_err) {
+    return null;
+  }
+}
+
+function displayResults(data) {
+  quizSection.classList.add("is-hidden");
+  resultsSection.classList.remove("is-hidden");
+  renderRecommendations(resultsContainer, data, {
+    onTryNearby: (p) => {
+      const query = encodeURIComponent(`${p.brand} ${p.name}`);
+      window.location.href = `/stores.html?perfume=${query}`;
+    },
+    onViewReviews: (p) => openReviewsModal(p, { onNotify: showToast }),
+    onFavoriteToggled: (p, added) => {
+      showToast(added ? `${p.name} gardırobuna eklendi.` : `${p.name} gardırobundan çıkarıldı.`);
+    },
+  });
+  renderScentIdentityCard(resultsContainer, data, showToast);
+}
+
+function renderLastQuizShortcut() {
+  const saved = getLastResult();
+  if (!saved || !quizSection || document.getElementById("lastQuizBanner")) return;
+  const banner = document.createElement("div");
+  banner.id = "lastQuizBanner";
+  banner.className = "last-quiz-banner";
+  const text = document.createElement("span");
+  text.textContent = `Son keşfin: ${saved.primary.brand} ${saved.primary.name} (%${saved.primary.match_score} uyum)`;
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "btn btn-secondary btn-sm";
+  btn.textContent = "Son Sonucumu Gör";
+  btn.addEventListener("click", () => displayResults(saved));
+  banner.append(text, btn);
+  quizSection.prepend(banner);
+}
+
 async function submitQuiz() {
   quizSection.classList.add("is-hidden");
   resultsSection.classList.remove("is-hidden");
@@ -74,16 +131,8 @@ async function submitQuiz() {
 
   try {
     const data = await requestRecommendation(answers);
-    renderRecommendations(resultsContainer, data, {
-      onTryNearby: (p) => {
-        const query = encodeURIComponent(`${p.brand} ${p.name}`);
-        window.location.href = `/stores.html?perfume=${query}`;
-      },
-      onViewReviews: (p) => openReviewsModal(p, { onNotify: showToast }),
-      onFavoriteToggled: (p, added) => {
-        showToast(added ? `${p.name} favorilere eklendi.` : `${p.name} favorilerden çıkarıldı.`);
-      },
-    });
+    saveLastResult(data);
+    displayResults(data);
   } catch (error) {
     resultsContainer.replaceChildren();
     const box = document.createElement("div");
@@ -138,4 +187,5 @@ initShell({
   },
 });
 setupControls();
+renderLastQuizShortcut();
 renderStep();

@@ -81,11 +81,11 @@ Detay: `fazlar/faz-6-gorseller-katalog-ve-kasif.md`
 ## Faz 7: Paylaşılabilir Koku Kimliği Kartı, Katmanlama ve PWA (Hafta 3 | Gün 18–19)
 Detay: `fazlar/faz-7-koku-kimligi-katmanlama-ve-pwa.md`
 
-- [ ] Kişiye özel Koku Arketipi ve görsel **Paylaşılabilir Koku Kimliği Kartı**
-- [ ] Tek tıkla PNG kart indirme (Hikaye/Kare) ve paylaşım / bağlantı kopyalama
-- [ ] Koku Katmanlama (Layering) ve "Bunu Sevdiysen Şunu Dene" (benzer/muadil) öneri motoru
-- [ ] Koku Gardırobum (Günlük/Gece/Yaz/Kış rafları) ve tarayıcıda son test sonucu hatırlama
-- [ ] PWA desteği (`manifest.json`, Service Worker ile çevrimdışı favori/son öneri) ve final yayın kontrolü
+- [x] Kişiye özel Koku Arketipi ve görsel **Paylaşılabilir Koku Kimliği Kartı**
+- [x] Tek tıkla PNG kart indirme (Hikaye/Kare) ve paylaşım / bağlantı kopyalama
+- [x] Koku Katmanlama (Layering) ve "Bunu Sevdiysen Şunu Dene" (benzer/muadil) öneri motoru
+- [x] Koku Gardırobum (Günlük/Gece/Yaz/Kış rafları) ve tarayıcıda son test sonucu hatırlama
+- [x] PWA desteği (`manifest.json`, Service Worker ile çevrimdışı favori/son öneri) ve final yayın kontrolü
 
 ---
 

@@ -3,7 +3,7 @@ from pathlib import Path
 from typing import Optional
 
 from dotenv import load_dotenv
-from fastapi import Depends, FastAPI, Query, Response
+from fastapi import Depends, FastAPI, Path as PathParam, Query, Response
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
 
@@ -16,6 +16,7 @@ try:
     from backend.cache import CachedStaticFiles
     from backend.database import get_perfume_count, init_db, list_perfumes
     from backend.errors import register_error_handlers
+    from backend.pairings import get_perfume_pairings
     from backend.recommender import QuizAnswers, recommend_perfumes
     from backend.reviews import (
         ReviewCreate,
@@ -35,6 +36,7 @@ except ImportError:
     from cache import CachedStaticFiles
     from database import get_perfume_count, init_db, list_perfumes
     from errors import register_error_handlers
+    from pairings import get_perfume_pairings
     from recommender import QuizAnswers, recommend_perfumes
     from reviews import (
         ReviewCreate,
@@ -131,6 +133,18 @@ def recommend_scents(answers: QuizAnswers) -> dict:
     """Calculate personalized perfume recommendations from validated quiz answers."""
     catalog = list_perfumes()
     return recommend_perfumes(catalog, answers)
+
+
+@app.get("/api/perfumes/{perfume_id}/pairings", dependencies=[Depends(api_rate_limiter)])
+def get_pairings(
+    response: Response,
+    perfume_id: int = PathParam(..., ge=1),
+) -> dict:
+    """Return layering partners and similar/dupe perfume suggestions."""
+    catalog = list_perfumes()
+    result = get_perfume_pairings(catalog, perfume_id)
+    response.headers["Cache-Control"] = "public, max-age=120"
+    return result
 
 
 @app.get("/api/perfumes/{perfume_id}/reviews", dependencies=[Depends(api_rate_limiter)])
