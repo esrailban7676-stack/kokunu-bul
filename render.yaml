@@ -3,10 +3,13 @@ services:
     name: kokunu-bul
     runtime: python
     plan: free
+    region: frankfurt
     buildCommand: pip install -r backend/requirements.txt
-    startCommand: uvicorn backend.app:app --no-server-header --host 0.0.0.0 --port $PORT
+    startCommand: uvicorn backend.app:app --no-server-header --host 0.0.0.0 --port $PORT --limit-concurrency 100
     healthCheckPath: /api/health
     envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
       - key: APP_ENV
         value: production
       - key: TRUST_PROXY_HEADERS
@@ -19,19 +22,12 @@ services:
         value: sqlite:///./kokunu_bul.db
       - key: SITE_URL
         value: https://kokunu-bul.onrender.com
-      # Aşağıdakileri Render panelinden gir; depoya yazma
-      - key: SMTP_HOST
+      # Render kurulumda sorar; depoya yazılmaz. Yönetici hesabı site açılırken bunlarla hazırlanır
+      - key: ADMIN_EMAIL
         sync: false
-      - key: SMTP_USER
+      - key: ADMIN_PASSWORD
         sync: false
-      - key: SMTP_PASSWORD
-        sync: false
-      - key: MAIL_FROM
-        sync: false
-      - key: SITE_OWNER
-        sync: false
-      - key: CONTACT_EMAIL
-        sync: false
+    # E-posta göndermek için panelden eklenebilir: SMTP_HOST, SMTP_USER, SMTP_PASSWORD, MAIL_FROM, SITE_OWNER, CONTACT_EMAIL
     # Ücretsiz planda veritabanı her yeniden başlatmada silinir. Kalıcı olması için ücretli plana geç,
     # aşağıdaki diski aç ve DATABASE_URL değerini sqlite:////var/data/kokunu_bul.db yap (dört eğik çizgi).
     # disk:

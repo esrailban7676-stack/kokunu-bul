@@ -1,4 +1,4 @@
-import { fetchPerfumes } from "./api.js?v=30";
+import { fetchPerfumes } from "./api.js?v=31";
 
 const PER_BRAND = 4;
 const GENDER_LABELS = { "kadın": "Kadın", erkek: "Erkek", unisex: "Unisex" };

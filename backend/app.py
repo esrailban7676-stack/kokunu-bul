@@ -15,6 +15,7 @@ load_dotenv(BASE_DIR / ".env")
 
 try:
     from backend.admin import router as admin_router
+    from backend.admin_bootstrap import ensure_admin
     from backend.auth import COOKIE_NAME, require_same_origin, router as auth_router
     from backend.auth_store import get_session_user
     from backend.body_limit import BodyLimitMiddleware
@@ -52,6 +53,7 @@ try:
     from backend.telemetry import router as telemetry_router
 except ImportError:
     from admin import router as admin_router
+    from admin_bootstrap import ensure_admin
     from auth import COOKIE_NAME, require_same_origin, router as auth_router
     from auth_store import get_session_user
     from body_limit import BodyLimitMiddleware
@@ -98,6 +100,7 @@ async def lifespan(_app: FastAPI):
     init_db()
     seed_perfumes()
     remove_sample_reviews()
+    ensure_admin()
     yield
 
 

@@ -1,6 +1,6 @@
-import { buildShareUrl } from "./quiz-share.js?v=30";
-import { shareLink } from "./share.js?v=30";
-import { track } from "./telemetry.js?v=30";
+import { buildShareUrl } from "./quiz-share.js?v=31";
+import { shareLink } from "./share.js?v=31";
+import { track } from "./telemetry.js?v=31";
 
 const ARCHETYPE_MAP = {
   gül: {

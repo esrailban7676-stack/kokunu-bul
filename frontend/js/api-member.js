@@ -1,4 +1,4 @@
-import { requestJson, sendJson } from "./api.js?v=30";
+import { requestJson, sendJson } from "./api.js?v=31";
 
 /** Üyelik gerektiren uç noktalar: yorumlarım, günlük, şifre yenileme ve yönetici paneli. */
 export const fetchMyReviews = () => requestJson("/api/me/reviews");

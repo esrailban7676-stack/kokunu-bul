@@ -1,6 +1,6 @@
-import { fetchPerfumes } from "./api.js?v=30";
-import { searchPerfumes } from "./perfume-search.js?v=30";
-import { getScentHistory, setPerfumeReaction } from "./scent-history.js?v=30";
+import { fetchPerfumes } from "./api.js?v=31";
+import { searchPerfumes } from "./perfume-search.js?v=31";
+import { getScentHistory, setPerfumeReaction } from "./scent-history.js?v=31";
 
 const RESULT_COUNT = 5;
 const SEARCH_DEBOUNCE_MS = 200;

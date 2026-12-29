@@ -5,21 +5,59 @@
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#FAF8F5",
-  "theme_color": "#C59D5F",
+  "background_color": "#3A081D",
+  "theme_color": "#6E1A38",
   "lang": "tr",
   "icons": [
     {
-      "src": "/assets/icon-192.png",
+      "src": "/assets/simge-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
-      "src": "/assets/icon-512.png",
+      "src": "/assets/simge-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/simge-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Koku Testi",
+      "url": "/quiz.html",
+      "icons": [
+        {
+          "src": "/assets/simge-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Günün Kokusu",
+      "url": "/#gunun-kokusu",
+      "icons": [
+        {
+          "src": "/assets/simge-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Parfümcüler",
+      "url": "/stores.html",
+      "icons": [
+        {
+          "src": "/assets/simge-192.png",
+          "sizes": "192x192"
+        }
+      ]
     }
   ]
 }

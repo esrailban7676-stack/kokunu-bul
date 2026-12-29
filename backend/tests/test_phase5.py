@@ -140,7 +140,7 @@ class Phase5Tests(unittest.IsolatedAsyncioTestCase):
                     'property="og:title"',
                     'property="og:description"',
                     'property="og:image"',
-                    "/assets/favicon.svg",
+                    "/assets/simge.svg",
                 ):
                     self.assertIn(marker, res.text, f"Missing {marker} on {path}")
 
@@ -149,7 +149,7 @@ class Phase5Tests(unittest.IsolatedAsyncioTestCase):
             self.assertNotIn("/css/quiz.css", home_html)
             self.assertNotIn("/css/quiz.css", stores_html)
 
-            self.assertEqual((await client.get("/assets/favicon.svg")).status_code, 200)
+            self.assertEqual((await client.get("/assets/simge.svg")).status_code, 200)
             self.assertEqual((await client.get("/robots.txt")).status_code, 200)
 
     def test_webp_assets_deploy_files_and_security_audit(self) -> None:

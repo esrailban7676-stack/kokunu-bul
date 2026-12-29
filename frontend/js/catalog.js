@@ -1,14 +1,14 @@
-import { fetchPerfumes } from "./api.js?v=30";
+import { fetchPerfumes } from "./api.js?v=31";
 import {
   createCatalogCard,
   renderCatalogSkeletons,
   renderCatalogState,
   renderFilterChips,
-} from "./catalog-render.js?v=30";
-import { createCompareController } from "./compare.js?v=30";
-import { isFavorite, toggleFavorite } from "./favorites.js?v=30";
-import { openReviewsModal } from "./reviews-modal.js?v=30";
-import { initShell, showToast } from "./ui-shell.js?v=30";
+} from "./catalog-render.js?v=31";
+import { createCompareController } from "./compare.js?v=31";
+import { isFavorite, toggleFavorite } from "./favorites.js?v=31";
+import { openReviewsModal } from "./reviews-modal.js?v=31";
+import { initShell, showToast } from "./ui-shell.js?v=31";
 
 const SEARCH_DEBOUNCE_MS = 350;
 const PAGE_SIZE = 12;

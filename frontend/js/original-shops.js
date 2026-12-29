@@ -2,7 +2,7 @@
  * Çok markalı mağazalar; parfüm çeşidi şubeye göre değişir, şube şube doğrulanmadı. Adresler Sephora ve Boyner'in kendi sitelerinden (29.12.2026).
  * Boyner'in outlet ve spor mağazaları parfüm bölümü kesin olmadığı için alınmadı. Sıra: mağaza, şube, adres, telefon.
  */
-import { PROVINCES, distanceKm } from "./province-shops.js?v=30";
+import { PROVINCES, distanceKm } from "./province-shops.js?v=31";
 
 export const ORIGINAL_SHOPS = {
   "Adana": [

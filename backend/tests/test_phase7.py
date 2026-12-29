@@ -83,7 +83,7 @@ class Phase7Tests(unittest.IsolatedAsyncioTestCase):
         self.assertIn("192x192", sizes)
         self.assertIn("512x512", sizes)
 
-        for icon_name in ("icon-192.png", "icon-512.png"):
+        for icon_name in ("simge-192.png", "simge-512.png", "simge-maskable-512.png"):
             raw = (ROOT_DIR / "frontend" / "assets" / icon_name).read_bytes()
             self.assertEqual(raw[:4], b"\x89PNG")
 

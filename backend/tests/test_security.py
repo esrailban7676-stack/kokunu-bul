@@ -16,7 +16,8 @@ ROOT_DIR = Path(__file__).resolve().parents[2]
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
-from backend import auth, contact, password_reset  # noqa: E402
+from backend import auth, auth_store, contact, password_reset  # noqa: E402
+from backend.admin_bootstrap import ensure_admin  # noqa: E402
 from backend.app import api_rate_limiter, app, reviews_post_rate_limiter  # noqa: E402
 from backend.body_limit import JSON_LIMIT, PHOTO_LIMIT  # noqa: E402
 from backend.database import get_connection, init_db, invalidate_perfume_cache  # noqa: E402
@@ -93,6 +94,26 @@ class SecurityTests(unittest.IsolatedAsyncioTestCase):
             await self.register(client, "a@ornek.com")
             self.assertEqual((await client.put("/api/me/data", json={"favorites": [], "is_admin": True})).status_code, 422)
             self.assertFalse((await client.get("/api/auth/me")).json()["user"]["is_admin"])
+
+    async def test_admin_account_comes_only_from_the_environment(self) -> None:
+        owner = {"ADMIN_EMAIL": "Yonetici@Ornek.com", "ADMIN_PASSWORD": "inci-ve-paculi-7"}
+        with patch.dict(os.environ, {"ADMIN_EMAIL": "", "ADMIN_PASSWORD": ""}):
+            self.assertFalse(ensure_admin())
+        with patch.dict(os.environ, {**owner, "ADMIN_PASSWORD": "12345678"}):
+            self.assertFalse(ensure_admin())
+        with patch.dict(os.environ, owner):
+            self.assertTrue(ensure_admin())
+            self.assertTrue(ensure_admin())  # Yeniden başlatmada ikinci hesap açılmaz
+            async with self.client() as client:
+                body = {"email": "yonetici@ornek.com", "password": owner["ADMIN_PASSWORD"]}
+                self.assertEqual((await client.post("/api/auth/login", json=body)).status_code, 200)
+                self.assertEqual((await client.get("/api/admin/stats")).status_code, 200)
+
+    async def test_admin_right_is_not_given_to_a_strangers_account(self) -> None:
+        auth_store.create_user("Yabancı", "yonetici@ornek.com", "baska-bir-sifre-9")
+        with patch.dict(os.environ, {"ADMIN_EMAIL": "yonetici@ornek.com", "ADMIN_PASSWORD": "inci-ve-paculi-7"}):
+            self.assertFalse(ensure_admin())
+        self.assertFalse(auth_store.authenticate("yonetici@ornek.com", "baska-bir-sifre-9")["is_admin"])
 
     async def test_members_cannot_touch_each_others_records(self) -> None:
         async with self.client() as owner, self.client() as other:
