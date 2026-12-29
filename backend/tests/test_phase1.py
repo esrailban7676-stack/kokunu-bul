@@ -61,14 +61,14 @@ class Phase1Tests(unittest.IsolatedAsyncioTestCase):
             page = await client.get("/")
             self.assertEqual(page.status_code, 200)
             self.assertIn("Kokunu Bul", page.text)
-            self.assertIn("Testi Başlat", page.text)
+            self.assertIn("Kokumu Bul", page.text)
 
             asset = await client.get("/assets/perfumes/amber-gold.webp")
             self.assertEqual(asset.status_code, 200)
 
     def test_security_helpers(self) -> None:
-        escaped = sanitize_text("  <script>alert(1)</script>  ")
-        self.assertEqual(escaped, "&lt;script&gt;alert(1)&lt;/script&gt;")
+        # Metin olduğu gibi saklanır; kaçışlama gösterim sırasında yapılır
+        self.assertEqual(sanitize_text("  Dolce & Gabbana\x00  "), "Dolce & Gabbana")
         self.assertEqual(validate_rating(5), 5)
         with self.assertRaises(ValueError):
             validate_rating(6)

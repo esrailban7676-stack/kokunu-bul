@@ -1,155 +1,199 @@
-import { fetchHealth, fetchPerfumes } from "./api.js";
-import { applyImageFallback } from "./image-fallback.js";
-import { openQrRecipeModal } from "./qr-modal.js";
-import { openReviewsModal } from "./reviews-modal.js";
-import { formatRatingText } from "./reviews-render.js";
-import { initTasteOnboarding } from "./taste-onboarding.js";
-import { initShell, showToast } from "./ui-shell.js";
+import { fetchPerfumes } from "./api.js?v=30";
+import { initDailyScent, loadDailyScent } from "./daily-scent.js?v=30";
+import { getCurrentSeason, pickMixed, SCENT_FAMILIES, SEASON_TITLES } from "./home-data.js?v=30";
+import { loadHomeReviews } from "./home-reviews.js?v=30";
+import { applyImageFallback } from "./image-fallback.js?v=30";
+import { keepHashTarget } from "./hash-scroll.js?v=30";
+import { createKnownAs, createNoteList } from "./perfume-info.js?v=30";
+import { openReviewsModal } from "./reviews-modal.js?v=30";
+import { initTasteOnboarding } from "./taste-onboarding.js?v=30";
+import { initShell, showToast } from "./ui-shell.js?v=30";
 
-const perfumeGrid = document.getElementById("perfumeGrid");
-const perfumeCountValue = document.getElementById("perfumeCountValue");
-const apiStatusText = document.getElementById("apiStatusText");
+const SHELF_SIZE = 8;
+const GENDER_LABELS = { kadın: "Kadın", erkek: "Erkek", unisex: "Unisex" };
 
-function renderSkeletons(count = 6) {
-  if (!perfumeGrid) return;
-  perfumeGrid.replaceChildren();
-  for (let i = 0; i < count; i += 1) {
-    const skeleton = document.createElement("div");
-    skeleton.className = "skeleton-card";
-    skeleton.setAttribute("aria-hidden", "true");
-    perfumeGrid.appendChild(skeleton);
-  }
+const familyRow = document.getElementById("familyRow");
+const heroImage = document.getElementById("heroImage");
+const heroName = document.getElementById("heroName");
+const heroNotes = document.getElementById("heroNotes");
+const heroKnown = document.getElementById("heroKnown");
+const themeMeta = document.querySelector('meta[name="theme-color"]');
+const seasonSection = document.getElementById("mevsim");
+const seasonTitle = document.getElementById("seasonTitle");
+const seasonLink = document.getElementById("seasonLink");
+const seasonShelf = document.getElementById("seasonShelf");
+const seasonRow = document.getElementById("seasonRow");
+const genderRow = document.getElementById("genderRow");
+const seasonStatus = document.getElementById("seasonStatus");
+
+const shelf = { season: getCurrentSeason(), gender: "" };
+let shelfSeq = 0;
+
+function selectFamily(family) {
+  document.body.dataset.scent = family.key;
+  themeMeta?.setAttribute("content", family.color);
+  familyRow.querySelectorAll("[data-family]").forEach((btn) => {
+    btn.setAttribute("aria-pressed", String(btn.dataset.family === family.key));
+  });
+
+  heroImage.src = family.image;
+  heroImage.alt = `${family.label} kokuları anlatan parfüm şişesi`;
+  heroImage.classList.remove("is-entering");
+  void heroImage.offsetWidth; // Animasyonu her seçimde yeniden başlat
+  heroImage.classList.add("is-entering");
+
+  heroName.textContent = family.label;
+  heroNotes.textContent = family.notes;
+  heroKnown.textContent = `Örneğin ${family.example}`;
+  heroKnown.href = `/catalog.html?q=${encodeURIComponent(family.query)}`;
 }
 
-function createPerfumeCard(perfume) {
+function initFamilies() {
+  if (!familyRow || !heroImage) return;
+  familyRow.addEventListener("click", (event) => {
+    const btn = event.target.closest("[data-family]");
+    const family = SCENT_FAMILIES.find((item) => item.key === btn?.dataset.family);
+    if (family) selectFamily(family);
+  });
+  // Renk geçişi sırasında şişe beklemesin diye diğer görselleri sayfa yüklendikten sonra hazırla
+  window.addEventListener("load", () => {
+    SCENT_FAMILIES.slice(1).forEach((family) => {
+      new Image().src = family.image;
+    });
+  });
+}
+
+function createShelfItem(perfume) {
   const card = document.createElement("article");
-  card.className = "perfume-card";
+  card.className = "hm-card";
 
   const img = document.createElement("img");
-  img.className = "perfume-img";
   img.src = perfume.image_url;
-  img.alt = `${perfume.brand} ${perfume.name} parfüm görseli`;
+  img.alt = "";
   img.loading = "lazy";
   img.decoding = "async";
-  img.width = 480;
-  img.height = 360;
-  applyImageFallback(img, perfume);
+  img.width = 960;
+  img.height = 720;
 
   const meta = document.createElement("div");
-  meta.className = "perfume-meta";
-  const brandSpan = document.createElement("span");
-  brandSpan.textContent = perfume.brand;
-  const styleSpan = document.createElement("span");
-  styleSpan.textContent = perfume.gender_style;
-  meta.append(brandSpan, styleSpan);
+  meta.className = "hm-card-meta";
+  const brand = document.createElement("span");
+  brand.textContent = perfume.brand;
+  const gender = document.createElement("span");
+  gender.textContent = GENDER_LABELS[perfume.gender_style] || perfume.gender_style;
+  meta.append(brand, gender);
 
   const title = document.createElement("h3");
-  title.textContent = perfume.name;
+  const titleLink = document.createElement("a");
+  titleLink.href = perfume.page_url;
+  titleLink.textContent = perfume.name;
+  title.append(titleLink);
+  const knownAs = createKnownAs(perfume);
 
-  const desc = document.createElement("p");
-  desc.className = "perfume-desc";
-  desc.textContent = perfume.description;
+  const detailBtn = document.createElement("button");
+  detailBtn.type = "button";
+  detailBtn.className = "hm-card-btn";
+  detailBtn.textContent = "Detay ve yorumlar";
+  detailBtn.setAttribute("aria-label", `${perfume.name} detaylarını ve yorumlarını aç`);
+  detailBtn.addEventListener("click", () => openReviewsModal(perfume, { onNotify: showToast }));
 
-  const tagRow = document.createElement("div");
-  tagRow.className = "tag-row";
-  (perfume.floral_tags || []).slice(0, 3).forEach((tag) => {
-    const pill = document.createElement("span");
-    pill.className = "tag-pill";
-    pill.textContent = tag;
-    tagRow.appendChild(pill);
-  });
-
-  const footer = document.createElement("div");
-  footer.className = "perfume-card-footer";
-
-  const ratingChip = document.createElement("span");
-  ratingChip.className = "perfume-rating-chip";
-  ratingChip.style.marginTop = "0";
-  ratingChip.dataset.ratingBadgeId = String(perfume.id);
-  ratingChip.textContent = formatRatingText(perfume.average_rating, perfume.review_count);
-
-  const reviewBtn = document.createElement("button");
-  reviewBtn.type = "button";
-  reviewBtn.className = "btn btn-secondary btn-sm";
-  reviewBtn.textContent = "Detay & Yorumlar";
-  reviewBtn.setAttribute("aria-label", `${perfume.name} detaylarını ve yorumlarını aç`);
-  reviewBtn.addEventListener("click", () => {
-    openReviewsModal(perfume, { onNotify: showToast });
-  });
-
-  const qrBtn = document.createElement("button");
-  qrBtn.type = "button";
-  qrBtn.className = "btn btn-secondary btn-sm";
-  qrBtn.textContent = "📱 QR Reçete";
-  qrBtn.setAttribute("aria-label", `${perfume.name} QR reçetesini aç`);
-  qrBtn.addEventListener("click", () => {
-    openQrRecipeModal(perfume, { onNotify: showToast });
-  });
-
-  footer.append(ratingChip, qrBtn, reviewBtn);
-  card.append(img, meta, title, desc, tagRow, footer);
+  card.append(img, meta, title, ...(knownAs ? [knownAs] : []), createNoteList(perfume), detailBtn);
+  applyImageFallback(img, perfume);
   return card;
 }
 
-function renderErrorState(message) {
-  if (!perfumeGrid) return;
-  perfumeGrid.replaceChildren();
+function renderShelfSkeletons() {
+  const cards = Array.from({ length: 4 }, () => {
+    const card = document.createElement("div");
+    card.className = "skeleton-card";
+    card.setAttribute("aria-hidden", "true");
+    return card;
+  });
+  seasonShelf.replaceChildren(...cards);
+}
 
+function renderShelfError(message) {
   const box = document.createElement("div");
   box.className = "state-box";
   const text = document.createElement("p");
   text.textContent = message;
-
   const retryBtn = document.createElement("button");
   retryBtn.type = "button";
   retryBtn.className = "btn btn-secondary";
   retryBtn.textContent = "Tekrar Dene";
-  retryBtn.addEventListener("click", loadCatalogPreview);
-
+  retryBtn.addEventListener("click", loadShelf);
   box.append(text, retryBtn);
-  perfumeGrid.appendChild(box);
+  seasonShelf.replaceChildren(box);
+  seasonStatus.textContent = "";
 }
 
-async function loadCatalogPreview() {
-  renderSkeletons(6);
+function syncShelfControls() {
+  seasonSection.dataset.season = shelf.season;
+  seasonTitle.textContent = SEASON_TITLES[shelf.season];
+  seasonRow.querySelectorAll("button").forEach((btn) => {
+    btn.setAttribute("aria-pressed", String(btn.dataset.seasonValue === shelf.season));
+  });
+  genderRow.querySelectorAll("button").forEach((btn) => {
+    btn.setAttribute("aria-pressed", String(btn.dataset.genderValue === shelf.gender));
+  });
+  const params = new URLSearchParams();
+  if (shelf.season) params.set("season", shelf.season);
+  if (shelf.gender) params.set("gender", shelf.gender);
+  seasonLink.href = `/catalog.html${params.size ? `?${params}` : ""}`;
+}
+
+async function loadShelf() {
+  if (!seasonShelf) return;
+  const seq = ++shelfSeq;
+  syncShelfControls();
+  if (!seasonShelf.children.length) renderShelfSkeletons();
   try {
-    const data = await fetchPerfumes(6);
-    const items = data.items || [];
-    if (!items.length) {
-      renderErrorState("Henüz listelenecek parfüm bulunamadı.");
+    const data = await fetchPerfumes({
+      season: shelf.season,
+      genderStyle: shelf.gender,
+      limit: 300,
+    });
+    if (seq !== shelfSeq) return;
+    const all = data.items || [];
+    if (!all.length) {
+      renderShelfError("Bu seçime uyan parfüm bulunamadı.");
       return;
     }
-
-    perfumeGrid.replaceChildren(...items.map(createPerfumeCard));
+    const items = shelf.gender ? all.slice(0, SHELF_SIZE) : pickMixed(all, SHELF_SIZE);
+    seasonShelf.replaceChildren(...items.map(createShelfItem));
+    seasonStatus.textContent = `${all.length} parfümden ${items.length} tanesi gösteriliyor. Bazı görseller temsilîdir.`;
   } catch (error) {
-    renderErrorState(
-      error?.message || "Parfümler şu anda yüklenemedi. Sunucunun çalıştığından emin olup tekrar dene."
-    );
+    if (seq === shelfSeq) {
+      renderShelfError(error?.message || "Parfümler şu anda yüklenemedi. Lütfen tekrar dene.");
+    }
   }
 }
 
-async function loadHealthStatus() {
-  try {
-    const health = await fetchHealth();
-    if (perfumeCountValue && typeof health.perfume_count === "number") {
-      perfumeCountValue.textContent = `${health.perfume_count}+`;
-    }
-    if (apiStatusText) {
-      apiStatusText.textContent = "API bağlantısı aktif";
-    }
-  } catch (_error) {
-    if (apiStatusText) {
-      apiStatusText.textContent = "API bağlantısı bekleniyor";
-    }
-  }
+function initShelf() {
+  seasonRow?.addEventListener("click", (event) => {
+    const btn = event.target.closest("button");
+    if (!btn) return;
+    shelf.season = btn.dataset.seasonValue;
+    loadShelf();
+  });
+  genderRow?.addEventListener("click", (event) => {
+    const btn = event.target.closest("button");
+    if (!btn) return;
+    shelf.gender = btn.dataset.genderValue;
+    loadShelf();
+  });
 }
 
 initShell({
   onReconnect: () => {
-    loadHealthStatus();
-    loadCatalogPreview();
+    loadShelf();
+    loadDailyScent();
   },
 });
-loadHealthStatus();
-loadCatalogPreview();
-initTasteOnboarding();
+initFamilies();
+initDailyScent({ onNotify: showToast });
+initShelf();
+loadShelf();
+loadHomeReviews();
+initTasteOnboarding({ onNotify: showToast });
+keepHashTarget();

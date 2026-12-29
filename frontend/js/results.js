@@ -1,12 +1,13 @@
-import { isFavorite, toggleFavorite } from "./favorites.js";
-import { applyImageFallback } from "./image-fallback.js";
-import { openQrRecipeModal } from "./qr-modal.js";
-import { formatRatingText } from "./reviews-render.js";
+import { isFavorite, toggleFavorite } from "./favorites.js?v=30";
+import { applyImageFallback } from "./image-fallback.js?v=30";
+import { createKnownAs } from "./perfume-info.js?v=30";
+import { openQrRecipeModal } from "./qr-modal.js?v=30";
+import { formatRatingText } from "./reviews-render.js?v=30";
 
 const TIER_LABELS = {
-  ekonomik: "Ekonomik / Muadil",
-  orta: "Orta Segment",
-  lüks: "Lüks / Niş",
+  ekonomik: "Ekonomik",
+  orta: "Orta fiyat",
+  lüks: "Lüks",
 };
 
 function createNoteRow(label, notesText) {
@@ -37,10 +38,10 @@ function buildPerfumeResultCard(perfume, badgeLabel, isPrimary, handlers) {
   const topBar = document.createElement("div");
   topBar.className = "perfume-meta";
   const labelSpan = document.createElement("span");
-  labelSpan.textContent = `${badgeLabel} • ${perfume.brand}`;
+  labelSpan.textContent = badgeLabel;
   const scoreBadge = document.createElement("span");
   scoreBadge.className = "match-badge";
-  scoreBadge.textContent = `%${perfume.match_score} Uyum`;
+  scoreBadge.textContent = `%${perfume.match_score} uyum`;
   topBar.append(labelSpan, scoreBadge);
 
   const img = document.createElement("img");
@@ -49,12 +50,18 @@ function buildPerfumeResultCard(perfume, badgeLabel, isPrimary, handlers) {
   img.alt = `${perfume.brand} ${perfume.name} parfüm görseli`;
   img.loading = "lazy";
   img.decoding = "async";
-  img.width = 480;
-  img.height = 360;
+  img.width = 960;
+  img.height = 720;
   applyImageFallback(img, perfume);
 
   const title = document.createElement("h3");
-  title.textContent = perfume.name;
+  const titleLink = document.createElement("a");
+  titleLink.href = perfume.page_url;
+  titleLink.textContent = perfume.name;
+  title.appendChild(titleLink);
+  const brand = document.createElement("p");
+  brand.className = "rs-brand";
+  brand.textContent = perfume.brand;
 
   const ratingChip = document.createElement("span");
   ratingChip.className = "perfume-rating-chip";
@@ -63,14 +70,14 @@ function buildPerfumeResultCard(perfume, badgeLabel, isPrimary, handlers) {
 
   const reason = document.createElement("p");
   reason.className = "reason-box";
-  reason.textContent = `Neden sana yakışır? ${perfume.why_it_fits}`;
+  reason.textContent = perfume.why_it_fits;
 
   const pyramid = document.createElement("div");
   pyramid.className = "pyramid-box";
   pyramid.append(
-    createNoteRow("Üst Notalar", perfume.top_notes),
-    createNoteRow("Orta Notalar", perfume.heart_notes),
-    createNoteRow("Alt Notalar", perfume.base_notes)
+    createNoteRow("Üst", perfume.top_notes),
+    createNoteRow("Kalp", perfume.heart_notes),
+    createNoteRow("Dip", perfume.base_notes)
   );
 
   const scores = document.createElement("div");
@@ -98,7 +105,7 @@ function buildPerfumeResultCard(perfume, badgeLabel, isPrimary, handlers) {
   const tryBtn = document.createElement("button");
   tryBtn.type = "button";
   tryBtn.className = "btn btn-primary btn-sm";
-  tryBtn.textContent = "Bu Kokuyu Yakınımda Dene";
+  tryBtn.textContent = "Yakınımda Dene";
   tryBtn.addEventListener("click", () => handlers.onTryNearby(perfume));
 
   const reviewBtn = document.createElement("button");
@@ -114,7 +121,7 @@ function buildPerfumeResultCard(perfume, badgeLabel, isPrimary, handlers) {
   const syncFavState = (active) => {
     favBtn.classList.toggle("is-active", active);
     favBtn.setAttribute("aria-pressed", String(active));
-    favBtn.textContent = active ? "♥ Favorilerde" : "♡ Favorilere Ekle";
+    favBtn.textContent = active ? "Favorilerde" : "Favorilere Ekle";
   };
   syncFavState(isFavorite(perfume.id));
 
@@ -127,7 +134,7 @@ function buildPerfumeResultCard(perfume, badgeLabel, isPrimary, handlers) {
   const qrBtn = document.createElement("button");
   qrBtn.type = "button";
   qrBtn.className = "btn btn-secondary btn-sm";
-  qrBtn.textContent = "📱 Parfümcüye Göster (QR)";
+  qrBtn.textContent = "Parfümcüye Göster";
   qrBtn.addEventListener("click", () => {
     openQrRecipeModal(perfume, {
       skin: handlers.skinType || "",
@@ -137,7 +144,8 @@ function buildPerfumeResultCard(perfume, badgeLabel, isPrimary, handlers) {
   });
 
   actions.append(tryBtn, qrBtn, reviewBtn, favBtn);
-  card.append(topBar, img, title, ratingChip, reason, pyramid, scores, seasonsRow, actions);
+  const knownAs = createKnownAs(perfume);
+  card.append(topBar, img, brand, title, ...(knownAs ? [knownAs] : []), ...(perfume.review_count ? [ratingChip] : []), reason, pyramid, scores, seasonsRow, actions);
   return card;
 }
 
@@ -145,12 +153,12 @@ export function renderRecommendations(container, data, handlers) {
   if (!container) return;
   container.replaceChildren();
 
-  const primaryCard = buildPerfumeResultCard(data.primary, "Ana Öneri", true, handlers);
+  const primaryCard = buildPerfumeResultCard(data.primary, "İlk önerimiz", true, handlers);
   container.appendChild(primaryCard);
 
   const altHeading = document.createElement("h3");
   altHeading.className = "subsection-title";
-  altHeading.textContent = "Sana Yakışan Diğer Seçenekler";
+  altHeading.textContent = "Diğer seçeneklerin";
   container.appendChild(altHeading);
 
   const altGrid = document.createElement("div");
@@ -159,13 +167,13 @@ export function renderRecommendations(container, data, handlers) {
 
   (data.alternatives || []).forEach((perfume, idx) => {
     altGrid.appendChild(
-      buildPerfumeResultCard(perfume, `Alternatif ${idx + 1}`, false, handlers)
+      buildPerfumeResultCard(perfume, "Alternatif", false, handlers)
     );
   });
 
   if (showDupe) {
     altGrid.appendChild(
-      buildPerfumeResultCard(data.dupe_option, "Muadil / Ekonomik", false, handlers)
+      buildPerfumeResultCard(data.dupe_option, "Bütçe dostu", false, handlers)
     );
   }
 

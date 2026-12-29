@@ -39,6 +39,8 @@ def _compact_perfume(
         "gender_style": perfume["gender_style"],
         "price_tier": perfume["price_tier"],
         "image_url": perfume["image_url"],
+        "page_url": perfume["page_url"],
+        "description": perfume["description"],
         "top_notes": perfume["top_notes"],
         "heart_notes": perfume["heart_notes"],
         "base_notes": perfume["base_notes"],
@@ -61,7 +63,7 @@ def _score_layering(target: Dict[str, Any], candidate: Dict[str, Any]) -> Tuple[
         complements = LAYERING_COMPLEMENTS.get(t_tag, ())
         for c_tag in cand_tags:
             if c_tag in complements and c_tag != t_tag:
-                complement_hits.append(f"{t_tag} + {c_tag}")
+                complement_hits.append(f"{t_tag} ve {c_tag}")
 
     season_overlap = len(set(target.get("seasons", [])) & set(candidate.get("seasons", [])))
     distinct_primary = (
@@ -79,7 +81,7 @@ def _score_layering(target: Dict[str, Any], candidate: Dict[str, Any]) -> Tuple[
 
     if complement_hits:
         pair_label = complement_hits[0]
-        reason = f"{pair_label} kontrastıyla katmanlamada derinlik ve kalıcılık sağlar."
+        reason = f"Üst üste sıkıldığında {pair_label} karşıtlığı kurar."
     else:
         reason = f"{candidate['top_notes']} açılışıyla {target['base_notes']} tabanını dengeler."
     return score, reason
@@ -109,12 +111,12 @@ def _score_similar(target: Dict[str, Any], candidate: Dict[str, Any]) -> Tuple[f
 
     if shared_notes:
         notes_preview = ", ".join(shared_notes[:2])
-        reason = f"Ortak {notes_preview} notalarıyla çok yakın bir koku imzası sunar."
+        reason = f"Ortak notaları: {notes_preview}."
     elif shared_tags:
         tags_preview = ", ".join(shared_tags[:2])
-        reason = f"Benzer {tags_preview} karakteri ve mevsim uyumuyla güçlü bir alternatiftir."
+        reason = f"Ortak karakterleri: {tags_preview}."
     else:
-        reason = "Benzer kalıcılık ve atmosfer çizgisinde sevilebilecek bir seçenektir."
+        reason = "Kalıcılığı ve mevsimi yakın bir seçenek."
 
     return score, reason
 
@@ -134,7 +136,7 @@ def get_perfume_pairings(perfumes: List[Dict[str, Any]], perfume_id: int) -> Dic
     layering_ranked.sort(key=lambda x: (x[0], x[1]["longevity_score"], -x[1]["id"]), reverse=True)
 
     layering = [
-        _compact_perfume(cand, reason, "Katmanlama Partneri")
+        _compact_perfume(cand, reason, "Üstüne sık")
         for _score, cand, reason in layering_ranked[:2]
     ]
 
@@ -151,7 +153,7 @@ def get_perfume_pairings(perfumes: List[Dict[str, Any]], perfume_id: int) -> Dic
         if len(chosen_similar) >= 2:
             break
         label = (
-            "Ekonomik Muadil"
+            "Bütçe Dostu"
             if cand["price_tier"] == "ekonomik" and target["price_tier"] != "ekonomik"
             else "Benzer Koku"
         )
@@ -166,7 +168,7 @@ def get_perfume_pairings(perfumes: List[Dict[str, Any]], perfume_id: int) -> Dic
             None,
         )
         if dupe_match:
-            chosen_similar.append((dupe_match[0], dupe_match[1], "Ekonomik Muadil"))
+            chosen_similar.append((dupe_match[0], dupe_match[1], "Bütçe Dostu"))
             used_ids.add(dupe_match[0]["id"])
 
     for _score, cand, reason in similar_ranked:
@@ -174,7 +176,7 @@ def get_perfume_pairings(perfumes: List[Dict[str, Any]], perfume_id: int) -> Dic
             break
         if cand["id"] in used_ids:
             continue
-        label = "Niş Alternatif" if cand["price_tier"] == "lüks" else "Benzer Koku"
+        label = "Benzer Koku"
         chosen_similar.append((cand, reason, label))
         used_ids.add(cand["id"])
 

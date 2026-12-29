@@ -58,8 +58,8 @@ def build_perfume_recipe(
 
     tags_text = ", ".join(target.get("floral_tags", [])[:3])
     perfumer_summary = (
-        f"{target['name']} ({recommended_conc}): {tags_text} DNA'sında; "
-        f"%{top_pct} üst, %{heart_pct} kalp, %{base_pct} dip nota dengesi."
+        f"{target['brand']} {target['name']} ({concentration}): {tags_text} karakterinde. "
+        f"Tahmini denge: %{top_pct} üst, %{heart_pct} kalp, %{base_pct} dip nota."
     )
 
     advice_parts = []
@@ -76,9 +76,11 @@ def build_perfume_recipe(
         "perfume_id": target["id"],
         "name": target["name"],
         "brand": target["brand"],
+        "known_as": target.get("known_as", ""),
         "gender_style": target["gender_style"],
         "price_tier": target["price_tier"],
         "image_url": target["image_url"],
+        "page_url": target["page_url"],
         "concentration": concentration,
         "recommended_concentration": recommended_conc,
         "longevity_score": target["longevity_score"],

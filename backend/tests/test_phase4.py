@@ -15,7 +15,7 @@ if str(ROOT_DIR) not in sys.path:
 from backend.app import app, reviews_post_rate_limiter
 from backend.database import get_connection, init_db
 from backend.seed_data import seed_perfumes
-from backend.seed_reviews import seed_reviews
+from backend.tests.helpers import add_test_reviews
 
 
 class Phase4Tests(unittest.IsolatedAsyncioTestCase):
@@ -27,7 +27,7 @@ class Phase4Tests(unittest.IsolatedAsyncioTestCase):
         os.environ["DATABASE_URL"] = f"sqlite:///{cls._db_path.as_posix()}"
         init_db()
         seed_perfumes()
-        seed_reviews()
+        add_test_reviews()
 
     @classmethod
     def tearDownClass(cls) -> None:
@@ -41,7 +41,7 @@ class Phase4Tests(unittest.IsolatedAsyncioTestCase):
     def setUp(self) -> None:
         reviews_post_rate_limiter.reset()
 
-    def test_reviews_table_indexes_and_idempotent_seed(self) -> None:
+    def test_reviews_table_indexes(self) -> None:
         with closing(get_connection()) as conn:
             idx_rows = conn.execute("PRAGMA index_list('reviews');").fetchall()
             idx_names = {row["name"] for row in idx_rows}
@@ -49,7 +49,6 @@ class Phase4Tests(unittest.IsolatedAsyncioTestCase):
 
             count_before = conn.execute("SELECT COUNT(*) AS c FROM reviews;").fetchone()["c"]
             self.assertGreaterEqual(count_before, 10)
-            self.assertEqual(seed_reviews(), 0)
 
     async def test_get_reviews_pagination_sorting_and_skin_filter(self) -> None:
         transport = httpx.ASGITransport(app=app)
@@ -92,9 +91,11 @@ class Phase4Tests(unittest.IsolatedAsyncioTestCase):
             body = res.json()
             created = body["review"]
 
-            self.assertNotIn("<script>", created["comment"])
-            self.assertIn("&lt;script&gt;alert(1)&lt;/script&gt;", created["comment"])
-            self.assertNotIn("<b>", created["author_name"])
+            # Yazıldığı gibi döner; arayüz yalnızca textContent kullandığı için çalıştırılamaz
+            self.assertEqual(created["comment"], payload["comment"])
+            page = await client.get("/api/perfumes/2")
+            html = (await client.get(page.json()["page_url"])).text
+            self.assertNotIn("<script>alert", html)
             self.assertEqual(body["summary"]["review_count"], before["review_count"] + 1)
             self.assertNotEqual(body["summary"]["average_rating"], before["average_rating"])
 
@@ -161,7 +162,7 @@ class Phase4Tests(unittest.IsolatedAsyncioTestCase):
 
     def test_frontend_review_files_never_use_innerhtml(self) -> None:
         js_dir = ROOT_DIR / "frontend" / "js"
-        for filename in ("reviews-modal.js", "reviews-render.js", "reviews-form.js"):
+        for filename in ("reviews-modal.js", "reviews-section.js", "reviews-render.js", "reviews-form.js"):
             content = (js_dir / filename).read_text(encoding="utf-8")
             self.assertNotIn("innerHTML", content, f"{filename} must not use innerHTML")
 

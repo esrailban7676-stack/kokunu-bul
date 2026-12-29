@@ -1,0 +1,38 @@
+/* Parfüm sayfası */
+.pf-grid { display: grid; gap: 1.75rem; align-items: center; }
+.pf-art { width: 100%; border-radius: 32px; }
+.pf-figure { margin: 0; }
+.pf-figure figcaption { margin-top: 0.6rem; font-size: 0.84rem; }
+.pf-brand { margin: 0 0 0.35rem; font-size: 1.1rem; font-weight: 700; }
+.pf-hero h1 { font-size: clamp(2.7rem, 6vw, 5rem); }
+.pg-hero .pf-desc { margin: 1.1rem 0 0; max-width: 46ch; font-size: 1.15rem; }
+.pf-facts { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.25rem 0 0; padding: 0; list-style: none; }
+.pf-facts li { padding: 0.35rem 0.95rem; border-radius: 999px; background: #FFFFFF; font-size: 0.9rem; font-weight: 700; }
+.pf-links { display: flex; flex-wrap: wrap; gap: 0 1.4rem; margin-top: 0.75rem; }
+.pf-links a, .pf-links button { min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font-size: 0.96rem; font-weight: 700; line-height: 44px; text-decoration: underline; text-underline-offset: 5px; }
+.pf-body { display: grid; gap: clamp(3rem, 7vw, 4.75rem); padding-block: clamp(2.75rem, 6vw, 4.5rem) 5rem; }
+.pf-body > section { min-width: 0; }
+.pf-body .hm-title { margin-bottom: 1.25rem; font-size: clamp(2.1rem, 4.4vw, 3.1rem); }
+.pf-notes { display: grid; gap: 1rem; }
+.pf-notes > div { padding: 1.5rem; border-radius: 26px; background: #FFFFFF; }
+.pf-notes h3 { margin: 0; font-family: var(--font-serif); font-size: 1.8rem; line-height: 1; }
+.pf-notes p { margin: 0.25rem 0 1rem; color: var(--text-muted); font-size: 0.92rem; }
+.pf-notes ul { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+.pf-notes li a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1rem; border-radius: 999px; background: #F3EFE8; font-size: 0.94rem; font-weight: 600; }
+.pf-notes li a:hover { background: var(--scent-bg); color: var(--scent-ink); }
+.pf-use-grid { display: grid; gap: 1.5rem 3rem; }
+.pf-meter { display: grid; grid-template-columns: 6rem 1fr auto; align-items: center; gap: 0.75rem; padding-block: 0.6rem; font-weight: 600; }
+.pf-dots { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
+.pf-dots i { height: 10px; border-radius: 999px; background: #E3DCD0; }
+.pf-dots i.is-on { background: var(--scent-ink); }
+.pf-use dl { display: grid; grid-template-columns: 6rem 1fr; gap: 0.75rem; align-content: start; margin: 0; padding-top: 0.6rem; }
+.pf-use dt { font-weight: 700; }
+.pf-use dd { margin: 0; }
+.pf-body .hm-cards { margin-top: 0; }
+.pf-why { margin: 0.6rem 0 0; color: var(--text-muted); font-size: 0.92rem; }
+.pf-reviews { display: grid; gap: 1.25rem; max-width: 820px; }
+@media (min-width: 860px) {
+  .pf-grid { grid-template-columns: 1.05fr 1fr; gap: 3.5rem; }
+  .pf-notes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .pf-use-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

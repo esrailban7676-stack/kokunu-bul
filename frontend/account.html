@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Kokunu Bul hesabını aç; favorilerin ve koku geçmişin her cihazında seninle olsun.">
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#F5B5C4">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:site_name" content="Kokunu Bul">
+  <meta property="og:title" content="Hesabım | Kokunu Bul">
+  <meta property="og:description" content="Kokunu Bul hesabını aç; favorilerin ve koku geçmişin her cihazında seninle olsun.">
+  <meta property="og:image" content="/assets/perfumes/amber-gold.webp">
+  <title>Hesabım | Kokunu Bul</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" href="/assets/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/tokens.css?v=30">
+  <link rel="stylesheet" href="/css/layout.css?v=30">
+  <link rel="stylesheet" href="/css/styles.css?v=30">
+  <link rel="stylesheet" href="/css/phase7.css?v=30">
+  <link rel="stylesheet" href="/css/home.css?v=30">
+  <link rel="stylesheet" href="/css/home-sections.css?v=30">
+  <link rel="stylesheet" href="/css/reviews.css?v=30">
+  <link rel="stylesheet" href="/css/account.css?v=30">
+  <link rel="stylesheet" href="/css/theme.css?v=30">
+</head>
+<body class="home" data-scent="floral">
+  <a class="skip-link" href="#main-content">İçeriğe geç</a>
+
+  <header class="hm-header">
+    <div class="hm-wrap hm-header-inner">
+      <a class="hm-logo" href="/" aria-label="Kokunu Bul ana sayfa">Kokunu Bul</a>
+      <nav class="hm-nav" aria-label="Ana gezinme">
+        <a href="/">Ana Sayfa</a>
+        <a href="/quiz.html">Test</a>
+        <a href="/catalog.html">Katalog</a>
+        <a href="/gift.html">Hediye Seç</a>
+        <a href="/stores.html">Parfümcüler</a>
+        <a href="#favoriler" data-open-favorites="true">Favorilerim <span class="fav-badge" data-fav-count>0</span></a>
+        <details class="hm-more">
+          <summary>Tüm Özellikler</summary>
+          <div class="hm-more-panel">
+            <a href="/#gunun-kokusu"><strong>Günün Kokusu</strong><span>Bugünkü havaya göre bir öneri al.</span></a>
+            <a href="/catalog.html"><strong>Nota Kaşifi</strong><span>Sevdiğin notayı yaz, içinde geçen parfümleri gör.</span></a>
+            <a href="/catalog.html"><strong>Karşılaştır</strong><span>Katalogda Kıyasla düğmesine bas, üç parfümü yan yana koy.</span></a>
+            <a href="/quiz.html"><strong>Koku Kimliğin</strong><span>Testi çöz, sonucunu kart yapıp paylaş.</span></a>
+            <a href="/#tasteOnboardingSection"><strong>Kullandığın Kokular</strong><span>Şişeleri işaretle, sana göre yeni keşifler çıksın.</span></a>
+            <a href="/account.html"><strong>Koku Günlüğü</strong><span>Üye ol, hangi gün ne sıktığını not et.</span></a>
+            <a href="/catalog.html"><strong>Parfümcüye Göster</strong><span>Parfümün sayfasındaki bağlantıdan QR reçetesini aç.</span></a>
+            <a href="/#yorumlar"><strong>Yorumlar</strong><span>Kullananların ne dediğini oku.</span></a>
+            <a href="/iletisim.html"><strong>Sorular ve İletişim</strong><span>Merak ettiğini oku ya da bize yaz.</span></a>
+          </div>
+        </details>
+      </nav>
+      <a class="hm-account" href="/account.html" data-account-link aria-current="page">Giriş Yap</a>
+    </div>
+  </header>
+
+  <main id="main-content" class="ac-stage">
+    <div id="guestView" class="hm-wrap ac-grid">
+      <div class="ac-intro">
+        <h1>Kokuların seninle gelsin.</h1>
+        <p>Üye ol, favorilerin ve koku geçmişin her cihazında hazır olsun. Buradayken seçtiklerin hesabına eklenir.</p>
+      </div>
+
+      <div class="ac-card">
+        <div class="ac-tabs" role="group" aria-label="Hesap işlemi seç">
+          <button type="button" data-tab="register" aria-pressed="true">Kayıt Ol</button>
+          <button type="button" data-tab="login" aria-pressed="false">Giriş Yap</button>
+        </div>
+
+        <form id="registerForm" class="ac-form" method="post">
+          <label>Adın
+            <input name="name" type="text" autocomplete="given-name" minlength="2" maxlength="40" required>
+          </label>
+          <label>E-posta
+            <input name="email" type="email" autocomplete="email" maxlength="254" required>
+          </label>
+          <label>Şifre
+            <input name="password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required aria-describedby="passwordHint">
+          </label>
+          <span id="passwordHint" class="ac-hint">En az 8 karakter. Unutmayacağın birkaç kelime iyi çalışır.</span>
+          <label class="ac-check">
+            <input name="accept" type="checkbox" required>
+            <span>Adımın, e-postamın, favorilerimin, koku geçmişimin, günlüğümün ve yorumlarımın hesabım için saklanmasını kabul ediyorum. <a href="/gizlilik.html" target="_blank" rel="noopener">Gizlilik metnini</a> okudum. Hesabımı istediğim zaman silebilirim.</span>
+          </label>
+          <p class="ac-error" data-error role="alert"></p>
+          <button class="hm-btn" type="submit">Hesabımı Aç</button>
+        </form>
+
+        <form id="loginForm" class="ac-form is-hidden" method="post">
+          <label>E-posta
+            <input name="email" type="email" autocomplete="email" maxlength="254" required>
+          </label>
+          <label>Şifre
+            <input name="password" type="password" autocomplete="current-password" maxlength="128" required>
+          </label>
+          <p class="ac-error" data-error role="alert"></p>
+          <button class="hm-btn" type="submit">Giriş Yap</button>
+          <button id="forgotBtn" class="ac-link" type="button">Şifremi unuttum</button>
+        </form>
+
+        <form id="forgotForm" class="ac-form is-hidden" method="post">
+          <p class="ac-hint">E-postanı yaz, şifreni yenilemen için bir bağlantı gönderelim. Bağlantı 30 dakika geçerli.</p>
+          <label>E-posta
+            <input name="email" type="email" autocomplete="email" maxlength="254" required>
+          </label>
+          <p class="ac-error" data-error role="alert"></p>
+          <button class="hm-btn" type="submit">Bağlantı Gönder</button>
+        </form>
+
+        <form id="resetForm" class="ac-form is-hidden" method="post">
+          <label>Yeni şifren
+            <input name="next" type="password" autocomplete="new-password" minlength="8" maxlength="128" required>
+          </label>
+          <p class="ac-error" data-error role="alert"></p>
+          <button class="hm-btn" type="submit">Şifremi Yenile</button>
+        </form>
+      </div>
+    </div>
+
+    <div id="memberView" class="hm-wrap ac-grid is-hidden">
+      <div class="ac-intro">
+        <h1 id="memberName">Merhaba</h1>
+        <p>Favorilerin, koku günlüğün ve yorumların hesabında. Test sonuçların koku geçmişine göre şekilleniyor.</p>
+        <div class="hm-actions">
+          <a class="hm-btn" href="/quiz.html">Kokumu Bul</a>
+          <a class="hm-btn hm-btn--line" href="/catalog.html">Kataloğu Gez</a>
+        </div>
+      </div>
+
+      <div class="ac-card">
+        <h2>Hesabın</h2>
+        <p id="memberEmail" class="ac-email"></p>
+        <div id="verifyBox" class="ac-verify is-hidden">
+          <p>E-posta adresin henüz doğrulanmadı. Şifreni unutursan hesabına ulaşabilmen için doğrula.</p>
+          <button id="verifySendBtn" class="btn btn-secondary btn-sm" type="button">Doğrulama Bağlantısı Gönder</button>
+        </div>
+        <div class="ac-stats">
+          <a href="#favoriler" data-open-favorites="true"><strong id="memberFavorites">0</strong>favori parfüm</a>
+          <a href="/#tasteOnboardingSection"><strong id="memberHistory">0</strong>işaretlenen koku</a>
+        </div>
+        <a id="adminLink" class="btn btn-secondary is-hidden" href="/admin.html">Yönetici Paneli</a>
+        <button id="logoutBtn" class="btn btn-secondary" type="button">Çıkış Yap</button>
+
+        <details class="ac-more">
+          <summary>Şifremi değiştir</summary>
+          <form id="passwordForm" class="ac-form" method="post">
+            <label>Şu anki şifren
+              <input name="current" type="password" autocomplete="current-password" maxlength="128" required>
+            </label>
+            <label>Yeni şifren
+              <input name="next" type="password" autocomplete="new-password" minlength="8" maxlength="128" required>
+            </label>
+            <p class="ac-error" data-error role="alert"></p>
+            <button class="hm-btn" type="submit">Şifremi Değiştir</button>
+          </form>
+        </details>
+        <details class="ac-more">
+          <summary>Hesabımı sil</summary>
+          <form id="deleteForm" class="ac-form" method="post">
+            <p class="ac-hint">Hesabın, favorilerin, koku geçmişin, günlüğün ve hesabınla yazdığın yorumlar kalıcı olarak silinir. Bu işlem geri alınamaz.</p>
+            <label>Şifren
+              <input name="password" type="password" autocomplete="current-password" maxlength="128" required>
+            </label>
+            <p class="ac-error" data-error role="alert"></p>
+            <button class="hm-btn ac-danger" type="submit">Hesabımı Kalıcı Olarak Sil</button>
+          </form>
+        </details>
+      </div>
+    </div>
+
+    <div id="memberPanels" class="hm-wrap is-hidden">
+      <section id="gunluk" class="ac-panel" aria-labelledby="diary-title">
+        <h2 id="diary-title">Koku günlüğüm</h2>
+        <div id="diaryContent"></div>
+      </section>
+      <section id="yorumlarim" class="ac-panel" aria-labelledby="reviews-title">
+        <h2 id="reviews-title">Yorumlarım</h2>
+        <div id="myReviewsContent"></div>
+      </section>
+    </div>
+  </main>
+
+  <aside id="favoritesDrawer" class="drawer-backdrop" aria-label="Favori parfümlerim">
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <h2 class="section-title">Favorilerim</h2>
+        <button id="closeFavoritesBtn" class="btn btn-secondary btn-sm" type="button" aria-label="Favoriler penceresini kapat">
+          Kapat
+        </button>
+      </div>
+      <div id="favoritesList"></div>
+    </div>
+  </aside>
+
+  <footer class="hm-footer">
+    <div class="hm-wrap">
+      <nav class="hm-footer-nav" aria-label="Alt gezinme">
+        <a href="/">Ana Sayfa</a>
+        <a href="/quiz.html">Koku Testi</a>
+        <a href="/catalog.html">Katalog</a>
+        <a href="/gift.html">Hediye Seç</a>
+        <a href="/stores.html">Parfümcüler</a>
+        <a href="/iletisim.html">İletişim</a>
+        <a href="/gizlilik.html">Gizlilik</a>
+        <a href="/kosullar.html">Kullanım Koşulları</a>
+      </nav>
+      <p>© 2026 Kokunu Bul. Bağımsız bir keşif sitesidir; adı geçen markalarla bağlantısı yoktur.</p>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/js/account.js?v=30"></script>
+</body>
+</html>

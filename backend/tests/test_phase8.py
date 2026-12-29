@@ -14,7 +14,7 @@ if str(ROOT_DIR) not in sys.path:
 from backend.app import app
 from backend.database import init_db, invalidate_perfume_cache
 from backend.seed_data import seed_perfumes
-from backend.seed_reviews import seed_reviews
+from backend.tests.helpers import add_test_reviews
 
 
 class Phase8Tests(unittest.IsolatedAsyncioTestCase):
@@ -26,7 +26,7 @@ class Phase8Tests(unittest.IsolatedAsyncioTestCase):
         os.environ["DATABASE_URL"] = f"sqlite:///{cls._db_path.as_posix()}"
         init_db()
         seed_perfumes()
-        seed_reviews()
+        add_test_reviews()
 
     @classmethod
     def tearDownClass(cls) -> None:

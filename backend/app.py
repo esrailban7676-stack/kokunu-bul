@@ -3,6 +3,7 @@ from pathlib import Path
 from typing import Optional
 
 from dotenv import load_dotenv
+import httpx
 from fastapi import Depends, FastAPI, HTTPException, Path as PathParam, Query, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
@@ -13,16 +14,29 @@ FRONTEND_DIR = BASE_DIR / "frontend"
 load_dotenv(BASE_DIR / ".env")
 
 try:
+    from backend.admin import router as admin_router
+    from backend.auth import COOKIE_NAME, require_same_origin, router as auth_router
+    from backend.auth_store import get_session_user
+    from backend.body_limit import BodyLimitMiddleware
     from backend.cache import CachedStaticFiles
+    from backend.catalog_query import recommended_order
+    from backend.contact import router as contact_router
+    from backend.daily_routes import router as daily_router
     from backend.database import get_perfume_count, init_db, list_perfumes, perfume_exists
+    from backend.diary import router as diary_router
     from backend.errors import register_error_handlers
+    from backend.my_reviews import router as my_reviews_router
+    from backend.osm_search import find_place
+    from backend.pages import _base_url, router as pages_router
     from backend.pairings import get_perfume_pairings
+    from backend.password_reset import router as password_reset_router
     from backend.qr import generate_qr_svg
     from backend.recipe import build_perfume_recipe
     from backend.recommender import QuizAnswers, recommend_perfumes
     from backend.taste_profile import TasteProfileRequest, build_taste_profile
     from backend.reviews import (
         ReviewCreate,
+        list_latest_reviews,
         create_perfume_review,
         list_perfume_reviews,
     )
@@ -33,19 +47,33 @@ try:
         is_production,
     )
     from backend.seed_data import seed_perfumes
-    from backend.seed_reviews import seed_reviews
+    from backend.seed_reviews import remove_sample_reviews
     from backend.shops import find_nearby_shops
+    from backend.telemetry import router as telemetry_router
 except ImportError:
+    from admin import router as admin_router
+    from auth import COOKIE_NAME, require_same_origin, router as auth_router
+    from auth_store import get_session_user
+    from body_limit import BodyLimitMiddleware
     from cache import CachedStaticFiles
+    from catalog_query import recommended_order
+    from contact import router as contact_router
+    from daily_routes import router as daily_router
     from database import get_perfume_count, init_db, list_perfumes, perfume_exists
+    from diary import router as diary_router
     from errors import register_error_handlers
+    from my_reviews import router as my_reviews_router
+    from osm_search import find_place
+    from pages import _base_url, router as pages_router
     from pairings import get_perfume_pairings
+    from password_reset import router as password_reset_router
     from qr import generate_qr_svg
     from recipe import build_perfume_recipe
     from recommender import QuizAnswers, recommend_perfumes
     from taste_profile import TasteProfileRequest, build_taste_profile
     from reviews import (
         ReviewCreate,
+        list_latest_reviews,
         create_perfume_review,
         list_perfume_reviews,
     )
@@ -56,8 +84,9 @@ except ImportError:
         is_production,
     )
     from seed_data import seed_perfumes
-    from seed_reviews import seed_reviews
+    from seed_reviews import remove_sample_reviews
     from shops import find_nearby_shops
+    from telemetry import router as telemetry_router
 
 api_rate_limiter = InMemoryRateLimiter(max_requests=100, window_seconds=60)
 shops_rate_limiter = InMemoryRateLimiter(max_requests=30, window_seconds=60)
@@ -68,7 +97,7 @@ reviews_post_rate_limiter = InMemoryRateLimiter(max_requests=3, window_seconds=6
 async def lifespan(_app: FastAPI):
     init_db()
     seed_perfumes()
-    seed_reviews()
+    remove_sample_reviews()
     yield
 
 
@@ -87,6 +116,7 @@ app = FastAPI(
 register_error_handlers(app, FRONTEND_DIR)
 
 app.add_middleware(GZipMiddleware, minimum_size=500)
+app.add_middleware(BodyLimitMiddleware)
 app.add_middleware(SecurityHeadersMiddleware)
 app.add_middleware(
     CORSMiddleware,
@@ -110,7 +140,8 @@ def health_check() -> dict:
 @app.get("/api/perfumes", dependencies=[Depends(api_rate_limiter)])
 def get_perfumes(
     response: Response,
-    limit: Optional[int] = Query(default=None, ge=1, le=100),
+    limit: Optional[int] = Query(default=None, ge=1, le=300),
+    offset: int = Query(default=0, ge=0, le=5000),
     gender_style: Optional[str] = Query(default=None, pattern="^(kadın|erkek|unisex)$"),
     price_tier: Optional[str] = Query(default=None, pattern="^(ekonomik|orta|lüks)$"),
     q: Optional[str] = Query(default=None, max_length=80),
@@ -121,7 +152,6 @@ def get_perfumes(
 ) -> dict:
     """Return catalog perfumes with parameterized search, filters, sorting, and cache."""
     items = list_perfumes(
-        limit=limit,
         gender_style=gender_style,
         price_tier=price_tier,
         q=q,
@@ -131,7 +161,19 @@ def get_perfumes(
         sort=sort,
     )
     response.headers["Cache-Control"] = "public, max-age=120"
-    return {"items": items, "total": len(items)}
+    if sort == "default":
+        items = recommended_order(items)
+    page = items[offset : offset + limit] if limit else items[offset:]
+    return {"items": page, "total": len(items), "reviewed": sum(1 for item in items if item["review_count"])}
+
+
+@app.get("/api/perfumes/{perfume_id}", dependencies=[Depends(api_rate_limiter)])
+def get_perfume(perfume_id: int = PathParam(..., ge=1)) -> dict:
+    """Tek parfümün güncel bilgisi."""
+    for item in list_perfumes():
+        if item["id"] == perfume_id:
+            return item
+    raise HTTPException(status_code=404, detail="Parfüm bulunamadı.")
 
 
 @app.post("/api/recommend", dependencies=[Depends(api_rate_limiter)])
@@ -185,7 +227,7 @@ def get_perfume_qr_svg(
     if not perfume_exists(perfume_id):
         raise HTTPException(status_code=404, detail="Parfüm bulunamadı.")
 
-    base = str(request.base_url).rstrip("/")
+    base = _base_url(request)  # Host başlığını istemci değiştirebilir; ayarlı site adresi kullanılır
     params = [f"id={perfume_id}"]
     if skin:
         params.append(f"skin={skin}")
@@ -223,11 +265,12 @@ def get_perfume_reviews(
 @app.post(
     "/api/perfumes/{perfume_id}/reviews",
     status_code=201,
-    dependencies=[Depends(reviews_post_rate_limiter)],
+    dependencies=[Depends(require_same_origin), Depends(reviews_post_rate_limiter)],
 )
-def post_perfume_review(perfume_id: int, payload: ReviewCreate) -> dict:
+def post_perfume_review(perfume_id: int, payload: ReviewCreate, request: Request) -> dict:
     """Create a validated, sanitized perfume review with rate limit and honeypot."""
-    return create_perfume_review(perfume_id=perfume_id, payload=payload)
+    user = get_session_user(request.cookies.get(COOKIE_NAME))
+    return create_perfume_review(perfume_id=perfume_id, payload=payload, user_id=user["id"] if user else None)
 
 
 @app.get("/api/nearby-shops", dependencies=[Depends(shops_rate_limiter)])
@@ -242,6 +285,33 @@ async def get_nearby_shops(
     response.headers["Cache-Control"] = "no-store"
     return result
 
+
+@app.get("/api/konum-ara", dependencies=[Depends(shops_rate_limiter)])
+async def search_place(
+    response: Response, q: str = Query(..., min_length=2, max_length=120)
+) -> dict:
+    """Yazılan mahalle, ilçe veya caddeyi konuma çevirir."""
+    response.headers["Cache-Control"] = "no-store"
+    try:
+        return {"items": await find_place(q.strip())}
+    except (httpx.HTTPError, ValueError, KeyError, TypeError) as exc:
+        raise HTTPException(
+            status_code=503, detail="Adres araması şu an yanıt vermiyor. Listeden şehir seçebilirsin."
+        ) from exc
+
+
+@app.get("/api/reviews/latest", dependencies=[Depends(api_rate_limiter)])
+def get_latest_reviews(response: Response, limit: int = Query(default=6, ge=1, le=12)) -> dict:
+    """Ana sayfada gösterilen en yeni gerçek yorumlar."""
+    response.headers["Cache-Control"] = "no-store"
+    return {"items": list_latest_reviews(limit)}
+
+
+for api_router in (
+    auth_router, password_reset_router, my_reviews_router, diary_router, daily_router, admin_router,
+    contact_router, telemetry_router, pages_router,
+):
+    app.include_router(api_router)
 
 if FRONTEND_DIR.exists():
     app.mount("/", CachedStaticFiles(directory=str(FRONTEND_DIR), html=True), name="frontend")

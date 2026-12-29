@@ -11,7 +11,7 @@ export function renderStarsText(score) {
 }
 
 export function formatRatingText(avgRating, reviewCount) {
-  if (!reviewCount) return "★ Yeni • İlk yorumu yaz";
+  if (!reviewCount) return "Henüz yorum yok";
   return `★ ${Number(avgRating).toFixed(1)} (${reviewCount} yorum)`;
 }
 

@@ -1,12 +1,12 @@
-import { isFavorite } from "./favorites.js";
-import { applyImageFallback } from "./image-fallback.js";
-import { openQrRecipeModal } from "./qr-modal.js";
-import { formatRatingText } from "./reviews-render.js";
+import { make, makeButton } from "./dom.js?v=30";
+import { applyImageFallback } from "./image-fallback.js?v=30";
+import { createKnownAs, createNoteList } from "./perfume-info.js?v=30";
+import { formatRatingText } from "./reviews-render.js?v=30";
 
 export const TIER_LABELS = {
   ekonomik: "Ekonomik",
   orta: "Orta",
-  lüks: "Lüks / Niş",
+  lüks: "Lüks",
 };
 
 export function renderFilterChips(container, options, activeValue, onSelect) {
@@ -60,120 +60,37 @@ export function renderCatalogState(container, message, actionLabel, onAction) {
   container.appendChild(box);
 }
 
-function createNoteLine(label, value) {
-  const line = document.createElement("div");
-  line.className = "catalog-note-line";
-  const strong = document.createElement("strong");
-  strong.textContent = `${label}: `;
-  const span = document.createElement("span");
-  span.textContent = value;
-  line.append(strong, span);
-  return line;
-}
+const GENDER_LABELS = { kadın: "Kadın", erkek: "Erkek", unisex: "Unisex" };
 
 export function createCatalogCard(perfume, handlers) {
-  const card = document.createElement("article");
-  card.className = "perfume-card catalog-card";
-
-  const img = document.createElement("img");
-  img.className = "perfume-img";
-  img.src = perfume.image_url;
-  img.alt = `${perfume.brand} ${perfume.name} parfüm şişesi`;
-  img.loading = "lazy";
-  img.decoding = "async";
-  img.width = 480;
-  img.height = 360;
+  const card = make("article", "hm-card ct-card");
+  const img = make("img", "", "", { alt: "", loading: "lazy", decoding: "async", width: 960, height: 720 });
   applyImageFallback(img, perfume);
+  img.src = perfume.image_url;
 
-  const meta = document.createElement("div");
-  meta.className = "perfume-meta";
-  const brand = document.createElement("span");
-  brand.textContent = perfume.brand;
-  const style = document.createElement("span");
-  style.textContent = perfume.gender_style;
-  meta.append(brand, style);
-
-  const topRow = document.createElement("div");
-  topRow.className = "catalog-card-top";
-  const title = document.createElement("h3");
-  title.style.margin = "0";
-  title.textContent = perfume.name;
-  const tier = document.createElement("span");
-  tier.className = "tier-badge";
-  tier.textContent = TIER_LABELS[perfume.price_tier] || perfume.price_tier;
-  topRow.append(title, tier);
-
-  const desc = document.createElement("p");
-  desc.className = "perfume-desc";
-  desc.textContent = perfume.description;
-
-  const notesBox = document.createElement("div");
-  notesBox.className = "catalog-notes-preview";
-  notesBox.append(
-    createNoteLine("Üst", perfume.top_notes),
-    createNoteLine("Orta", perfume.heart_notes),
-    createNoteLine("Alt", perfume.base_notes)
+  const meta = make("div", "hm-card-meta");
+  meta.append(
+    make("span", "", perfume.brand),
+    make("span", "", `${GENDER_LABELS[perfume.gender_style]}, ${TIER_LABELS[perfume.price_tier].toLocaleLowerCase("tr")}`)
   );
+  const title = make("h3");
+  title.append(make("a", "", perfume.name, { href: perfume.page_url }));
 
-  const metrics = document.createElement("div");
-  metrics.className = "catalog-metrics-line";
-  const ratingChip = document.createElement("span");
-  ratingChip.className = "perfume-rating-chip";
-  ratingChip.style.marginTop = "0";
-  ratingChip.dataset.ratingBadgeId = String(perfume.id);
-  ratingChip.textContent = formatRatingText(perfume.average_rating, perfume.review_count);
+  const rating = make("p", "perfume-rating-chip", formatRatingText(perfume.average_rating, perfume.review_count));
+  rating.dataset.ratingBadgeId = String(perfume.id);
 
-  const perfSpan = document.createElement("span");
-  perfSpan.textContent = `Kalıcılık ${perfume.longevity_score}/5 • Yayılım ${perfume.sillage_score}/5`;
-  metrics.append(ratingChip, perfSpan);
-
-  const tagRow = document.createElement("div");
-  tagRow.className = "tag-row";
-  (perfume.seasons || []).slice(0, 3).forEach((season) => {
-    const pill = document.createElement("span");
-    pill.className = "tag-pill";
-    pill.textContent = season;
-    tagRow.appendChild(pill);
-  });
-
-  const actions = document.createElement("div");
-  actions.className = "catalog-card-actions";
-
-  const detailBtn = document.createElement("button");
-  detailBtn.type = "button";
-  detailBtn.className = "btn btn-primary btn-sm";
-  detailBtn.textContent = "Detay & Yorumlar";
-  detailBtn.setAttribute("aria-label", `${perfume.name} detaylarını ve yorumlarını aç`);
-  detailBtn.addEventListener("click", () => handlers.onOpenDetail(perfume));
-
-  const favActive = isFavorite(perfume.id);
-  const favBtn = document.createElement("button");
-  favBtn.type = "button";
-  favBtn.className = favActive ? "btn btn-secondary btn-icon-action is-active" : "btn btn-secondary btn-icon-action";
+  const actions = make("div", "ct-actions");
+  const favBtn = makeButton("", () => handlers.onToggleFavorite(perfume), "");
   favBtn.dataset.favButtonId = String(perfume.id);
-  favBtn.setAttribute("aria-pressed", String(favActive));
-  favBtn.setAttribute("aria-label", `${perfume.name} favori durumu`);
-  favBtn.textContent = favActive ? "♥" : "♡";
-  favBtn.addEventListener("click", () => handlers.onToggleFavorite(perfume, favBtn));
-
-  const cmpActive = handlers.isCompared(perfume.id);
-  const cmpBtn = document.createElement("button");
-  cmpBtn.type = "button";
-  cmpBtn.className = cmpActive ? "btn btn-secondary btn-icon-action is-active" : "btn btn-secondary btn-icon-action";
+  favBtn.setAttribute("aria-label", `${perfume.name} favorilerde`);
+  const cmpBtn = makeButton("", () => handlers.onToggleCompare(perfume), "");
   cmpBtn.dataset.compareButtonId = String(perfume.id);
-  cmpBtn.setAttribute("aria-pressed", String(cmpActive));
-  cmpBtn.setAttribute("aria-label", `${perfume.name} karşılaştırmaya ekle veya çıkar`);
-  cmpBtn.textContent = cmpActive ? "✓ Kıyas" : "⇄ Kıyas";
-  cmpBtn.addEventListener("click", () => handlers.onToggleCompare(perfume));
+  cmpBtn.setAttribute("aria-label", `${perfume.name} karşılaştırmada`);
+  actions.append(favBtn, cmpBtn);
 
-  const qrBtn = document.createElement("button");
-  qrBtn.type = "button";
-  qrBtn.className = "btn btn-secondary btn-icon-action";
-  qrBtn.setAttribute("aria-label", `${perfume.name} QR reçetesini göster`);
-  qrBtn.textContent = "📱 QR";
-  qrBtn.addEventListener("click", () => openQrRecipeModal(perfume));
-
-  actions.append(detailBtn, qrBtn, favBtn, cmpBtn);
-  card.append(img, meta, topRow, desc, notesBox, metrics, tagRow, actions);
+  const knownAs = createKnownAs(perfume);
+  card.append(
+    ...[img, meta, title, knownAs, createNoteList(perfume), perfume.review_count ? rating : null, actions].filter(Boolean)
+  );
   return card;
 }

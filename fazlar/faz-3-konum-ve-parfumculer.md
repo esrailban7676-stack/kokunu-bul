@@ -1,6 +1,6 @@
 # Faz 3: Konum Bazlı En Yakın Parfümcüler
 
-**Süre:** Hafta 2 (Gün 8–11)  
+**Süre:** Hafta 2 (Gün 7–10)  
 **Hedef:** Kullanıcının önerilen kokuyu teninde deneyebilmesi için bulunduğu konuma en yakın parfümcüleri gizlilik dostu ve hızlı biçimde göstermek.
 
 ---
@@ -35,6 +35,12 @@
   - Mağaza adı, tahmini mesafe (örn. `650 m` veya `1.4 km`), adres bilgisi
   - **"Yol Tarifi Al"** butonu (harita uygulamasında yeni sekmede açılır)
 - [x] Yüklenirken skeleton/spinner göster; yakında mağaza bulunamazsa arama yarıçapını büyütme (örn. `5 km -> 15 km`) seçeneği sun.
+
+### 3.5 81 İl (Genişletme)
+- [x] 81 ilin parfüm mağazaları ve il seçimi (`frontend/js/province-shops.js`)
+- [x] Loris, Bargello, MAD Parfüm ve D&P Perfumum'un kendi parfümleri, seçilen ildeki mağazalara göre (`frontend/js/province-perfumes.js`)
+- [x] Birçok markayı bir arada satan mağazalar, ilde yoksa en yakın il (`frontend/js/original-shops.js`)
+- [x] Yazılan yer adıyla mağaza arama (`backend/osm_search.py`)
 
 ---
 

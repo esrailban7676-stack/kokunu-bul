@@ -186,3 +186,25 @@
   .map-card { position: sticky; top: 86px; }
   #perfumeryMap { min-height: 520px; }
 }
+
+.province-shops { margin-bottom: 2rem; }
+.province-shops .section-title { margin: 0 0 1rem; }
+.province-shops h3:not(.shop-name) { margin: 1.75rem 0 0.35rem; font-size: 1.15rem; }
+.province-note { margin: 0 0 1rem; color: var(--text-muted); font-size: 0.94rem; }
+.province-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
+
+/* İldeki mağazaların kendi parfümleri */
+.try-brand + .try-brand { margin-top: 1.5rem; }
+.try-brand-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 0.6rem; }
+.try-brand-head h4 { margin: 0; font-size: 1.02rem; }
+.try-brand-head a { color: var(--accent-gold-dark); font-size: 0.92rem; font-weight: 600; white-space: nowrap; }
+.try-grid { display: grid; gap: 0.75rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); }
+.try-card {
+  display: flex; align-items: center; gap: 0.85rem; padding: 0.6rem;
+  border: 1px solid var(--border-subtle); border-radius: var(--radius-sm);
+  background: var(--bg-surface); color: var(--text-primary); text-decoration: none;
+}
+.try-card:hover, .try-card:focus-visible { border-color: var(--accent-gold); }
+.try-card img { width: 72px; height: 72px; flex: none; border-radius: var(--radius-sm); object-fit: cover; }
+.try-card strong, .try-card small { display: block; }
+.try-card small { margin-top: 0.2rem; color: var(--text-muted); font-size: 0.85rem; line-height: 1.4; }

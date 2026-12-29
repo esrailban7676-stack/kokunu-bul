@@ -35,6 +35,12 @@
 - [x] Ücretsiz/öğrenci dostu yayın platformu için yapılandırma dosyası ekle (Örn: Render / Railway için `Procfile` veya başlatma komutu).
 - [x] Canlı ortamda uçtan uca son testi yap: **Testi çöz -> Öneriyi gör -> Yakındaki parfümcüye bak -> Yorum yaz.**
 
+### 5.5 Testler ve Ölçüm (Genişletme)
+- [x] 110 otomatik testin tamamı geçti (29.12.2026, `testler.bat`)
+- [x] Kişisel veri içermeyen ziyaret sayaçları ve hata kaydı (`backend/telemetry.py`)
+- [x] `sitemap.xml` ve `robots.txt` (`backend/pages.py`)
+- [x] Tek tıkla başlatma: `baslat.bat`
+
 ---
 
 ## Faz 5 Tamamlanma Kriteri (Test)

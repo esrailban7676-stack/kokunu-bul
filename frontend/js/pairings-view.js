@@ -1,5 +1,5 @@
-import { fetchPerfumePairings } from "./api.js";
-import { applyImageFallback } from "./image-fallback.js";
+import { fetchPerfumePairings } from "./api.js?v=30";
+import { applyImageFallback } from "./image-fallback.js?v=30";
 
 function createPairingCard(item, onSelectPerfume) {
   const card = document.createElement("article");
@@ -24,7 +24,7 @@ function createPairingCard(item, onSelectPerfume) {
 
   const nameEl = document.createElement("strong");
   nameEl.className = "pairing-name";
-  nameEl.textContent = `${item.brand} — ${item.name}`;
+  nameEl.textContent = `${item.brand} ${item.name}`;
   info.append(badge, nameEl);
 
   head.append(thumb, info);
@@ -78,12 +78,12 @@ export function createPairingsSection(perfumeId, { onSelectPerfume } = {}) {
       section.replaceChildren();
       if (data.layering?.length) {
         section.appendChild(
-          createPairingGroup("Bununla Harika Katmanlanır", data.layering, onSelectPerfume)
+          createPairingGroup("Üstüne ne sıkılır?", data.layering, onSelectPerfume)
         );
       }
       if (data.similar?.length) {
         section.appendChild(
-          createPairingGroup("Bunu Sevdiysen Şunları Dene", data.similar, onSelectPerfume)
+          createPairingGroup("Bunu sevdiysen", data.similar, onSelectPerfume)
         );
       }
       if (!section.children.length) {

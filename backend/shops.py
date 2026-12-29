@@ -1,4 +1,4 @@
-"""Privacy-friendly nearby perfumery finder with Overpass API, fallback data, and 10-min cache."""
+"""OpenStreetMap verisiyle yakındaki parfümcüler. Konum kaydedilmez, sonuç 6 saat önbellekte kalır."""
 
 import math
 import time
@@ -7,16 +7,15 @@ from typing import Any, Dict, List, Optional, Tuple
 import httpx
 
 try:
-    from backend.fallback_shops import FALLBACK_SHOPS
+    from backend.osm_search import fetch_shops
 except ImportError:
-    from fallback_shops import FALLBACK_SHOPS
+    from osm_search import fetch_shops
 
-OVERPASS_URL = "https://overpass-api.de/api/interpreter"
-OVERPASS_TIMEOUT_SECONDS = 6.0
-CACHE_TTL_SECONDS = 600
-MAX_RESULTS = 25
+CACHE_TTL_SECONDS = 6 * 60 * 60
+MAX_RESULTS = 40
+ROUNDING_MARGIN_M = 1000
 EARTH_RADIUS_M = 6_371_000.0
-PRIVACY_NOTE = "Konumunuz yalnızca anlık sorgu için kullanıldı, kaydedilmedi."
+PRIVACY_NOTE = "Konumun yalnızca anlık sorgu için kullanıldı, kaydedilmedi."
 
 
 def haversine_meters(lat1: float, lng1: float, lat2: float, lng2: float) -> int:
@@ -25,6 +24,11 @@ def haversine_meters(lat1: float, lng1: float, lat2: float, lng2: float) -> int:
     d_phi, d_lambda = math.radians(lat2 - lat1), math.radians(lng2 - lng1)
     a = math.sin(d_phi / 2.0) ** 2 + math.cos(phi1) * math.cos(phi2) * math.sin(d_lambda / 2.0) ** 2
     return int(round(EARTH_RADIUS_M * 2.0 * math.atan2(math.sqrt(a), math.sqrt(1.0 - a))))
+
+
+def build_search_url(lat: float, lng: float) -> str:
+    """Harita servisi yanıt vermezse kullanıcının gidebileceği hazır arama."""
+    return f"https://www.google.com/maps/search/parf%C3%BCmeri/@{lat:.3f},{lng:.3f},14z"
 
 
 def build_directions_url(lat: float, lng: float) -> str:
@@ -69,56 +73,6 @@ class RegionalShopsCache:
 shops_cache = RegionalShopsCache()
 
 
-def _format_osm_address(tags: Dict[str, Any]) -> str:
-    keys = ("addr:street", "addr:housenumber", "addr:suburb", "addr:district", "addr:city")
-    cleaned = [str(tags.get(k, "")).strip() for k in keys if str(tags.get(k, "")).strip()]
-    if cleaned:
-        return ", ".join(cleaned)
-    return str(tags.get("addr:full", "")).strip() or "Adres bilgisi harita üzerinden görüntülenebilir"
-
-
-def _parse_overpass_elements(elements: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
-    parsed: List[Dict[str, Any]] = []
-    seen = set()
-    for el in elements:
-        tags = el.get("tags") or {}
-        lat = el.get("lat") if "lat" in el else (el.get("center") or {}).get("lat")
-        lng = el.get("lon") if "lon" in el else (el.get("center") or {}).get("lon")
-        if lat is None or lng is None:
-            continue
-        category = "Parfümeri" if str(tags.get("shop", "")).lower() == "perfumery" else "Kozmetik"
-        name = str(tags.get("name") or tags.get("brand") or f"Yakındaki {category}").strip()
-        dedup_key = (name.lower(), round(float(lat), 4), round(float(lng), 4))
-        if dedup_key in seen:
-            continue
-        seen.add(dedup_key)
-        parsed.append({
-            "id": f"osm-{el.get('type', 'node')}-{el.get('id', len(parsed))}",
-            "name": name[:120],
-            "category": category,
-            "lat": float(lat),
-            "lng": float(lng),
-            "address": _format_osm_address(tags)[:220],
-        })
-    return parsed
-
-
-async def fetch_overpass_shops(lat: float, lng: float, radius: int) -> List[Dict[str, Any]]:
-    """Query OpenStreetMap Overpass API for perfumery and cosmetics shops."""
-    query = (
-        f"[out:json][timeout:{int(OVERPASS_TIMEOUT_SECONDS)}];("
-        f'nwr["shop"="perfumery"](around:{radius},{lat:.5f},{lng:.5f});'
-        f'nwr["shop"="cosmetics"](around:{radius},{lat:.5f},{lng:.5f});'
-        f");out center 40;"
-    )
-    headers = {"User-Agent": "KokunuBul/1.0 (+https://kokunu-bul.local)"}
-    async with httpx.AsyncClient(timeout=OVERPASS_TIMEOUT_SECONDS) as client:
-        response = await client.post(OVERPASS_URL, data={"data": query}, headers=headers)
-        response.raise_for_status()
-        payload = response.json()
-    return _parse_overpass_elements(payload.get("elements") or [])
-
-
 def _rank_shops(
     candidates: List[Dict[str, Any]], lat: float, lng: float, radius: int
 ) -> List[Dict[str, Any]]:
@@ -139,33 +93,34 @@ def _rank_shops(
             "distance_km": round(distance_m / 1000.0, 2),
             "directions_url": build_directions_url(s_lat, s_lng),
         })
-    ranked.sort(key=lambda item: (item["distance_m"], item["name"]))
+    # Asıl aranan parfümcüdür: önce en yakın parfümeriler, ardından kozmetik mağazaları
+    ranked.sort(key=lambda item: (item["category"] != "Parfümeri", item["distance_m"], item["name"]))
     return ranked[:MAX_RESULTS]
 
 
 async def find_nearby_shops(lat: float, lng: float, radius: int = 5000) -> Dict[str, Any]:
-    """Find nearby perfumery shops using cache, Overpass API, and local fallback."""
+    """Find nearby perfumery shops using cache and OpenStreetMap."""
     cache_key = shops_cache.make_key(lat, lng, radius)
     cached_entry = shops_cache.get(cache_key)
     if cached_entry is not None:
         source, raw_shops = cached_entry
         items = _rank_shops(raw_shops, lat, lng, radius)
         return {
-            "items": items, "total": len(items), "radius_m": radius,
+            "items": items, "total": len(items), "radius_m": radius, "search_url": build_search_url(lat, lng),
             "source": source, "cached": True, "privacy_note": PRIVACY_NOTE,
         }
 
-    source = "overpass"
+    source = "openstreetmap"
     try:
-        raw_shops = await fetch_overpass_shops(lat, lng, radius)
-        if not raw_shops and _rank_shops(FALLBACK_SHOPS, lat, lng, radius):
-            raw_shops, source = FALLBACK_SHOPS, "fallback"
-    except Exception:
-        raw_shops, source = FALLBACK_SHOPS, "fallback"
+        # Dışarıya tam konum değil, yaklaşık 1 km'ye yuvarlanmış nokta gider
+        raw_shops = await fetch_shops(cache_key[0], cache_key[1], radius + ROUNDING_MARGIN_M)
+        shops_cache.set(cache_key, source, raw_shops)
+    except (httpx.HTTPError, ValueError, KeyError, TypeError):
+        # Doğrulanmamış adres göstermek yerine servis durumunu bildirir; hata önbelleğe alınmaz
+        raw_shops, source = [], "unavailable"
 
-    shops_cache.set(cache_key, source, raw_shops)
     items = _rank_shops(raw_shops, lat, lng, radius)
     return {
-        "items": items, "total": len(items), "radius_m": radius,
+        "items": items, "total": len(items), "radius_m": radius, "search_url": build_search_url(lat, lng),
         "source": source, "cached": False, "privacy_note": PRIVACY_NOTE,
     }

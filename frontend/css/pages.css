@@ -1,0 +1,20 @@
+/* Gizlilik, koşullar ve iletişim */
+.lg-text > * { max-width: 760px; }
+.lg-text { padding-block: 2.5rem 5rem; }
+.lg-text h2 { margin: 2.25rem 0 0.5rem; font-family: var(--font-serif); font-size: 1.9rem; line-height: 1.1; }
+.lg-text p { margin: 0; font-size: 1.04rem; }
+.lg-text a, .lg-direct a, .lg-form a { font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.lg-date { color: var(--text-muted); }
+.lg-form { max-width: 620px; }
+.lg-form textarea { width: 100%; padding: 0.9rem 1.1rem; border: 2px solid color-mix(in srgb, var(--scent-ink) 50%, #FFFFFF); border-radius: 18px; background: #FFFFFF; color: var(--text-primary); font: inherit; resize: vertical; }
+.lg-direct { margin-top: 1.5rem; }
+.hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.ac-error.is-ok { color: #1F6B4F; }
+
+/* İletişim: form ve sık sorulanlar */
+.ct-split { display: grid; gap: 2.5rem; align-items: start; }
+.ct-faq h2 { margin: 0 0 0.75rem; font-family: var(--font-serif); font-size: 2.2rem; }
+.ct-faq details { border-bottom: 1px solid var(--border-subtle); }
+.ct-faq summary { padding-block: 1rem; font-weight: 700; cursor: pointer; }
+.ct-faq p { margin: 0 0 1.1rem; max-width: 58ch; line-height: 1.6; }
+@media (min-width: 900px) { .ct-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }

@@ -1,7 +1,7 @@
 export const QUIZ_STEPS = [
   {
     key: "scent_family",
-    title: "Favori Koku Ailen veya Çiçeğin Hangisi?",
+    title: "En sevdiğin koku ailesi hangisi?",
     hint: "İlk anda seni en çok çeken nota ailesini seç.",
     options: [
       { value: "gül", label: "Gül", sub: "Zarif, romantik ve kadifemsi çiçeksi notalar" },
@@ -13,19 +13,37 @@ export const QUIZ_STEPS = [
     ],
   },
   {
+    key: "gender",
+    title: "Parfüm kimin için?",
+    hint: "Kadın ve erkek seçiminde unisex kokuları da gösteririz.",
+    options: [
+      { value: "kadın", label: "Kadın", sub: "Kadın ve unisex parfümler" },
+      { value: "erkek", label: "Erkek", sub: "Erkek ve unisex parfümler" },
+      { value: "unisex", label: "Unisex", sub: "Yalnızca herkesin kullanabildiği kokular" },
+      { value: "fark_etmez", label: "Fark Etmez", sub: "Bütün parfümler arasından seçelim" },
+    ],
+  },
+  {
+    key: "scent_history",
+    type: "history",
+    title: "Daha önce kullanıp sevdiğin bir parfüm var mı?",
+    hint: "Adını yaz, listeden seç. Sonuçların onun notalarına göre şekillensin.",
+  },
+  {
     key: "season",
-    title: "Bu Parfümü En Çok Hangi Mevsimde Kullanacaksın?",
+    title: "Bu parfümü en çok hangi mevsimde kullanacaksın?",
     hint: "Hava sıcaklığı parfümün yayılımını doğrudan etkiler.",
     options: [
       { value: "ilkbahar", label: "İlkbahar", sub: "Taze çiçekler ve dengeli bahar havası" },
       { value: "yaz", label: "Yaz", sub: "Sıcak günlerde bunaltmayan serin notalar" },
       { value: "sonbahar", label: "Sonbahar", sub: "Yumuşak odunsu ve sıcak geçiş kokuları" },
       { value: "kış", label: "Kış", sub: "Derin, kalıcı ve sıcak tutan yoğun notalar" },
+      { value: "her_mevsim", label: "Her Mevsim", sub: "Yıl boyunca rahatça sıkabileceğin tek bir koku" },
     ],
   },
   {
     key: "occasion",
-    title: "Parfümü Ağırlıklı Olarak Nerede Kullanacaksın?",
+    title: "Parfümü en çok nerede kullanacaksın?",
     hint: "Kullanım ortamına göre koku karakterini dengeliyoruz.",
     options: [
       { value: "günlük", label: "Günlük / Okul", sub: "Her gün rahatça sıkılabilen imza koku" },
@@ -36,7 +54,7 @@ export const QUIZ_STEPS = [
   },
   {
     key: "intensity",
-    title: "Nasıl Bir Koku Yoğunluğu ve Tarzı Seversin?",
+    title: "Kokun ne kadar yoğun olsun?",
     hint: "Yakın tene yakınlık mı, güçlü bir iz bırakmak mı?",
     options: [
       { value: "hafif", label: "Hafif ve Temiz", sub: "Yormayan, taze ve sade ikinci ten hissi" },
@@ -46,7 +64,7 @@ export const QUIZ_STEPS = [
   },
   {
     key: "skin_type",
-    title: "Cilt Tipin Nasıl?",
+    title: "Cilt tipin nasıl?",
     hint: "Cilt yapısı parfümün kalıcılığını belirler; emin değilsen son seçeneği seçebilirsin.",
     options: [
       { value: "kuru", label: "Kuru", sub: "Daha yüksek kalıcılıklı ve zengin baz notaları seçilir" },
@@ -57,7 +75,7 @@ export const QUIZ_STEPS = [
   },
   {
     key: "budget",
-    title: "Bütçe veya Segment Tercihin Nedir?",
+    title: "Bütçen ne kadar?",
     hint: "Sana ayrıca her zaman bütçe dostu bir muadil alternatifi de göstereceğiz.",
     options: [
       { value: "fark_etmez", label: "Fark Etmez", sub: "Tüm segmentlerden en yüksek uyumlu kokular" },

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dört soruda hediye edeceğin parfümü seç, önerileri bağlantıyla paylaş.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#BCDB9B">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:site_name" content="Kokunu Bul">
+  <meta property="og:title" content="Hediye Parfüm Seç | Kokunu Bul">
+  <meta property="og:description" content="Dört soruda hediye edeceğin parfümü seç, önerileri bağlantıyla paylaş.">
+  <meta property="og:image" content="/assets/perfumes/floral-rose.webp">
+  <title>Hediye Parfüm Seç | Kokunu Bul</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" href="/assets/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/tokens.css?v=30">
+  <link rel="stylesheet" href="/css/layout.css?v=30">
+  <link rel="stylesheet" href="/css/styles.css?v=30">
+  <link rel="stylesheet" href="/css/phase7.css?v=30">
+  <link rel="stylesheet" href="/css/home.css?v=30">
+  <link rel="stylesheet" href="/css/reviews.css?v=30">
+  <link rel="stylesheet" href="/css/phase8.css?v=30">
+  <link rel="stylesheet" href="/css/home-sections.css?v=30">
+  <link rel="stylesheet" href="/css/perfume-info.css?v=30">
+  <link rel="stylesheet" href="/css/gift.css?v=30">
+  <link rel="stylesheet" href="/css/theme.css?v=30">
+</head>
+<body class="home" data-scent="gourmand">
+  <a class="skip-link" href="#main-content">İçeriğe geç</a>
+
+  <header class="hm-header">
+    <div class="hm-wrap hm-header-inner">
+      <a class="hm-logo" href="/" aria-label="Kokunu Bul ana sayfa">Kokunu Bul</a>
+      <nav class="hm-nav" aria-label="Ana gezinme">
+        <a href="/">Ana Sayfa</a>
+        <a href="/quiz.html">Test</a>
+        <a href="/catalog.html">Katalog</a>
+        <a href="/gift.html" aria-current="page">Hediye Seç</a>
+        <a href="/stores.html">Parfümcüler</a>
+        <a href="#favoriler" data-open-favorites="true">Favorilerim <span class="fav-badge" data-fav-count>0</span></a>
+        <details class="hm-more">
+          <summary>Tüm Özellikler</summary>
+          <div class="hm-more-panel">
+            <a href="/#gunun-kokusu"><strong>Günün Kokusu</strong><span>Bugünkü havaya göre bir öneri al.</span></a>
+            <a href="/catalog.html"><strong>Nota Kaşifi</strong><span>Sevdiğin notayı yaz, içinde geçen parfümleri gör.</span></a>
+            <a href="/catalog.html"><strong>Karşılaştır</strong><span>Katalogda Kıyasla düğmesine bas, üç parfümü yan yana koy.</span></a>
+            <a href="/quiz.html"><strong>Koku Kimliğin</strong><span>Testi çöz, sonucunu kart yapıp paylaş.</span></a>
+            <a href="/#tasteOnboardingSection"><strong>Kullandığın Kokular</strong><span>Şişeleri işaretle, sana göre yeni keşifler çıksın.</span></a>
+            <a href="/account.html"><strong>Koku Günlüğü</strong><span>Üye ol, hangi gün ne sıktığını not et.</span></a>
+            <a href="/catalog.html"><strong>Parfümcüye Göster</strong><span>Parfümün sayfasındaki bağlantıdan QR reçetesini aç.</span></a>
+            <a href="/#yorumlar"><strong>Yorumlar</strong><span>Kullananların ne dediğini oku.</span></a>
+            <a href="/iletisim.html"><strong>Sorular ve İletişim</strong><span>Merak ettiğini oku ya da bize yaz.</span></a>
+          </div>
+        </details>
+      </nav>
+      <a class="hm-account" href="/account.html" data-account-link>Giriş Yap</a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div class="gf-stage">
+      <div class="hm-wrap">
+        <h1>Hediye parfüm seç</h1>
+        <p class="gf-lead">Hediye edeceğin kişiyi düşün, dört soruyu cevapla. Sonucu bağlantıyla paylaşıp fikir alabilirsin.</p>
+        <form id="giftForm" class="gf-form">
+        <fieldset>
+          <legend>Kimin için?</legend>
+          <div class="gf-options">
+            <label><input type="radio" name="kime" value="kadın"><span>Kadın</span></label>
+            <label><input type="radio" name="kime" value="erkek"><span>Erkek</span></label>
+            <label><input type="radio" name="kime" value="fark_etmez"><span>Fark etmez</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Nasıl kokular sever?</legend>
+          <div class="gf-options">
+            <label><input type="radio" name="koku" value="gül"><span>Gül</span></label>
+            <label><input type="radio" name="koku" value="yasemin"><span>Yasemin</span></label>
+            <label><input type="radio" name="koku" value="lavanta"><span>Lavanta</span></label>
+            <label><input type="radio" name="koku" value="vanilya"><span>Vanilya, tatlı</span></label>
+            <label><input type="radio" name="koku" value="narenciye"><span>Narenciye, taze</span></label>
+            <label><input type="radio" name="koku" value="odunsu"><span>Odunsu, baharatlı</span></label>
+            <label><input type="radio" name="koku" value="emin_degilim"><span>Emin değilim</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>En çok nerede sıkar?</legend>
+          <div class="gf-options">
+            <label><input type="radio" name="yer" value="günlük"><span>Her gün</span></label>
+            <label><input type="radio" name="yer" value="ofis"><span>İşte</span></label>
+            <label><input type="radio" name="yer" value="gece"><span>Gece, davette</span></label>
+            <label><input type="radio" name="yer" value="spor"><span>Sporda</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Bütçen ne kadar?</legend>
+          <div class="gf-options">
+            <label><input type="radio" name="butce" value="ekonomik"><span>Ekonomik</span></label>
+            <label><input type="radio" name="butce" value="orta"><span>Orta</span></label>
+            <label><input type="radio" name="butce" value="lüks"><span>Lüks</span></label>
+            <label><input type="radio" name="butce" value="fark_etmez"><span>Fark etmez</span></label>
+          </div>
+        </fieldset>
+        <p id="giftError" class="gf-error" role="alert"></p>
+        <button class="hm-btn" type="submit">Hediyeyi Bul</button>
+        </form>
+      </div>
+    </div>
+
+    <section id="giftResults" class="hm-section gf-results" aria-labelledby="gift-title" hidden>
+      <div class="hm-wrap">
+        <div class="gf-results-head">
+          <h2 id="gift-title" class="hm-title">Hediye önerilerin</h2>
+          <button id="giftShare" class="hm-btn" type="button">Sonucu Paylaş</button>
+        </div>
+        <div id="giftCards" class="hm-cards"></div>
+        <p class="gf-note">Bağlantıda yalnızca dört cevap yer alır. Bazı görseller temsilîdir.</p>
+      </div>
+    </section>
+  </main>
+
+  <aside id="favoritesDrawer" class="drawer-backdrop" aria-label="Favori parfümlerim">
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <h2 class="section-title">Favorilerim</h2>
+        <button id="closeFavoritesBtn" class="btn btn-secondary btn-sm" type="button" aria-label="Favoriler penceresini kapat">
+          Kapat
+        </button>
+      </div>
+      <div id="favoritesList"></div>
+    </div>
+  </aside>
+
+  <footer class="hm-footer">
+    <div class="hm-wrap">
+      <nav class="hm-footer-nav" aria-label="Alt gezinme">
+        <a href="/">Ana Sayfa</a>
+        <a href="/quiz.html">Koku Testi</a>
+        <a href="/catalog.html">Katalog</a>
+        <a href="/gift.html">Hediye Seç</a>
+        <a href="/stores.html">Parfümcüler</a>
+        <a href="/iletisim.html">İletişim</a>
+        <a href="/gizlilik.html">Gizlilik</a>
+        <a href="/kosullar.html">Kullanım Koşulları</a>
+      </nav>
+      <p>© 2026 Kokunu Bul. Bağımsız bir keşif sitesidir; adı geçen markalarla bağlantısı yoktur.</p>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/js/gift.js?v=30"></script>
+</body>
+</html>

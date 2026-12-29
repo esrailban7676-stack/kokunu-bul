@@ -23,7 +23,7 @@ export function applyImageFallback(img, perfume = {}) {
       const monogram = document.createElement("span");
       monogram.className = "fallback-monogram";
       const source = (perfume.name || perfume.brand || "KB").trim();
-      monogram.textContent = source.slice(0, 2).toUpperCase();
+      monogram.textContent = source.slice(0, 2).toLocaleUpperCase("tr");
 
       fallback.appendChild(monogram);
 

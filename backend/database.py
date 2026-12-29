@@ -5,11 +5,17 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 try:
+    from backend.auth_schema import AUTH_SCHEMA
     from backend.cache import perfume_cache
     from backend.catalog_query import build_perfumes_query, tr_lower
+    from backend.perfume_links import page_url
+    from backend.schema_updates import apply_schema_updates
 except ImportError:
+    from auth_schema import AUTH_SCHEMA
     from cache import perfume_cache
     from catalog_query import build_perfumes_query, tr_lower
+    from perfume_links import page_url
+    from schema_updates import apply_schema_updates
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -70,6 +76,7 @@ def init_db() -> None:
                 concentration TEXT NOT NULL DEFAULT 'EDP' CHECK (concentration IN ('EDT', 'EDP', 'Extrait')),
                 description TEXT NOT NULL,
                 image_url TEXT NOT NULL,
+                known_as TEXT NOT NULL DEFAULT '',
                 UNIQUE (name, brand)
             );
             """
@@ -83,6 +90,7 @@ def init_db() -> None:
             "heart_pct": "ALTER TABLE perfumes ADD COLUMN heart_pct INTEGER NOT NULL DEFAULT 40;",
             "base_pct": "ALTER TABLE perfumes ADD COLUMN base_pct INTEGER NOT NULL DEFAULT 35;",
             "concentration": "ALTER TABLE perfumes ADD COLUMN concentration TEXT NOT NULL DEFAULT 'EDP';",
+            "known_as": "ALTER TABLE perfumes ADD COLUMN known_as TEXT NOT NULL DEFAULT '';",
         }
         for col_name, alter_sql in migrations.items():
             if col_name not in existing_cols:
@@ -124,6 +132,9 @@ def init_db() -> None:
         conn.execute(
             "CREATE INDEX IF NOT EXISTS idx_reviews_perfume_created ON reviews(perfume_id, created_at DESC);"
         )
+        for statement in AUTH_SCHEMA:
+            conn.execute(statement)
+        apply_schema_updates(conn)
         conn.commit()
 
 
@@ -150,6 +161,8 @@ def _row_to_perfume(row: sqlite3.Row) -> Dict[str, Any]:
         "concentration": row["concentration"] if "concentration" in keys and row["concentration"] else "EDP",
         "description": row["description"],
         "image_url": row["image_url"],
+        "page_url": page_url(row),
+        "known_as": row["known_as"],
         "review_count": int(row["review_count"]) if "review_count" in keys else 0,
         "average_rating": round(float(row["average_rating"]), 1) if "average_rating" in keys else 0.0,
         "average_longevity": round(float(row["average_longevity"]), 1) if "average_longevity" in keys else 0.0,

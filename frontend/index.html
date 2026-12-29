@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Kokunu Bul ile cilt tipine, sevdiğin notalara ve mevsime en çok yakışan parfümü 1 dakikada keşfet.">
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#FAF8F5">
+  <meta name="theme-color" content="#F5B5C4">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="tr_TR">
   <meta property="og:site_name" content="Kokunu Bul">
@@ -22,214 +22,259 @@
   <link rel="apple-touch-icon" href="/assets/icon-192.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/tokens.css">
-  <link rel="stylesheet" href="/css/layout.css">
-  <link rel="stylesheet" href="/css/styles.css">
-  <link rel="stylesheet" href="/css/reviews.css">
-  <link rel="stylesheet" href="/css/phase7.css">
-  <link rel="stylesheet" href="/css/phase8.css">
-  <link rel="stylesheet" href="/css/phase9.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/tokens.css?v=30">
+  <link rel="stylesheet" href="/css/layout.css?v=30">
+  <link rel="stylesheet" href="/css/styles.css?v=30">
+  <link rel="stylesheet" href="/css/reviews.css?v=30">
+  <link rel="stylesheet" href="/css/phase7.css?v=30">
+  <link rel="stylesheet" href="/css/phase8.css?v=30">
+  <link rel="stylesheet" href="/css/phase9.css?v=30">
+  <link rel="stylesheet" href="/css/home.css?v=30">
+  <link rel="stylesheet" href="/css/home-sections.css?v=30">
+  <link rel="stylesheet" href="/css/daily-scent.css?v=30">
+  <link rel="stylesheet" href="/css/perfume-info.css?v=30">
+  <link rel="stylesheet" href="/css/theme.css?v=30">
 </head>
-<body>
+<body class="home" data-scent="floral">
   <a class="skip-link" href="#main-content">İçeriğe geç</a>
 
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand-logo" href="#top" aria-label="Kokunu Bul ana sayfa">
-        <span class="brand-dot" aria-hidden="true"></span>
-        <span>Kokunu Bul</span>
-      </a>
-
-      <button
-        id="menuToggle"
-        class="menu-toggle"
-        type="button"
-        aria-label="Menüyü aç veya kapat"
-        aria-expanded="false"
-        aria-controls="mainNav"
-      >
-        ☰
-      </button>
-
-      <nav id="mainNav" class="main-nav" aria-label="Ana gezinme">
-        <a class="nav-link" href="/quiz.html">Test</a>
-        <a class="nav-link" href="/catalog.html">Katalog</a>
-        <a class="nav-link" href="/stores.html">Yakındaki Parfümcüler</a>
-        <a class="nav-link" href="#favoriler" data-open-favorites="true">
-          Favorilerim <span class="fav-badge" data-fav-count>0</span>
-        </a>
+  <header class="hm-header">
+    <div class="hm-wrap hm-header-inner">
+      <a class="hm-logo" href="/" aria-label="Kokunu Bul ana sayfa">Kokunu Bul</a>
+      <nav class="hm-nav" aria-label="Ana gezinme">
+        <a href="/" aria-current="page">Ana Sayfa</a>
+        <a href="/quiz.html">Test</a>
+        <a href="/catalog.html">Katalog</a>
+        <a href="/gift.html">Hediye Seç</a>
+        <a href="/stores.html">Parfümcüler</a>
+        <a href="#favoriler" data-open-favorites="true">Favorilerim <span class="fav-badge" data-fav-count>0</span></a>
+        <details class="hm-more">
+          <summary>Tüm Özellikler</summary>
+          <div class="hm-more-panel">
+            <a href="/#gunun-kokusu"><strong>Günün Kokusu</strong><span>Bugünkü havaya göre bir öneri al.</span></a>
+            <a href="/catalog.html"><strong>Nota Kaşifi</strong><span>Sevdiğin notayı yaz, içinde geçen parfümleri gör.</span></a>
+            <a href="/catalog.html"><strong>Karşılaştır</strong><span>Katalogda Kıyasla düğmesine bas, üç parfümü yan yana koy.</span></a>
+            <a href="/quiz.html"><strong>Koku Kimliğin</strong><span>Testi çöz, sonucunu kart yapıp paylaş.</span></a>
+            <a href="/#tasteOnboardingSection"><strong>Kullandığın Kokular</strong><span>Şişeleri işaretle, sana göre yeni keşifler çıksın.</span></a>
+            <a href="/account.html"><strong>Koku Günlüğü</strong><span>Üye ol, hangi gün ne sıktığını not et.</span></a>
+            <a href="/catalog.html"><strong>Parfümcüye Göster</strong><span>Parfümün sayfasındaki bağlantıdan QR reçetesini aç.</span></a>
+            <a href="/#yorumlar"><strong>Yorumlar</strong><span>Kullananların ne dediğini oku.</span></a>
+            <a href="/iletisim.html"><strong>Sorular ve İletişim</strong><span>Merak ettiğini oku ya da bize yaz.</span></a>
+          </div>
+        </details>
       </nav>
+      <a class="hm-account" href="/account.html" data-account-link>Giriş Yap</a>
     </div>
   </header>
 
   <main id="main-content">
-    <section id="top" class="hero">
-      <svg class="floral-ornament floral-ornament--top-right" viewBox="0 0 240 240" fill="none" aria-hidden="true">
-        <circle cx="170" cy="65" r="52" fill="currentColor" fill-opacity="0.16"/>
-        <path d="M165 28c14 14 16 38 4 54-12 16-36 20-52 8 10-16 14-34 8-52 14-8 28-12 40-10z" stroke="currentColor" stroke-width="1.6"/>
-        <path d="M132 108c18-12 42-8 56 8-16 18-42 22-62 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-        <path d="M196 112c-8 24-26 44-50 54M178 142c12 4 22 14 26 26" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-        <circle cx="108" cy="54" r="6" stroke="currentColor" stroke-width="1.3"/>
-        <circle cx="94" cy="70" r="4" fill="currentColor" fill-opacity="0.35"/>
-      </svg>
-
-      <svg class="floral-ornament floral-ornament--bottom-left" viewBox="0 0 220 220" fill="none" aria-hidden="true">
-        <path d="M24 196c24-38 56-68 96-88M52 152c-12-18-10-40 4-54 14 14 18 36 8 54" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-        <path d="M84 134c14-14 36-16 52-4-12 18-32 24-52 16" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-        <circle cx="132" cy="96" r="14" stroke="currentColor" stroke-width="1.3" stroke-dasharray="3 3"/>
-      </svg>
-
-      <div class="container hero-grid">
-        <div>
-          <span class="eyebrow">Kişisel Parfümeri Rehberi</span>
-          <h1 class="hero-title">Sana En Çok Yakışan Kokuyu 1 Dakikada Bul</h1>
-          <p class="hero-subtitle">
-            Sevdiğin çiçek ve nota ailelerini, mevsimi, cilt tipini ve bütçeni analiz ederek
-            seninle bütünleşen imza parfümünü güvenle keşfet.
-          </p>
-          <div class="hero-actions">
-            <a id="startQuizBtn" class="btn btn-primary" href="/quiz.html" aria-label="Kişiye özel koku testini başlat">
-              Testi Başlat
-            </a>
-            <a class="btn btn-secondary" href="#nasil-calisir" aria-label="Sistemin nasıl çalıştığını incele">
-              Nasıl Çalışır?
-            </a>
-          </div>
-
-          <div class="hero-metrics" aria-label="Platform özeti">
-            <div>
-              <span id="perfumeCountValue" class="metric-value">44+</span>
-              <span class="metric-label">Seçkin Parfüm</span>
-            </div>
-            <div>
-              <span class="metric-value">1 dk</span>
-              <span class="metric-label">Koku Analizi</span>
-            </div>
-            <div>
-              <span class="metric-value">KVKK</span>
-              <span class="metric-label">Gizlilik Odaklı</span>
-            </div>
+    <section id="top" class="hm-hero">
+      <div class="hm-wrap hm-hero-grid">
+        <div class="hm-hero-copy">
+          <h1>Her kokunun bir rengi var. <em>Seninki hangisi?</em></h1>
+          <p>Cildine, mevsime ve sevdiğin notalara göre imza parfümünü 1&nbsp;dakikada bul.</p>
+          <div class="hm-actions">
+            <a id="startQuizBtn" class="hm-btn" href="/quiz.html">Kokumu Bul</a>
+            <a class="hm-btn hm-btn--line" href="/catalog.html">Kataloğu Gez</a>
           </div>
         </div>
 
-        <div class="hero-card-stage">
-          <span class="floral-float-tag floral-float-tag--rose" aria-hidden="true">🌹 Isparta Gülü</span>
-          <span class="floral-float-tag floral-float-tag--jasmine" aria-hidden="true">🤍 Gece Yasemini</span>
-          <span class="floral-float-tag floral-float-tag--amber" aria-hidden="true">✨ Sıcak Amber</span>
+        <figure class="hm-hero-figure">
+          <div class="hm-arch">
+            <img id="heroImage" src="/assets/perfumes/floral-rose.webp" alt="Pembe güllerin yanında cam parfüm şişesi" width="640" height="480" decoding="async" fetchpriority="high">
+          </div>
+          <figcaption aria-live="polite">
+            <span id="heroName" class="hm-hero-name">Çiçeksi</span>
+            <span id="heroNotes" class="hm-hero-notes">Gül, şakayık, yasemin</span>
+            <a id="heroKnown" class="hm-hero-known" href="/catalog.html?q=Chlo%C3%A9">Örneğin Chloé Eau de Parfum</a>
+          </figcaption>
+        </figure>
+      </div>
 
-          <aside class="hero-card" aria-label="Öne çıkan imza koku">
-            <img
-              class="hero-card-img"
-              src="/assets/perfumes/amber-gold.webp"
-              alt="Altın amber tonlarında parfüm şişesi görseli"
-              width="640"
-              height="480"
-              decoding="async"
-              fetchpriority="high"
-            >
-            <div class="hero-card-caption">
-              <div>
-                <strong>İmza Koku Eşleşmesi</strong>
-                <p class="perfume-desc">Nota piramidi, kalıcılık ve cilt uyumu birlikte değerlendirilir.</p>
-              </div>
-              <span class="tag-pill">EDP</span>
-            </div>
-          </aside>
-        </div>
+      <div id="familyRow" class="hm-wrap hm-families" role="group" aria-label="Koku ailesi seç">
+        <button type="button" class="hm-family" data-family="floral" aria-pressed="true"><span aria-hidden="true"></span>Çiçeksi</button>
+        <button type="button" class="hm-family" data-family="citrus" aria-pressed="false"><span aria-hidden="true"></span>Narenciye</button>
+        <button type="button" class="hm-family" data-family="marine" aria-pressed="false"><span aria-hidden="true"></span>Deniz</button>
+        <button type="button" class="hm-family" data-family="aromatic" aria-pressed="false"><span aria-hidden="true"></span>Aromatik</button>
+        <button type="button" class="hm-family" data-family="spicy" aria-pressed="false"><span aria-hidden="true"></span>Baharatlı</button>
+        <button type="button" class="hm-family" data-family="gourmand" aria-pressed="false"><span aria-hidden="true"></span>Gurme</button>
       </div>
     </section>
 
-    <section id="tasteOnboardingSection" class="taste-section" aria-labelledby="taste-title">
-      <div class="container">
-        <div class="taste-shell">
-          <div class="taste-head">
-            <div>
-              <span class="eyebrow">Koku Geçmişinle Başla</span>
-              <h2 id="taste-title" class="section-title">Daha Önce Hangi Parfümleri Kullandın?</h2>
-              <p class="section-desc">
-                Sevdiğin ve sana ağır gelen parfümleri işaretle; öneri motorumuz hem burada hem testte zevkine göre kalibre edilsin. Tarayıcında saklanır, sunucuda tutulmaz.
-              </p>
-            </div>
-            <div class="taste-head-actions">
-              <span id="tasteStatsPill" class="taste-stats-pill">Henüz parfüm seçilmedi</span>
-              <button id="tasteResetBtn" type="button" class="btn btn-secondary btn-sm">Sıfırla</button>
-              <button id="tasteToggleBtn" type="button" class="btn btn-secondary btn-sm" aria-expanded="true">Geç / Gizle</button>
-            </div>
+    <section id="gunun-kokusu" class="hm-section hm-daily" aria-labelledby="daily-title">
+      <div class="hm-wrap hm-daily-grid">
+        <div class="hm-daily-copy">
+          <h2 id="daily-title" class="hm-title">Günün kokusu</h2>
+          <p class="hm-daily-lead">Ferah kokular sıcakta, yoğun kokular soğukta daha iyi durur. O yüzden bulunduğun yerin havasına bakıp her gün bir parfüm seçiyoruz.</p>
+          <p id="dailyWeather" class="hm-daily-weather" role="status">Bugüne uygun kokuyu seçiyoruz…</p>
+          <div id="dailyPick" class="hm-daily-pick" aria-live="polite">
+            <p id="dailySource" class="hm-daily-source"></p>
+            <h3 id="dailyName"></h3>
+            <p id="dailyBrand" class="hm-daily-brand"></p>
+            <p id="dailyReason" class="hm-daily-reason"></p>
           </div>
-
-          <div id="tasteBodyWrap">
-            <div class="taste-search-row">
-              <input
-                id="tasteSearchInput"
-                class="taste-search-input"
-                type="search"
-                maxlength="80"
-                placeholder="Parfüm, marka veya nota ara (ör. gül, vanilya, oud)..."
-                aria-label="Koku geçmişi için parfüm ara"
-              >
-            </div>
-            <div id="tastePickerGrid" class="taste-picker-grid" aria-live="polite"></div>
-
-            <div id="tasteDiscoveriesWrap" class="taste-discoveries is-hidden">
-              <h3>Beğendiklerine Göre Sana Özel 3 Yeni Keşif</h3>
-              <p id="tasteDiscoveriesSummary" class="section-desc"></p>
-              <div id="tasteDiscoveriesGrid" class="taste-discoveries-grid"></div>
-            </div>
+          <div id="dailyActions" class="hm-actions" hidden>
+            <button id="dailyDetail" class="hm-btn" type="button">Detayları Gör</button>
+            <button id="dailyLog" class="hm-btn hm-btn--line" type="button">Bugün Bunu Sıktım</button>
+            <button id="dailyNext" class="hm-btn hm-btn--line" type="button">Başka Öner</button>
           </div>
+          <div class="hm-daily-place">
+            <label for="dailyCity">Şehrin</label>
+            <select id="dailyCity"><option value="">Seç</option></select>
+            <button id="dailyLocate" class="hm-daily-locate" type="button">Konumumu kullan</button>
+          </div>
+          <p class="hm-daily-note">Konumun yalnızca hava durumuna bakmak için kullanılır, kaydedilmez. Hava bilgisi: <a href="https://www.met.no/en" target="_blank" rel="noopener">MET Norway</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.tr" target="_blank" rel="noopener">CC BY 4.0</a></p>
         </div>
+        <div id="dailyFigure" class="hm-daily-figure"></div>
       </div>
     </section>
 
-    <section id="nasil-calisir" class="section section-warm" aria-labelledby="how-title">
-      <div class="container">
-        <div class="section-header">
-          <span class="eyebrow">3 Basit Adım</span>
-          <h2 id="how-title" class="section-title">Nasıl Çalışır?</h2>
-          <p class="section-desc">
-            Karmaşık parfüm terimleri arasında kaybolmadan sana en uygun kokuya birkaç dokunuşta ulaş.
-          </p>
-        </div>
-
-        <div class="steps-grid">
-          <article class="step-card">
-            <span class="step-badge" aria-hidden="true">1</span>
-            <h3>Testi Çöz</h3>
-            <p>Sevdiğin notaları, mevsimi, kullanım zamanını ve cilt tipini 6 kısa adımda seç.</p>
-          </article>
-
-          <article class="step-card">
-            <span class="step-badge" aria-hidden="true">2</span>
-            <h3>Kokunu Keşfet</h3>
-            <p>Uyum yüzdesiyle hesaplanan ana önerini, alternatifleri ve muadil seçeneğini incele.</p>
-          </article>
-
-          <article class="step-card">
-            <span class="step-badge" aria-hidden="true">3</span>
-            <h3>Yakınında Dene</h3>
-            <p>Sana en yakın parfümcüleri haritada gör, teninde deneyerek güvenle karar ver.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="koleksiyon" class="section" aria-labelledby="collection-title">
-      <div class="container">
-        <div class="section-header">
-          <span class="eyebrow">Seçkin Koleksiyon</span>
-          <h2 id="collection-title" class="section-title">Öne Çıkan Parfümler</h2>
-          <p class="section-desc">
-            Veritabanımızdan seçilen farklı koku ailelerinden örnek profilleri incele.
-          </p>
-        </div>
-
-        <div id="perfumeGrid" class="perfume-grid" aria-live="polite"></div>
-
-        <div class="section-cta">
-          <a class="btn btn-primary" href="/catalog.html" aria-label="Tüm parfüm kataloğunu ve nota kaşifini aç">
-            Tüm Kataloğu &amp; Nota Kaşifini Keşfet
+    <section id="ruh-hali" class="hm-section" aria-labelledby="mood-title">
+      <div class="hm-wrap">
+        <h2 id="mood-title" class="hm-title">Bugün nasıl kokmak istersin?</h2>
+        <div class="hm-moods">
+          <a class="hm-mood hm-mood--fresh" href="/quiz.html?koku=narenciye">
+            <img src="/assets/perfumes/citrus-fresh.webp" alt="" width="640" height="480" loading="lazy" decoding="async">
+            <span class="hm-mood-text"><strong>Ferah</strong>Limon, neroli, deniz tuzu</span>
+          </a>
+          <a class="hm-mood hm-mood--romantic" href="/quiz.html?koku=g%C3%BCl">
+            <img src="/assets/perfumes/peach-peony.webp" alt="" width="640" height="480" loading="lazy" decoding="async">
+            <span class="hm-mood-text"><strong>Romantik</strong>Şakayık, gül, şeftali</span>
+          </a>
+          <a class="hm-mood hm-mood--mystic" href="/quiz.html?koku=odunsu">
+            <img src="/assets/perfumes/incense-smoke.webp" alt="" width="640" height="480" loading="lazy" decoding="async">
+            <span class="hm-mood-text"><strong>Gizemli</strong>Tütsü, abanoz, paçuli</span>
+          </a>
+          <a class="hm-mood hm-mood--sweet" href="/quiz.html?koku=vanilya">
+            <img src="/assets/perfumes/coffee-vanilla.webp" alt="" width="640" height="480" loading="lazy" decoding="async">
+            <span class="hm-mood-text"><strong>Tatlı</strong>Vanilya, kahve, tonka</span>
           </a>
         </div>
+      </div>
+    </section>
+
+    <section id="mevsim" class="hm-section hm-season" aria-labelledby="seasonTitle">
+      <div class="hm-wrap">
+        <h2 id="seasonTitle" class="hm-title">Mevsimin kokuları</h2>
+        <div class="hm-filters">
+          <div id="seasonRow" class="hm-pills" role="group" aria-label="Mevsim seç">
+          <button type="button" data-season-value="" aria-pressed="false">Her mevsim</button>
+          <button type="button" data-season-value="kış" aria-pressed="false">Kış</button>
+          <button type="button" data-season-value="ilkbahar" aria-pressed="false">İlkbahar</button>
+          <button type="button" data-season-value="yaz" aria-pressed="false">Yaz</button>
+          <button type="button" data-season-value="sonbahar" aria-pressed="false">Sonbahar</button>
+          </div>
+          <div id="genderRow" class="hm-pills" role="group" aria-label="Kimin için">
+          <button type="button" data-gender-value="" aria-pressed="true">Herkes</button>
+          <button type="button" data-gender-value="kadın" aria-pressed="false">Kadın</button>
+          <button type="button" data-gender-value="erkek" aria-pressed="false">Erkek</button>
+          <button type="button" data-gender-value="unisex" aria-pressed="false">Unisex</button>
+          </div>
+        </div>
+        <div id="seasonShelf" class="hm-cards"></div>
+        <div class="hm-season-foot">
+          <p id="seasonStatus" role="status"></p>
+          <a id="seasonLink" class="hm-season-link" href="/catalog.html">Hepsini katalogda gör</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="ozellikler" class="hm-section" aria-labelledby="features-title">
+      <div class="hm-wrap">
+        <h2 id="features-title" class="hm-title">Kokunla neler yapabilirsin?</h2>
+        <div class="hm-features">
+          <article class="hm-feature hm-feature--wide hm-feature--notes">
+            <div>
+              <h3><a href="/catalog.html">Nota Kaşifi</a></h3>
+              <p>Sevdiğin notayı seç, içinde geçen bütün parfümleri gör.</p>
+            </div>
+            <div class="hm-notes">
+            <a href="/catalog.html?q=G%C3%BCl">Gül</a>
+            <a href="/catalog.html?q=Vanilya">Vanilya</a>
+            <a href="/catalog.html?q=Deniz%20Tuzu">Deniz Tuzu</a>
+            <a href="/catalog.html?q=%C4%B0ncir">İncir</a>
+            <a href="/catalog.html?q=Safran">Safran</a>
+            </div>
+          </article>
+
+          <a class="hm-feature hm-feature--compare" href="/catalog.html">
+            <div>
+              <h3>Karşılaştır</h3>
+              <p>Kararsız kaldığın iki üç parfümü yan yana koy.</p>
+            </div>
+            <div class="hm-pair">
+              <img src="/assets/perfumes/marine-blue.webp" alt="" width="640" height="480" loading="lazy" decoding="async">
+              <img src="/assets/perfumes/citrus-fresh.webp" alt="" width="640" height="480" loading="lazy" decoding="async">
+            </div>
+          </a>
+
+          <a class="hm-feature hm-feature--identity" href="/quiz.html">
+            <div>
+              <h3>Koku Kimliğin</h3>
+              <p>Test sonucunu şık bir karta dönüştür, arkadaşlarınla paylaş.</p>
+            </div>
+            <div class="hm-id">
+              <img src="/assets/perfumes/lavender-mist.webp" alt="" width="640" height="480" loading="lazy" decoding="async">
+              <div><strong>Dingin Lavanta</strong>Aromatik, temiz, sakin</div>
+            </div>
+          </a>
+
+          <a class="hm-feature hm-feature--wide hm-feature--stores" href="/stores.html">
+            <svg class="hm-map" aria-hidden="true" viewBox="0 0 600 300" preserveAspectRatio="xMidYMid slice" fill="none" stroke="#2F8564" stroke-width="12" stroke-linecap="round">
+              <path d="M-20 290C120 250 200 290 330 230S520 190 640 220"/>
+              <path d="M380 -20C360 80 440 130 420 320"/>
+              <path d="M540 -20C520 60 560 180 500 320M400 110C460 100 540 90 620 60"/>
+            </svg>
+            <div>
+              <h3>Yakındaki Parfümcüler</h3>
+              <p>Sana en yakın mağazayı bul, QR reçeteni göster, teninde dene.</p>
+            </div>
+            <div class="hm-pins" aria-hidden="true">
+              <svg width="38" height="48" viewBox="0 0 38 48"><path d="M19 47C19 47 36 29 36 18A17 17 0 1 0 2 18C2 29 19 47 19 47Z" fill="#F4B8C4"/><circle cx="19" cy="18" r="6" fill="#1F6B4F"/></svg>
+              <svg width="52" height="66" viewBox="0 0 38 48"><path d="M19 47C19 47 36 29 36 18A17 17 0 1 0 2 18C2 29 19 47 19 47Z" fill="#F7D046"/><circle cx="19" cy="18" r="6" fill="#1F6B4F"/></svg>
+            </div>
+          </a>
+
+          <a class="hm-feature hm-feature--gift" href="/gift.html">
+            <div>
+              <h3>Hediye Seç</h3>
+              <p>Dört soruda ona yakışan parfümü bul, bağlantıyı paylaşıp fikir al.</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="tasteOnboardingSection" class="hm-section hm-history" aria-labelledby="taste-title">
+      <div class="hm-wrap">
+        <h2 id="taste-title" class="hm-title">Hangilerini kullandın?</h2>
+        <p class="hm-history-lead">Şişeye dokun: bir kez bayıldım, iki kez beğendim, üç kez bana uymadı.</p>
+        <div id="tastePickerGrid" class="hm-bottles"></div>
+        <div class="hm-history-tools">
+          <p id="tasteStatusText" class="hm-history-status" role="status"></p>
+          <button id="tasteResetBtn" type="button" class="btn btn-secondary btn-sm is-hidden">İşaretleri Sıfırla</button>
+          <input id="tasteSearchInput" class="hm-history-search" type="search" maxlength="80" placeholder="Başka bir parfüm veya nota ara" aria-label="Kullandığın parfümü ara">
+        </div>
+        <div id="tasteDiscoveriesWrap" class="taste-discoveries is-hidden">
+          <h3>Beğendiklerine göre üç yeni keşif</h3>
+          <p id="tasteDiscoveriesSummary" class="section-desc"></p>
+          <div id="tasteDiscoveriesGrid" class="taste-discoveries-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="yorumlar" class="hm-section" aria-labelledby="home-reviews-title">
+      <div class="hm-wrap">
+        <h2 id="home-reviews-title" class="hm-title">Kullananlar ne diyor?</h2>
+        <div id="homeReviews" class="hr-grid"></div>
+      </div>
+    </section>
+
+    <section class="hm-section hm-closing">
+      <div class="hm-wrap hm-closing-inner">
+        <h2>Birkaç soru sonra imza kokun belli.</h2>
+        <a class="hm-btn" href="/quiz.html">Kokumu Bul</a>
       </div>
     </section>
   </main>
@@ -246,15 +291,24 @@
     </div>
   </aside>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>© 2026 Kokunu Bul — Kişisel Parfüm Keşif Platformu</span>
-      <span id="apiStatusText">Sistem durumu kontrol ediliyor...</span>
+  <footer class="hm-footer">
+    <div class="hm-wrap">
+      <nav class="hm-footer-nav" aria-label="Alt gezinme">
+        <a href="/">Ana Sayfa</a>
+        <a href="/quiz.html">Koku Testi</a>
+        <a href="/catalog.html">Katalog</a>
+        <a href="/gift.html">Hediye Seç</a>
+        <a href="/stores.html">Parfümcüler</a>
+        <a href="/iletisim.html">İletişim</a>
+        <a href="/gizlilik.html">Gizlilik</a>
+        <a href="/kosullar.html">Kullanım Koşulları</a>
+      </nav>
+      <p>© 2026 Kokunu Bul. Bağımsız bir keşif sitesidir; adı geçen markalarla bağlantısı yoktur.</p>
     </div>
   </footer>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script type="module" src="/js/main.js"></script>
+  <script type="module" src="/js/main.js?v=30"></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 # Faz 4: Kullanıcı Yorumları, Puanlama ve Güvenlik
 
-**Süre:** Hafta 2–3 (Gün 12–16)  
+**Süre:** Hafta 2 (Gün 11–13)  
 **Hedef:** Kullanıcıların gerçek deneyimlere (kalıcılık, yayılım, cilt tipi uyumu) bakarak parfüm seçmesini sağlayan güvenli bir yorum sistemi kurmak.
 
 ---
@@ -39,6 +39,13 @@
   - Kalan karakter sayacı (`0 / 500`)
   - Başarılı gönderimde sayfa yenilenmeden yorumun listeye eklenmesi
 - [x] Örnek başlangıç yorumları (`seed_reviews`) ekleyerek uygulamanın dolu ve gerçekçi görünmesini sağla.
+
+### 4.4 Üyelik, Koku Günlüğü ve Yönetici Paneli (Genişletme)
+- [x] Kayıt, giriş, şifre değiştirme, hesap silme (`backend/auth.py`)
+- [x] E-posta doğrulama ve tek kullanımlık şifre yenileme bağlantısı (`backend/verification.py`, `backend/password_reset.py`)
+- [x] Yorumlarım: kendi yorumunu düzenleme ve silme (`backend/my_reviews.py`)
+- [x] Koku Günlüğü: "Bugün Bunu Sıktım", kaç saat kaldığı ve en çok sıkılanlar (`backend/diary.py`)
+- [x] Yönetici Paneli: parfüm ekleme ve düzenleme, fotoğraf yükleme, yorum gizleme, mesajlar (`backend/admin.py`, `backend/admin_photos.py`)
 
 ---
 

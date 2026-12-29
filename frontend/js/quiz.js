@@ -1,15 +1,17 @@
-import { requestRecommendation } from "./api.js";
-import { QUIZ_STEPS } from "./quiz-data.js";
-import { renderRecommendations } from "./results.js";
-import { openReviewsModal } from "./reviews-modal.js";
-import { renderScentIdentityCard } from "./scent-card.js";
-import { getHistoryPayload } from "./scent-history.js";
-import { initShell, showToast } from "./ui-shell.js";
+import { requestRecommendation } from "./api.js?v=30";
+import { QUIZ_STEPS } from "./quiz-data.js?v=30";
+import { countLovedPerfumes, renderHistoryStep } from "./quiz-history.js?v=30";
+import { readSharedAnswers } from "./quiz-share.js?v=30";
+import { renderRecommendations } from "./results.js?v=30";
+import { openReviewsModal } from "./reviews-modal.js?v=30";
+import { renderScentIdentityCard } from "./scent-card.js?v=30";
+import { getHistoryPayload } from "./scent-history.js?v=30";
+import { track } from "./telemetry.js?v=30";
+import { initShell, showToast } from "./ui-shell.js?v=30";
 
 const LAST_QUIZ_KEY = "kokunu_bul_last_quiz_v1";
 
 const stepLabel = document.getElementById("stepLabel");
-const progressPercent = document.getElementById("progressPercent");
 const progressTrack = document.querySelector(".progress-track");
 const progressFill = document.getElementById("progressFill");
 const questionTitle = document.getElementById("questionTitle");
@@ -24,22 +26,23 @@ const retakeBtn = document.getElementById("retakeBtn");
 
 let currentStep = 0;
 let answers = {};
+let startTracked = false;
 
-function renderStep() {
+function updateNextButton() {
   const step = QUIZ_STEPS[currentStep];
-  const pct = Math.round(((currentStep + 1) / QUIZ_STEPS.length) * 100);
+  const isLast = currentStep === QUIZ_STEPS.length - 1;
+  if (step.type === "history") {
+    nextBtn.disabled = false;
+    nextBtn.textContent = countLovedPerfumes() ? "İleri" : "Yok, geç";
+    return;
+  }
+  nextBtn.disabled = !answers[step.key];
+  nextBtn.textContent = isLast ? "Kokumu Bul" : "İleri";
+}
 
-  stepLabel.textContent = `Adım ${currentStep + 1} / ${QUIZ_STEPS.length}`;
-  progressPercent.textContent = `%${pct}`;
-  progressFill.style.width = `${pct}%`;
-  progressTrack?.setAttribute("aria-valuenow", String(pct));
-  questionTitle.textContent = step.title;
-  questionHint.textContent = step.hint;
-
-  optionsGrid.replaceChildren();
+function renderOptions(step) {
   const selectedVal = answers[step.key];
-
-  step.options.forEach((opt) => {
+  const buttons = step.options.map((opt) => {
     const btn = document.createElement("button");
     btn.type = "button";
     const isSelected = selectedVal === opt.value;
@@ -57,14 +60,39 @@ function renderStep() {
     btn.append(title, sub);
     btn.addEventListener("click", () => {
       answers[step.key] = opt.value;
-      renderStep();
+      buttons.forEach((other) => {
+        other.classList.toggle("is-selected", other === btn);
+        other.setAttribute("aria-pressed", String(other === btn));
+      });
+      updateNextButton();
     });
-    optionsGrid.appendChild(btn);
+    return btn;
   });
+  optionsGrid.replaceChildren(...buttons);
+}
 
-  prevBtn.disabled = currentStep === 0;
-  nextBtn.disabled = !answers[step.key];
-  nextBtn.textContent = currentStep === QUIZ_STEPS.length - 1 ? "Kokumu Bul" : "İleri";
+function renderStep() {
+  const step = QUIZ_STEPS[currentStep];
+  const isHistory = step.type === "history";
+
+  stepLabel.textContent = `Adım ${currentStep + 1} / ${QUIZ_STEPS.length}`;
+  progressFill.style.width = `${((currentStep + 1) / QUIZ_STEPS.length) * 100}%`;
+  progressTrack?.setAttribute("aria-valuenow", String(currentStep + 1));
+  questionTitle.textContent = step.title;
+  questionHint.textContent = step.hint;
+  optionsGrid.classList.toggle("is-history", isHistory);
+  if (isHistory) renderHistoryStep(optionsGrid, updateNextButton);
+  else renderOptions(step);
+
+  prevBtn.classList.toggle("is-hidden", currentStep === 0);
+  updateNextButton();
+}
+
+function goToStep(index) {
+  currentStep = index;
+  renderStep();
+  window.scrollTo({ top: 0 });
+  questionTitle.focus({ preventScroll: true });
 }
 
 function saveLastResult(data) {
@@ -82,7 +110,8 @@ function getLastResult() {
   try {
     const raw = window.localStorage.getItem(LAST_QUIZ_KEY);
     const parsed = raw ? JSON.parse(raw) : null;
-    return parsed?.data?.primary ? parsed.data : null;
+    // Eski sürümün kurgusal parfümlerini içeren kayıt gösterilmez
+    return parsed?.data?.primary?.page_url ? parsed.data : null;
   } catch (_err) {
     return null;
   }
@@ -92,7 +121,8 @@ function displayResults(data) {
   quizSection.classList.add("is-hidden");
   resultsSection.classList.remove("is-hidden");
   renderRecommendations(resultsContainer, data, {
-    skinType: answers.skin_type || "",
+    skinType: data.criteria?.skin_type === "bilmiyorum" ? "" : data.criteria?.skin_type || "",
+    intensity: data.criteria?.intensity || "",
     onNotify: showToast,
     onTryNearby: (p) => {
       const query = encodeURIComponent(`${p.brand} ${p.name}`);
@@ -100,7 +130,7 @@ function displayResults(data) {
     },
     onViewReviews: (p) => openReviewsModal(p, { onNotify: showToast }),
     onFavoriteToggled: (p, added) => {
-      showToast(added ? `${p.name} gardırobuna eklendi.` : `${p.name} gardırobundan çıkarıldı.`);
+      showToast(added ? `${p.name} favorilerine eklendi.` : `${p.name} favorilerinden çıkarıldı.`);
     },
   });
   renderScentIdentityCard(resultsContainer, data, showToast);
@@ -120,7 +150,7 @@ function renderLastQuizShortcut() {
   btn.textContent = "Son Sonucumu Gör";
   btn.addEventListener("click", () => displayResults(saved));
   banner.append(text, btn);
-  quizSection.prepend(banner);
+  quizSection.querySelector(".quiz-shell").prepend(banner);
 }
 
 async function submitQuiz() {
@@ -140,6 +170,7 @@ async function submitQuiz() {
     };
     const data = await requestRecommendation(payload);
     saveLastResult(data);
+    track("test_bitti");
     displayResults(data);
   } catch (error) {
     resultsContainer.replaceChildren();
@@ -160,16 +191,19 @@ async function submitQuiz() {
 function setupControls() {
   prevBtn?.addEventListener("click", () => {
     if (currentStep > 0) {
-      currentStep -= 1;
-      renderStep();
+      goToStep(currentStep - 1);
     }
   });
 
   nextBtn?.addEventListener("click", () => {
-    if (!answers[QUIZ_STEPS[currentStep].key]) return;
+    const step = QUIZ_STEPS[currentStep];
+    if (step.type !== "history" && !answers[step.key]) return;
     if (currentStep < QUIZ_STEPS.length - 1) {
-      currentStep += 1;
-      renderStep();
+      if (!startTracked) {
+        startTracked = true;
+        track("test_basladi");
+      }
+      goToStep(currentStep + 1);
     } else {
       submitQuiz();
     }
@@ -185,15 +219,58 @@ function setupControls() {
   });
 }
 
+/** Paylaşılan bağlantı: arkadaşının sonucunu gösterir, bu tarayıcıdaki kayıtlara dokunmaz. */
+async function showSharedResult(shared) {
+  quizSection.classList.add("is-hidden");
+  resultsSection.classList.remove("is-hidden");
+  const loading = document.createElement("div");
+  loading.className = "skeleton-card";
+  resultsContainer.replaceChildren(loading);
+  try {
+    displayResults(await requestRecommendation(shared));
+    document.getElementById("resultsTitle").textContent = "Seninle paylaşılan sonuç";
+    const notice = document.getElementById("sharedNotice");
+    const text = document.createElement("span");
+    text.textContent = "Bir arkadaşın koku kimliğini seninle paylaştı. Seninki hangisi?";
+    const start = document.createElement("a");
+    start.className = "hm-btn";
+    start.href = "/quiz.html";
+    start.textContent = "Kendi Kokumu Bul";
+    notice.replaceChildren(text, start);
+    notice.classList.remove("is-hidden");
+    retakeBtn.classList.add("is-hidden");
+  } catch (_err) {
+    window.location.replace("/quiz.html");
+  }
+}
+
+/** Ana ekrandaki ruh hali kartından gelindiyse ilk soruyu yanıtlanmış olarak başlatır. */
+function applyPresetFamily() {
+  const preset = new URLSearchParams(window.location.search).get("koku");
+  const [firstStep] = QUIZ_STEPS;
+  if (!firstStep.options.some((opt) => opt.value === preset)) return;
+  answers[firstStep.key] = preset;
+  currentStep = 1;
+}
+
 initShell({
   onFavoriteRemoved: (removedId) => {
     document.querySelectorAll(`[data-fav-button-id="${removedId}"]`).forEach((btn) => {
       btn.classList.remove("is-active");
       btn.setAttribute("aria-pressed", "false");
-      btn.textContent = "♡ Favorilere Ekle";
+      btn.textContent = "Favorilere Ekle";
     });
   },
 });
+window.addEventListener("kokunu:synced", () => {
+  if (QUIZ_STEPS[currentStep].type === "history") renderStep();
+});
 setupControls();
-renderLastQuizShortcut();
-renderStep();
+const sharedAnswers = readSharedAnswers();
+if (sharedAnswers) {
+  showSharedResult(sharedAnswers);
+} else {
+  applyPresetFamily();
+  renderLastQuizShortcut();
+  renderStep();
+}

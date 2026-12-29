@@ -1,31 +1,38 @@
-import { fetchNearbyShops } from "./api.js";
-import { filterLocations } from "./cities-data.js";
-import { PerfumeryMap } from "./map.js";
+import { fetchNearbyShops, searchPlace } from "./api.js?v=30";
+import { filterLocations } from "./cities-data.js?v=30";
+import { PROVINCES, nearestProvince, provinceFromLabel } from "./province-shops.js?v=30";
+import { renderProvincePerfumes } from "./province-perfumes.js?v=30";
+import { PerfumeryMap } from "./map.js?v=30";
 import {
   renderEmptyShopsState,
   renderErrorShopsState,
+  renderProvinceShops,
   renderShopCards,
   renderShopSkeletons,
-} from "./stores-ui.js";
-import { initShell, showToast } from "./ui-shell.js";
+  renderUnavailableState,
+} from "./stores-ui.js?v=30";
+import { initShell, showToast } from "./ui-shell.js?v=30";
 
 const el = (id) => document.getElementById(id);
 const findNearbyBtn = el("findNearbyBtn");
-const toggleManualBtn = el("toggleManualBtn");
-const manualPanel = el("manualLocationPanel");
-const citySearchInput = el("citySearchInput");
+const addressForm = el("addressForm");
+const addressInput = el("addressInput");
+const addressBtn = el("addressBtn");
 const cityChips = el("cityChips");
 const locationNotice = el("locationNotice");
 const resultsToolbar = el("resultsToolbar");
 const resultsSummary = el("resultsSummary");
 const shopsList = el("shopsList");
 const perfumeContextBanner = el("perfumeContextBanner");
+const provinceSelect = el("provinceSelect");
+const provinceSection = el("provinceShops");
 const radiusPills = document.querySelectorAll("[data-radius]");
 
 let currentOrigin = null;
 let currentRadius = 5000;
 let activeShopId = null;
-let debounceTimer = null;
+const RADIUS_STEPS = [5000, 15000, 25000];
+let searchSeq = 0;
 
 const perfumeryMap = new PerfumeryMap("perfumeryMap", (shopId) => highlightShopCard(shopId));
 
@@ -33,11 +40,6 @@ function setNotice(message) {
   if (!locationNotice) return;
   locationNotice.textContent = message;
   locationNotice.classList.remove("is-hidden");
-}
-
-function showManualPanel(focusInput = false) {
-  manualPanel?.classList.remove("is-hidden");
-  if (focusInput) citySearchInput?.focus();
 }
 
 function highlightShopCard(shopId) {
@@ -64,26 +66,46 @@ function updateRadius(newRadius) {
   if (currentOrigin) searchShopsAtOrigin(currentOrigin);
 }
 
-async function searchShopsAtOrigin(origin) {
+/** Yeni bir yerde hiç mağaza çıkmazsa çevreyi kendiliğinden genişletir. */
+async function searchShopsAtOrigin(origin, { widen = false } = {}) {
+  const seq = ++searchSeq;
   currentOrigin = origin;
+  const province = provinceFromLabel(origin.label) || nearestProvince(origin);
+  provinceSelect.value = province.name;
+  renderProvinceShops(provinceSection, province);
+  renderProvincePerfumes(provinceSection, province);
   activeShopId = null;
   renderShopSkeletons(shopsList);
+  resultsSummary.textContent = `${origin.label} çevresi aranıyor…`;
   resultsToolbar?.classList.remove("is-hidden");
   syncRadiusButtons();
 
   try {
-    const data = await fetchNearbyShops(origin.lat, origin.lng, currentRadius);
+    let data = await fetchNearbyShops(origin.lat, origin.lng, currentRadius);
+    while (widen && data.source !== "unavailable" && !data.items.length && currentRadius < 25000) {
+      if (seq !== searchSeq) return;
+      currentRadius = RADIUS_STEPS.find((step) => step > currentRadius);
+      syncRadiusButtons();
+      data = await fetchNearbyShops(origin.lat, origin.lng, currentRadius);
+    }
+    if (seq !== searchSeq) return;
     const items = data.items || [];
     perfumeryMap.updateView(origin, items, currentRadius);
 
     const kmText = `${Math.round(currentRadius / 1000)} km`;
-    const sourceNote = data.source === "fallback" ? " • Yedek mağaza dizini" : "";
+    if (data.source === "unavailable") {
+      if (resultsSummary) resultsSummary.textContent = "Mağaza listesi şu an alınamadı.";
+      renderUnavailableState(shopsList, data.search_url, () => searchShopsAtOrigin(origin));
+      return;
+    }
     if (resultsSummary) {
-      resultsSummary.textContent = `${origin.label} çevresinde ${items.length} parfümcü bulundu (${kmText}${sourceNote}).`;
+      const perfumeries = items.filter((shop) => shop.category === "Parfümeri").length;
+      const others = items.length - perfumeries;
+      resultsSummary.textContent = `${origin.label}, ${kmText} içinde ${perfumeries} parfümeri${others ? ` ve ${others} kozmetik mağazası` : ""}. En yakın parfümeriler üstte.`;
     }
 
     if (!items.length) {
-      renderEmptyShopsState(shopsList, currentRadius, updateRadius);
+      renderEmptyShopsState(shopsList, currentRadius, updateRadius, data.search_url);
       return;
     }
 
@@ -92,14 +114,15 @@ async function searchShopsAtOrigin(origin) {
       perfumeryMap.focusShop(shopId);
     });
   } catch (_error) {
+    if (seq !== searchSeq) return;
     renderErrorShopsState(shopsList, () => searchShopsAtOrigin(origin));
   }
 }
 
 function requestBrowserLocation() {
   if (!("geolocation" in navigator)) {
-    setNotice("Tarayıcın konum servisini desteklemiyor. Aşağıdan şehir veya ilçe seçebilirsin.");
-    showManualPanel(true);
+    setNotice("Tarayıcın konum servisini desteklemiyor. Bulunduğun yeri yazabilirsin.");
+    addressInput.focus();
     return;
   }
 
@@ -112,46 +135,78 @@ function requestBrowserLocation() {
       findNearbyBtn.disabled = false;
       findNearbyBtn.textContent = "Yakınımdaki Parfümcüleri Bul";
       setNotice("Anlık konumun alındı (kaydedilmedi). En yakın parfümcüler listeleniyor.");
-      searchShopsAtOrigin({ lat: pos.coords.latitude, lng: pos.coords.longitude, label: "Mevcut Konumun" });
+      searchShopsAtOrigin({ lat: pos.coords.latitude, lng: pos.coords.longitude, label: "Bulunduğun yer" }, { widen: true });
+      provinceSection.scrollIntoView({ behavior: "smooth", block: "start" });
     },
     (err) => {
       findNearbyBtn.disabled = false;
       findNearbyBtn.textContent = "Yakınımdaki Parfümcüleri Bul";
       const msgs = {
-        1: "Konum izni verilmedi. Aşağıdan şehir veya ilçe seçerek yakındaki parfümcüleri görebilirsin.",
-        2: "Cihazından konum alınamadı. Aşağıdan şehir veya ilçe seçerek devam edebilirsin.",
-        3: "Konum isteği zaman aşımına uğradı. Tekrar deneyebilir veya şehir/ilçe seçebilirsin.",
+        1: "Konum izni verilmedi. Bulunduğun yeri yazarak da yakındaki parfümcüleri görebilirsin.",
+        2: "Cihazından konum alınamadı. Bulunduğun yeri yazarak devam edebilirsin.",
+        3: "Konum isteği zaman aşımına uğradı. Tekrar dene ya da bulunduğun yeri yaz.",
       };
       setNotice(msgs[err.code] || msgs[2]);
-      showManualPanel(true);
+      addressInput.focus();
     },
-    { enableHighAccuracy: false, timeout: 10000, maximumAge: 60000 }
+    { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 }
   );
 }
 
-function renderCityChips(query = "") {
-  if (!cityChips) return;
-  const matches = filterLocations(query);
-  cityChips.replaceChildren();
-  if (!matches.length) {
-    const empty = document.createElement("span");
-    empty.className = "results-summary";
-    empty.textContent = "Eşleşen şehir veya ilçe bulunamadı.";
-    cityChips.appendChild(empty);
-    return;
+function createChip(place) {
+  const chip = document.createElement("button");
+  chip.type = "button";
+  chip.className = currentOrigin?.label === place.label ? "city-chip is-selected" : "city-chip";
+  chip.textContent = place.label;
+  chip.addEventListener("click", () => goToPlace(place));
+  return chip;
+}
+
+let chipPlaces = filterLocations("");
+
+function renderChips() {
+  cityChips.replaceChildren(...chipPlaces.map(createChip));
+}
+
+function goToPlace(place) {
+  setNotice(`${place.label} çevresindeki parfümcüler listeleniyor.`);
+  currentRadius = RADIUS_STEPS[0];
+  searchShopsAtOrigin(place, { widen: true });
+  renderChips();
+  provinceSection.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+/** Yazılan yer bulunursa mağazalar hemen listelenir; benzer adlar düğme olarak sunulur. */
+async function searchTypedPlace(event) {
+  event.preventDefault();
+  const text = addressInput.value.trim();
+  if (text.length < 2) return;
+  addressBtn.disabled = true;
+  setNotice("Yazdığın yer aranıyor…");
+  try {
+    const { items } = await searchPlace(text);
+    if (!items.length) {
+      setNotice("Bu yeri bulamadık. İlçe veya şehir adını da ekleyip tekrar dene.");
+      return;
+    }
+    chipPlaces = items;
+    goToPlace(items[0]);
+    if (items.length > 1) setNotice(`${items[0].label} için listeliyoruz. Başka bir yeri kastettiysen aşağıdan seç.`);
+  } catch (error) {
+    setNotice(error?.message || "Adres aranamadı. Lütfen tekrar dene.");
+  } finally {
+    addressBtn.disabled = false;
   }
-  matches.forEach((loc) => {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = currentOrigin?.label === loc.label ? "city-chip is-selected" : "city-chip";
-    btn.textContent = loc.label;
-    btn.addEventListener("click", () => {
-      setNotice(`${loc.label} için yakındaki parfümcüler listeleniyor.`);
-      searchShopsAtOrigin(loc);
-      renderCityChips(citySearchInput?.value || "");
-    });
-    cityChips.appendChild(btn);
-  });
+}
+
+/** Konum izni daha önce verildiyse sayfa açılır açılmaz sonuç gösterilir; verilmediyse izin sorulmaz. */
+async function locateIfAllowed() {
+  try {
+    const permission = await navigator.permissions.query({ name: "geolocation" });
+    if (permission.state === "granted") requestBrowserLocation();
+  } catch (_err) {
+    // Tarayıcı izin durumunu bildirmiyorsa düğmeyle devam edilir
+  }
 }
 
 function setupPage() {
@@ -161,13 +216,14 @@ function setupPage() {
     perfumeContextBanner.classList.remove("is-hidden");
   }
   perfumeryMap.init();
-  renderCityChips();
+  renderChips();
   findNearbyBtn?.addEventListener("click", requestBrowserLocation);
-  toggleManualBtn?.addEventListener("click", () => showManualPanel(true));
-  citySearchInput?.addEventListener("input", (event) => {
-    window.clearTimeout(debounceTimer);
-    debounceTimer = window.setTimeout(() => renderCityChips(event.target.value), 300);
+  provinceSelect.append(...PROVINCES.map(({ name }) => new Option(name, name)));
+  provinceSelect.addEventListener("change", () => {
+    const chosen = PROVINCES.find((item) => item.name === provinceSelect.value);
+    if (chosen) goToPlace({ label: chosen.name, lat: chosen.lat, lng: chosen.lng });
   });
+  addressForm.addEventListener("submit", searchTypedPlace);
   radiusPills.forEach((btn) => btn.addEventListener("click", () => updateRadius(Number(btn.dataset.radius))));
   initShell({
     onReconnect: () => {
@@ -177,3 +233,4 @@ function setupPage() {
 }
 
 setupPage();
+locateIfAllowed();

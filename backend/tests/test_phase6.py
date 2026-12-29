@@ -17,7 +17,7 @@ from backend.app import app
 from backend.catalog_query import tr_lower
 from backend.database import get_perfume_count, init_db, invalidate_perfume_cache
 from backend.seed_data import seed_perfumes
-from backend.seed_reviews import seed_reviews
+from backend.tests.helpers import add_test_reviews
 
 
 class Phase6Tests(unittest.IsolatedAsyncioTestCase):
@@ -29,7 +29,7 @@ class Phase6Tests(unittest.IsolatedAsyncioTestCase):
         os.environ["DATABASE_URL"] = f"sqlite:///{cls._db_path.as_posix()}"
         init_db()
         seed_perfumes()
-        seed_reviews()
+        add_test_reviews()
 
     @classmethod
     def tearDownClass(cls) -> None:
@@ -50,7 +50,7 @@ class Phase6Tests(unittest.IsolatedAsyncioTestCase):
         self.assertGreaterEqual(get_perfume_count(), 40)
 
         unique_images = {item["image_url"] for item in perfumes}
-        self.assertGreaterEqual(len(unique_images), 16)
+        self.assertEqual(len(unique_images), len(perfumes))
 
         webp_dir = ROOT_DIR / "frontend" / "assets" / "perfumes"
         webp_files = list(webp_dir.glob("*.webp"))
@@ -66,9 +66,6 @@ class Phase6Tests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(styles, {"kadın", "erkek", "unisex"})
         self.assertEqual(tiers, {"ekonomik", "orta", "lüks"})
 
-        reviews = json.loads((ROOT_DIR / "data" / "reviews_seed.json").read_text(encoding="utf-8"))
-        self.assertGreaterEqual(len(reviews), 40)
-        self.assertEqual(seed_reviews(), 0)
 
     async def test_catalog_search_filters_sorting_and_turkish_case_folding(self) -> None:
         transport = httpx.ASGITransport(app=app)
@@ -78,12 +75,12 @@ class Phase6Tests(unittest.IsolatedAsyncioTestCase):
             self.assertGreaterEqual(all_res.json()["total"], 40)
 
             # Turkish case-insensitive search (İ / g / ş)
-            tr_search = await client.get("/api/perfumes", params={"q": "ISPARTA"})
+            tr_search = await client.get("/api/perfumes", params={"q": "ŞAKAYIK"})
             self.assertEqual(tr_search.status_code, 200)
             tr_items = tr_search.json()["items"]
             self.assertGreaterEqual(len(tr_items), 2)
             self.assertTrue(
-                all("ısparta" in tr_lower(it["name"] + it["heart_notes"] + it["description"]) for it in tr_items)
+                all("şakayık" in tr_lower(it["top_notes"] + it["heart_notes"] + it["description"]) for it in tr_items)
             )
 
             # Combined filters: season + note + gender_style + price_tier
@@ -110,7 +107,7 @@ class Phase6Tests(unittest.IsolatedAsyncioTestCase):
 
             # Minimum rating filter
             high_only = (await client.get("/api/perfumes", params={"min_rating": "4.5"})).json()["items"]
-            self.assertGreaterEqual(len(high_only), 5)
+            self.assertEqual(len(high_only), 0)
             self.assertTrue(all(item["average_rating"] >= 4.5 for item in high_only))
 
     async def test_catalog_search_sqli_and_input_validation(self) -> None:

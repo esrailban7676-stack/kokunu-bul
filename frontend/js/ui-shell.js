@@ -1,4 +1,7 @@
-import { renderFavoritesDrawer, updateFavoriteBadges } from "./favorites.js";
+import { fetchPerfumes } from "./api.js?v=30";
+import { refreshStoredFavorites, renderFavoritesDrawer, updateFavoriteBadges } from "./favorites.js?v=30";
+import { initSession } from "./session.js?v=30";
+import { initTelemetry } from "./telemetry.js?v=30";
 
 let toastTimer = null;
 let offlineBannerEl = null;
@@ -44,7 +47,7 @@ function ensureOfflineBanner(onRetry) {
   });
 
   banner.append(text, retryBtn);
-  const header = document.querySelector(".site-header");
+  const header = document.querySelector(".site-header, .hm-header");
   if (header && header.parentNode) {
     header.parentNode.insertBefore(banner, header.nextSibling);
   } else {
@@ -65,6 +68,32 @@ export function initConnectivityMonitor(onRetry) {
     sync();
     showToast("İnternet bağlantısı yeniden kuruldu.");
     if (typeof onRetry === "function") onRetry();
+  });
+}
+
+function initAccountLink() {
+  window.addEventListener("kokunu:session", (event) => {
+    const { user } = event.detail;
+    document.querySelectorAll("[data-account-link]").forEach((link) => {
+      link.textContent = user ? user.name : "Giriş Yap";
+      if (user) link.setAttribute("aria-label", `Hesabım, ${user.name}`);
+      else link.removeAttribute("aria-label");
+    });
+  });
+  window.addEventListener("kokunu:synced", updateFavoriteBadges);
+}
+
+/** Özellikler menüsü dışarı tıklanınca, bağlantı seçilince veya Escape ile kapanır. */
+function initFeatureMenu() {
+  const menu = document.querySelector(".hm-more");
+  if (!menu) return;
+  document.addEventListener("click", (event) => {
+    if (menu.open && (!menu.contains(event.target) || event.target.closest(".hm-more-panel a"))) menu.open = false;
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || !menu.open) return;
+    menu.open = false;
+    menu.querySelector("summary").focus();
   });
 }
 
@@ -91,6 +120,7 @@ export function initShell({ onFavoriteRemoved, onReconnect } = {}) {
       }
       renderFavoritesDrawer(drawerList, onFavoriteRemoved);
       drawerBackdrop?.classList.add("is-open");
+      closeDrawerBtn?.focus();
     });
   });
 
@@ -105,7 +135,12 @@ export function initShell({ onFavoriteRemoved, onReconnect } = {}) {
     }
   });
 
+  initFeatureMenu();
+  initTelemetry();
   updateFavoriteBadges();
+  refreshStoredFavorites(() => fetchPerfumes(0).then((data) => data.items));
+  initAccountLink();
+  initSession();
   initConnectivityMonitor(onReconnect);
 
   if ("serviceWorker" in navigator && window.location.protocol !== "file:") {

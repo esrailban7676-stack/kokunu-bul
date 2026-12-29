@@ -23,12 +23,18 @@ export function getScentHistory() {
   }
 }
 
-function saveScentHistory(map) {
+/** Hesaptan gelen geçmişi yazar; değişiklik bildirimi göndermez. */
+export function replaceScentHistory(map) {
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(map));
   } catch (_err) {
     // Ignore storage quota errors
   }
+}
+
+function saveScentHistory(map) {
+  replaceScentHistory(map);
+  window.dispatchEvent(new CustomEvent("kokunu:local-change"));
 }
 
 export function setPerfumeReaction(perfumeId, reaction) {
@@ -53,11 +59,7 @@ export function setPerfumeReaction(perfumeId, reaction) {
 }
 
 export function clearScentHistory() {
-  try {
-    window.localStorage.removeItem(STORAGE_KEY);
-  } catch (_err) {
-    // Ignore storage errors
-  }
+  saveScentHistory({});
   return {};
 }
 

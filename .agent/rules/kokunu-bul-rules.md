@@ -31,15 +31,16 @@ Bu kurallar, **Kokunu Bul** projesindeki tüm sohbetlerde ve tüm fazlarda zorun
 
 1. **Hafif Teknoloji Seçimi:** Gereksiz dev kütüphaneler kurma. Temiz, hızlı açılan modern mimari kullan (Backend: **Python FastAPI** veya **Flask** + SQLite; Frontend: **HTML5 + Modern CSS + Modüler Vanilla JS**).
 2. **Görsel Optimizasyonu:** Parfüm görsellerinde `WebP` formatı ve `loading="lazy"` kullan. Büyük boyutlu ham görseller ekleme.
-3. **Önbellekleme ve Debounce:** Arama kutularında en az `300ms` debounce uygula. Sık değişmeyen parfüm listesi ve yakındaki mağaza sonuçlarını kısa süreli önbelleğe (cache) al.
-4. **Veritabanı İndeksleri:** `perfume_id`, `season`, `note_family` gibi sık filtrelenen sütunlara indeks ekle.
-5. **Hedef Metrik:** Ana sayfa ve test ekranı mobilde hızlı yüklenmeli (Lighthouse Performance ≥ 85).
+3. **Sürüm Numarası:** CSS veya JS değişince HTML ve import adreslerindeki `?v=` sayısı ile `sw.js` içindeki `CACHE_NAME` birlikte artırılır; yoksa kullanıcılar eski dosyayı görür.
+4. **Önbellekleme ve Debounce:** Arama kutularında en az `300ms` debounce uygula. Sık değişmeyen parfüm listesi ve yakındaki mağaza sonuçlarını kısa süreli önbelleğe (cache) al.
+5. **Veritabanı İndeksleri:** `perfume_id`, `season`, `note_family` gibi sık filtrelenen sütunlara indeks ekle.
+6. **Hedef Metrik:** Ana sayfa ve test ekranı mobilde hızlı yüklenmeli (Lighthouse Performance ≥ 85).
 
 ---
 
 ## 4. Modern Şablon ve UI/UX Kuralları
 
-1. **Tasarım Dili:** Lüks ama sade parfümeri estetiği — ferah boşluklar, yumuşak krem/fildişi arka plan (`#FAF8F5`), koyu kömür metin (`#1E1E24`), sıcak altın/amber vurgu (`#C59D5F`), okunaklı tipografi.
+1. **Tasarım Dili:** Lüks ama sade parfümeri estetiği — ferah boşluklar, yumuşak krem/fildişi arka plan (`#FAF8F5`), koyu kömür metin (`#1E1E24`), sıcak altın/amber vurgu (`#C59D5F`), okunaklı tipografi. Bu temelin üstüne her koku ailesinin kendi rengi eklenir (`css/home.css`); her bölümde tek bir baskın renk kullanılır.
 2. **Mobil Öncelikli (Mobile-First):** Tüm ekranlar önce telefon boyutuna (`360px–430px`), sonra tablet ve masaüstüne uyumlu tasarlanır.
 3. **Sürtünmesiz Test Deneyimi:** Koku testi tek seferde uzun bir form gibi değil, adım adım ilerleyen (stepper) ve ilerleme çubuğu (progress bar) olan kartlar halinde sunulur.
 4. **Geri Bildirim ve Boş Durumlar:** Her yüklemede skeleton/spinner göster; hata veya boş sonuç durumunda kullanıcıya anlaşılır Türkçe mesaj ve çözüm butonu sun.

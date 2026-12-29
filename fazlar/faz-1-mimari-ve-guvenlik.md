@@ -55,6 +55,11 @@
   - Etkileyici Hero alanı: *"Sana En Çok Yakışan Kokuyu 1 Dakikada Bul"* + **"Testi Başlat"** ana butonu
   - "Nasıl Çalışır?" 3 adımlı görsel kart bölümü (1. Testi Çöz -> 2. Kokunu Keşfet -> 3. Yakınında Dene)
 
+### 1.5 Ortak Tasarım ve Yasal Sayfalar (Genişletme)
+- [x] Bütün sayfalarda tek tasarım dili (`frontend/css/theme.css`)
+- [x] Gizlilik, kullanım koşulları ve iletişim sayfaları
+- [x] 360 px telefonda taşmayan menü, kısa sayfalarda dipte duran alt bölüm
+
 ---
 
 ## Faz 1 Tamamlanma Kriteri (Test)

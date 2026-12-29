@@ -1,7 +1,8 @@
-import { isFavorite, toggleFavorite } from "./favorites.js";
-import { applyImageFallback } from "./image-fallback.js";
-import { formatRatingText } from "./reviews-render.js";
-import { TIER_LABELS } from "./catalog-render.js";
+import { createKnownAs } from "./perfume-info.js?v=30";
+import { isFavorite, toggleFavorite } from "./favorites.js?v=30";
+import { applyImageFallback } from "./image-fallback.js?v=30";
+import { formatRatingText } from "./reviews-render.js?v=30";
+import { TIER_LABELS } from "./catalog-render.js?v=30";
 
 const MAX_COMPARE = 3;
 
@@ -133,10 +134,12 @@ export function createCompareController({ onNotify, onOpenDetail, onSyncUI }) {
       const titleWrap = document.createElement("div");
       const brand = document.createElement("div");
       brand.className = "review-modal-brand";
-      brand.textContent = `${perfume.brand} • ${perfume.gender_style}`;
+      brand.textContent = `${perfume.brand}, ${perfume.gender_style}`;
       const name = document.createElement("h3");
       name.textContent = perfume.name;
       titleWrap.append(brand, name);
+      const knownAs = createKnownAs(perfume);
+      if (knownAs) titleWrap.appendChild(knownAs);
 
       const tier = document.createElement("span");
       tier.className = "tier-badge";
@@ -152,7 +155,7 @@ export function createCompareController({ onNotify, onOpenDetail, onSyncUI }) {
       perfBlock.className = "compare-row-block";
       const perfLabel = document.createElement("span");
       perfLabel.className = "compare-row-label";
-      perfLabel.textContent = "Performans";
+      perfLabel.textContent = "Kalıcılık ve yayılım (tahminî)";
       const meters = document.createElement("div");
       meters.className = "summary-bars";
       meters.append(
@@ -177,7 +180,7 @@ export function createCompareController({ onNotify, onOpenDetail, onSyncUI }) {
       favBtn.type = "button";
       favBtn.className = "btn btn-secondary btn-sm";
       const syncFav = (active) => {
-        favBtn.textContent = active ? "♥ Favorilerde" : "♡ Favori";
+        favBtn.textContent = active ? "Favorilerde" : "Favorilere Ekle";
       };
       syncFav(isFavorite(perfume.id));
       favBtn.addEventListener("click", () => {
@@ -202,12 +205,12 @@ export function createCompareController({ onNotify, onOpenDetail, onSyncUI }) {
         img,
         head,
         rating,
-        createBlock("Üst Notalar", perfume.top_notes),
-        createBlock("Orta Notalar", perfume.heart_notes),
-        createBlock("Alt Notalar", perfume.base_notes),
+        createBlock("Üst notalar", perfume.top_notes),
+        createBlock("Kalp notaları", perfume.heart_notes),
+        createBlock("Dip notalar", perfume.base_notes),
         perfBlock,
-        createBlock("Mevsim Uyumu", perfume.seasons || []),
-        createBlock("Cilt Tipi Uyumu", perfume.skin_types || []),
+        createBlock("Mevsim", perfume.seasons || []),
+        createBlock("Cilt tipi", perfume.skin_types || []),
         actions
       );
       grid.appendChild(col);

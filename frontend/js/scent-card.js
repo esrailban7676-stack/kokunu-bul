@@ -1,3 +1,7 @@
+import { buildShareUrl } from "./quiz-share.js?v=30";
+import { shareLink } from "./share.js?v=30";
+import { track } from "./telemetry.js?v=30";
+
 const ARCHETYPE_MAP = {
   gül: {
     gece: "Kadife Gül & Gece Zarafeti",
@@ -25,6 +29,34 @@ const ARCHETYPE_MAP = {
   },
 };
 
+const SEASON_PHRASES = { ilkbahar: "İlkbaharda", yaz: "Yazın", sonbahar: "Sonbaharda", kış: "Kışın" };
+const AXIS_BY_TAG = {
+  gül: 0, yasemin: 0, pudralı: 0, narenciye: 1, deniz: 1, lavanta: 1,
+  vanilya: 2, amber: 2, meyveli: 2, odunsu: 3, baharatlı: 3, misk: 3,
+};
+const AXIS_LABELS = ["Çiçeksi", "Ferah", "Sıcak ve tatlı", "Odunsu ve derin"];
+const TAG_POINTS = [4, 3, 2, 1, 1];
+const CHOICE_POINTS = 5;
+
+/** Seçilen koku ailesi ve parfümün karakterleri puanlanır; dört eksenin toplamı %100 eder. */
+export function computeAxes(tags, family) {
+  const points = [0, 0, 0, 0];
+  points[AXIS_BY_TAG[family]] += CHOICE_POINTS;
+  tags.forEach((tag, order) => {
+    if (tag in AXIS_BY_TAG) points[AXIS_BY_TAG[tag]] += TAG_POINTS[order] ?? 1;
+  });
+  const total = points.reduce((sum, value) => sum + value, 0);
+  const exact = points.map((value) => (value * 100) / total);
+  const values = exact.map(Math.floor);
+  const missing = 100 - values.reduce((sum, value) => sum + value, 0);
+  exact
+    .map((value, index) => [value - values[index], index])
+    .sort((x, y) => y[0] - x[0])
+    .slice(0, missing)
+    .forEach(([, index]) => { values[index] += 1; });
+  return AXIS_LABELS.map((label, index) => ({ label, value: values[index] }));
+}
+
 export function buildScentIdentity(data) {
   const criteria = data?.criteria || {};
   const primary = data?.primary || {};
@@ -33,18 +65,10 @@ export function buildScentIdentity(data) {
   const archetype =
     group[criteria.occasion] || group[criteria.season] || group.default;
 
-  const tags = primary.floral_tags || [];
-  const has = (...keys) => keys.some((k) => tags.includes(k));
-  const axes = [
-    { label: "Çiçeksi", value: has("gül", "yasemin", "pudralı") ? 90 : 48 },
-    { label: "Ferah", value: has("narenciye", "deniz", "lavanta") ? 88 : 42 },
-    { label: "Sıcak & Tatlı", value: has("vanilya", "amber", "meyveli") ? 86 : 44 },
-    { label: "Odunsu & Derin", value: has("odunsu", "baharatlı", "misk") ? 84 : 46 },
-  ];
+  const axes = computeAxes(primary.floral_tags || [], family);
 
-  const summary = `${criteria.season || "dört mevsim"} ruhunu ${
-    criteria.intensity || "dengeli"
-  } bir izle taşıyan, ${primary.brand || ""} ${primary.name || ""} odaklı kişisel koku imzan.`;
+  const season = SEASON_PHRASES[criteria.season] || "Yılın her günü";
+  const summary = `${season} ${criteria.intensity || "dengeli"} bir iz bırakıyorsun. İmza kokun ${primary.brand || ""} ${primary.name || ""}.`;
 
   return { archetype, axes, summary };
 }
@@ -112,10 +136,10 @@ export function exportScentCardPng(identity, data, format = "square") {
 
   ctx.fillStyle = "#9C7840";
   ctx.font = "700 26px sans-serif";
-  ctx.fillText(`İMZA PARFÜMÜN • %${primary.match_score || 90} UYUM`, padX + 36, y + 54);
+  ctx.fillText(`İMZA PARFÜMÜN • %${primary.match_score} UYUM`, padX + 36, y + 54);
   ctx.fillStyle = "#1E1E24";
   ctx.font = "700 44px Georgia, serif";
-  ctx.fillText(`${primary.brand || ""} — ${primary.name || ""}`, padX + 36, y + 112);
+  ctx.fillText(`${primary.brand || ""} ${primary.name || ""}`, padX + 36, y + 112);
   ctx.fillStyle = "#5C5C66";
   ctx.font = "400 26px sans-serif";
   ctx.fillText(`Kalp Notalar: ${primary.heart_notes || "-"}`, padX + 36, y + 160);
@@ -123,7 +147,7 @@ export function exportScentCardPng(identity, data, format = "square") {
   y += (isStory ? 290 : 240);
   ctx.fillStyle = "#1E1E24";
   ctx.font = "700 28px sans-serif";
-  ctx.fillText("BASKIN NOTA EKSENLERİ", padX, y);
+  ctx.fillText("KOKU KARAKTERİN", padX, y);
   y += 42;
 
   identity.axes.forEach((axis) => {
@@ -161,12 +185,11 @@ export function renderScentIdentityCard(container, data, onNotify) {
 
   const header = document.createElement("div");
   header.className = "identity-head";
-  const eyebrow = document.createElement("span");
-  eyebrow.className = "eyebrow";
-  eyebrow.textContent = "Koku Arketipin";
+  const eyebrow = document.createElement("strong");
+  eyebrow.textContent = "Koku kimliğin";
   const badge = document.createElement("span");
   badge.className = "match-badge";
-  badge.textContent = `%${data.primary.match_score} İmza Uyum`;
+  badge.textContent = `%${data.primary.match_score} uyum`;
   header.append(eyebrow, badge);
 
   const title = document.createElement("h3");
@@ -205,8 +228,8 @@ export function renderScentIdentityCard(container, data, onNotify) {
 
   const squareBtn = document.createElement("button");
   squareBtn.type = "button";
-  squareBtn.className = "btn btn-primary btn-sm";
-  squareBtn.textContent = "PNG İndir (Kare 1:1)";
+  squareBtn.className = "btn btn-secondary btn-sm";
+  squareBtn.textContent = "Kare Görsel İndir";
   squareBtn.addEventListener("click", () => {
     exportScentCardPng(identity, data, "square");
     onNotify?.("Kare Koku Kimliği kartın PNG olarak indirildi.");
@@ -215,7 +238,7 @@ export function renderScentIdentityCard(container, data, onNotify) {
   const storyBtn = document.createElement("button");
   storyBtn.type = "button";
   storyBtn.className = "btn btn-secondary btn-sm";
-  storyBtn.textContent = "Hikaye İndir (9:16)";
+  storyBtn.textContent = "Hikâye Görseli İndir";
   storyBtn.addEventListener("click", () => {
     exportScentCardPng(identity, data, "story");
     onNotify?.("Hikaye formatlı Koku Kimliği kartın indirildi.");
@@ -223,24 +246,18 @@ export function renderScentIdentityCard(container, data, onNotify) {
 
   const shareBtn = document.createElement("button");
   shareBtn.type = "button";
-  shareBtn.className = "btn btn-secondary btn-sm";
-  shareBtn.textContent = "Paylaş / Bağlantı Kopyala";
+  shareBtn.className = "btn btn-primary btn-sm";
+  shareBtn.textContent = "Sonucumu Paylaş";
   shareBtn.addEventListener("click", async () => {
-    const shareText = `Koku Arketipim: ${identity.archetype} — İmza parfümüm ${data.primary.brand} ${data.primary.name} (%${data.primary.match_score} uyum)!`;
-    const shareUrl = `${window.location.origin}/quiz.html`;
-    try {
-      if (navigator.share) {
-        await navigator.share({ title: "Kokunu Bul — Koku Kimliğim", text: shareText, url: shareUrl });
-        return;
-      }
-      await navigator.clipboard?.writeText(`${shareText} ${shareUrl}`);
-      onNotify?.("Koku kimliği metni ve bağlantısı panoya kopyalandı.");
-    } catch (_err) {
-      onNotify?.("Paylaşım iptal edildi veya pano erişimi sağlanamadı.");
-    }
+    track("sonuc_paylasildi");
+    await shareLink({
+      title: "Kokunu Bul, koku kimliğim",
+      text: `Koku kimliğim: ${identity.archetype}. İmza kokum ${data.primary.brand} ${data.primary.name}.`,
+      url: buildShareUrl(data),
+    }, onNotify);
   });
 
-  actions.append(squareBtn, storyBtn, shareBtn);
+  actions.append(shareBtn, squareBtn, storyBtn);
   card.append(header, title, summary, axesGrid, actions);
   container.prepend(card);
 }

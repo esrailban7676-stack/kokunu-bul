@@ -1,184 +1,203 @@
-import { fetchPerfumes, requestTasteProfile } from "./api.js";
+import { fetchPerfumes, requestTasteProfile } from "./api.js?v=30";
+import { pickDistinctImages } from "./home-data.js?v=30";
+import { applyImageFallback } from "./image-fallback.js?v=30";
+import { createKnownAs } from "./perfume-info.js?v=30";
+import { searchPerfumes } from "./perfume-search.js?v=30";
 import {
   clearScentHistory,
   getHistoryCounts,
   getHistoryPayload,
   getScentHistory,
   setPerfumeReaction,
-} from "./scent-history.js";
+} from "./scent-history.js?v=30";
 
-const REACTIONS = [
-  { key: "loved", label: "♥ Bayıldım" },
-  { key: "liked", label: "👍 Beğendim" },
-  { key: "disliked", label: "✕ Uymadı" },
-];
+const REACTION_CYCLE = ["", "loved", "liked", "disliked"];
+const REACTION_LABELS = {
+  "": "Kullanmadım",
+  loved: "Bayıldım",
+  liked: "Beğendim",
+  disliked: "Bana uymadı",
+};
+const STARTER_COUNT = 6;
+const SEARCH_COUNT = 12;
+const SEARCH_DEBOUNCE_MS = 300;
+const PROFILE_DEBOUNCE_MS = 450;
 
-export function initTasteOnboarding() {
-  const section = document.getElementById("tasteOnboardingSection");
+export function initTasteOnboarding({ onNotify } = {}) {
   const pickerGrid = document.getElementById("tastePickerGrid");
   const searchInput = document.getElementById("tasteSearchInput");
-  const statsPill = document.getElementById("tasteStatsPill");
+  const statusText = document.getElementById("tasteStatusText");
   const resetBtn = document.getElementById("tasteResetBtn");
-  const toggleBtn = document.getElementById("tasteToggleBtn");
-  const bodyWrap = document.getElementById("tasteBodyWrap");
   const discoveriesWrap = document.getElementById("tasteDiscoveriesWrap");
   const discoveriesGrid = document.getElementById("tasteDiscoveriesGrid");
   const discoveriesSummary = document.getElementById("tasteDiscoveriesSummary");
-
-  if (!section || !pickerGrid) return;
+  if (!pickerGrid) return;
 
   let catalog = [];
-  let debounceTimer = null;
+  let starters = [];
+  let searchTimer = null;
+  let profileTimer = null;
+  let profileSeq = 0;
 
-  function updateStats() {
-    if (!statsPill) return;
-    const { total, loved, liked, disliked } = getHistoryCounts();
-    statsPill.textContent = total
-      ? `${total} parfüm seçildi (♥ ${loved} · 👍 ${liked} · ✕ ${disliked})`
-      : "Henüz parfüm seçilmedi";
+  function updateStatus() {
+    const { total } = getHistoryCounts();
+    if (statusText) {
+      statusText.textContent = total
+        ? `${total} parfüm işaretledin. Önerilerin buna göre şekilleniyor.`
+        : "Henüz parfüm işaretlemedin.";
+    }
+    resetBtn?.classList.toggle("is-hidden", !total);
+  }
+
+  function createDiscoveryCard(item) {
+    const card = document.createElement("article");
+    card.className = "taste-discovery-card";
+
+    const img = document.createElement("img");
+    img.src = item.image_url;
+    img.alt = "";
+    img.loading = "lazy";
+    img.width = 92;
+    img.height = 124;
+
+    const body = document.createElement("div");
+    const badge = document.createElement("span");
+    badge.className = "taste-match-badge";
+    badge.textContent = `%${item.match_score} uyum`;
+    const title = document.createElement("h4");
+    title.className = "taste-item-name";
+    title.textContent = `${item.brand} ${item.name}`;
+    const why = document.createElement("p");
+    why.className = "taste-item-notes";
+    why.textContent = item.why_it_fits || item.description;
+    const link = document.createElement("a");
+    link.className = "btn btn-secondary btn-sm";
+    link.href = item.page_url;
+    link.textContent = "Parfümü Gör";
+    link.setAttribute("aria-label", `${item.name} sayfasını aç`);
+
+    const knownAs = createKnownAs(item);
+    body.append(badge, title, ...(knownAs ? [knownAs] : []), why, link);
+    card.append(img, body);
+    return card;
   }
 
   function renderDiscoveries(data) {
-    if (!discoveriesWrap || !discoveriesGrid || !discoveriesSummary) return;
+    if (!discoveriesWrap || !discoveriesGrid) return;
     const recs = data?.recommendations || [];
-    if (!recs.length) {
-      discoveriesWrap.classList.add("is-hidden");
-      discoveriesGrid.replaceChildren();
-      return;
-    }
-
-    discoveriesWrap.classList.remove("is-hidden");
-    discoveriesSummary.textContent = data.summary || "";
-    discoveriesGrid.replaceChildren();
-
-    recs.forEach((item) => {
-      const card = document.createElement("article");
-      card.className = "taste-discovery-card";
-
-      const badge = document.createElement("span");
-      badge.className = "taste-match-badge";
-      badge.textContent = `%${item.match_score} Uyum`;
-
-      const title = document.createElement("h4");
-      title.className = "taste-item-name";
-      title.textContent = `${item.brand} — ${item.name}`;
-
-      const why = document.createElement("p");
-      why.className = "taste-item-notes";
-      why.textContent = item.why_it_fits || item.description;
-
-      const link = document.createElement("a");
-      link.className = "btn btn-secondary btn-sm";
-      link.href = `/recipe.html?id=${encodeURIComponent(item.id)}`;
-      link.textContent = "Reçeteyi Gör";
-
-      card.append(badge, title, why, link);
-      discoveriesGrid.appendChild(card);
-    });
+    discoveriesWrap.classList.toggle("is-hidden", !recs.length);
+    if (discoveriesSummary) discoveriesSummary.textContent = recs.length ? data.summary || "" : "";
+    discoveriesGrid.replaceChildren(...recs.map(createDiscoveryCard));
   }
 
-  async function refreshTasteProfile() {
-    updateStats();
-    const { total } = getHistoryCounts();
-    if (!total) {
-      renderDiscoveries({ recommendations: [] });
+  function refreshProfile() {
+    updateStatus();
+    window.clearTimeout(profileTimer);
+    const seq = ++profileSeq;
+    if (!getHistoryCounts().total) {
+      renderDiscoveries(null);
       return;
     }
-    try {
-      const data = await requestTasteProfile(getHistoryPayload());
-      renderDiscoveries(data);
-    } catch (_err) {
-      // Keep UI responsive even if offline
-    }
+    // Art arda dokunuşlarda sunucuya tek istek gitsin
+    profileTimer = window.setTimeout(async () => {
+      try {
+        const data = await requestTasteProfile(getHistoryPayload());
+        if (seq === profileSeq) renderDiscoveries(data);
+      } catch (_err) {
+        // Keep UI responsive even if offline
+      }
+    }, PROFILE_DEBOUNCE_MS);
+  }
+
+  function createBottle(perfume) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "hm-bottle";
+
+    const img = document.createElement("img");
+    img.src = perfume.image_url;
+    img.alt = "";
+    img.loading = "lazy";
+    img.decoding = "async";
+    img.width = 640;
+    img.height = 480;
+    const name = document.createElement("strong");
+    name.textContent = `${perfume.brand} ${perfume.name}`;
+    const tag = document.createElement("span");
+    tag.className = "hm-bottle-tag";
+    btn.append(img, name, tag);
+    applyImageFallback(img, perfume);
+
+    const readReaction = () => getScentHistory()[String(perfume.id)] || "";
+    const sync = () => {
+      const reaction = readReaction();
+      btn.dataset.reaction = reaction;
+      tag.textContent = REACTION_LABELS[reaction];
+    };
+
+    btn.addEventListener("click", () => {
+      const current = readReaction();
+      const next = REACTION_CYCLE[(REACTION_CYCLE.indexOf(current) + 1) % REACTION_CYCLE.length];
+      setPerfumeReaction(perfume.id, next);
+      if (readReaction() !== next) {
+        onNotify?.("Bu işaret kaydedilemedi. Bir grupta en fazla 20 parfüm tutabilirsin.");
+      }
+      sync();
+      refreshProfile();
+    });
+    sync();
+    return btn;
   }
 
   function renderPicker(items) {
-    const history = getScentHistory();
-    pickerGrid.replaceChildren();
-
     if (!items.length) {
       const empty = document.createElement("p");
-      empty.className = "taste-item-notes";
       empty.textContent = "Aramana uyan parfüm bulunamadı.";
-      pickerGrid.appendChild(empty);
+      pickerGrid.replaceChildren(empty);
       return;
     }
-
-    items.slice(0, 8).forEach((perfume) => {
-      const currentReaction = history[String(perfume.id)] || "";
-      const card = document.createElement("article");
-      card.className = currentReaction ? "taste-item-card has-reaction" : "taste-item-card";
-
-      const brand = document.createElement("span");
-      brand.className = "taste-item-brand";
-      brand.textContent = perfume.brand;
-
-      const name = document.createElement("div");
-      name.className = "taste-item-name";
-      name.textContent = perfume.name;
-
-      const notes = document.createElement("div");
-      notes.className = "taste-item-notes";
-      notes.textContent = (perfume.floral_tags || []).slice(0, 3).join(" · ");
-
-      const group = document.createElement("div");
-      group.className = "reaction-group";
-      REACTIONS.forEach((r) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = currentReaction === r.key ? "reaction-btn is-active" : "reaction-btn";
-        btn.dataset.reaction = r.key;
-        btn.setAttribute("aria-pressed", String(currentReaction === r.key));
-        btn.textContent = r.label;
-        btn.addEventListener("click", () => {
-          setPerfumeReaction(perfume.id, r.key);
-          renderPicker(items);
-          refreshTasteProfile();
-        });
-        group.appendChild(btn);
-      });
-
-      card.append(brand, name, notes, group);
-      pickerGrid.appendChild(card);
-    });
+    pickerGrid.replaceChildren(...items.map(createBottle));
   }
 
   searchInput?.addEventListener("input", () => {
-    window.clearTimeout(debounceTimer);
-    debounceTimer = window.setTimeout(() => {
-      const q = searchInput.value.trim().toLowerCase();
-      if (!q) {
-        renderPicker(catalog);
-        return;
-      }
-      const filtered = catalog.filter((p) => {
-        const hay = `${p.brand} ${p.name} ${(p.floral_tags || []).join(" ")} ${p.heart_notes}`.toLowerCase();
-        return hay.includes(q);
-      });
-      renderPicker(filtered);
-    }, 300);
+    window.clearTimeout(searchTimer);
+    searchTimer = window.setTimeout(() => {
+      if (searchInput.value.trim()) renderPicker(searchPerfumes(catalog, searchInput.value, SEARCH_COUNT));
+      else renderPicker(starters);
+    }, SEARCH_DEBOUNCE_MS);
   });
 
   resetBtn?.addEventListener("click", () => {
     clearScentHistory();
-    renderPicker(catalog);
-    refreshTasteProfile();
+    if (searchInput) searchInput.value = "";
+    renderPicker(starters);
+    refreshProfile();
+    pickerGrid.querySelector("button")?.focus({ preventScroll: true });
   });
 
-  toggleBtn?.addEventListener("click", () => {
-    if (!bodyWrap) return;
-    const hidden = bodyWrap.classList.toggle("is-hidden");
-    toggleBtn.textContent = hidden ? "Koku Geçmişini Aç" : "Geç / Gizle";
-    toggleBtn.setAttribute("aria-expanded", String(!hidden));
+  /** İşaretlenenleri öne alır, kalan yerleri farklı görselli popüler parfümlerle doldurur. */
+  function renderStarters() {
+    const history = getScentHistory();
+    const marked = catalog.filter((p) => history[String(p.id)]);
+    const fresh = pickDistinctImages(catalog.filter((p) => !history[String(p.id)]), STARTER_COUNT);
+    starters = [...marked, ...fresh].slice(0, Math.max(STARTER_COUNT, marked.length));
+    renderPicker(starters);
+    refreshProfile();
+  }
+
+  window.addEventListener("kokunu:synced", () => {
+    if (catalog.length) renderStarters();
   });
 
-  fetchPerfumes({ limit: 50, sort: "popular" })
+  updateStatus();
+  fetchPerfumes({ limit: 300, sort: "popular" })
     .then((res) => {
       catalog = res.items || [];
-      renderPicker(catalog);
-      refreshTasteProfile();
+      renderStarters();
     })
     .catch(() => {
-      pickerGrid.replaceChildren();
+      const failed = document.createElement("p");
+      failed.textContent = "Parfümler şu anda yüklenemedi. Sayfayı yenileyip tekrar dene.";
+      pickerGrid.replaceChildren(failed);
     });
 }

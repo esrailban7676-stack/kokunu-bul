@@ -1,4 +1,4 @@
-import { buildRecipeUrl, createQrSvgElement } from "./qr.js";
+import { buildRecipeUrl, createQrSvgElement } from "./qr.js?v=30";
 
 let qrBackdropEl = null;
 let qrBodyEl = null;
@@ -22,7 +22,7 @@ function ensureQrModalShell() {
   const title = document.createElement("h2");
   title.id = "qrModalTitle";
   title.className = "review-modal-title";
-  title.textContent = "Parfümcüye Göster — QR Koku Reçetesi";
+  title.textContent = "Parfümcüye göster";
   titleWrap.appendChild(title);
 
   const closeBtn = document.createElement("button");
@@ -95,12 +95,12 @@ async function downloadRecipePng(perfume, svgEl, prefs, onNotify) {
 
   ctx.fillStyle = "#1E1E24";
   ctx.font = "bold 34px Georgia, serif";
-  ctx.fillText(`${perfume.brand} — ${perfume.name}`.slice(0, 38), 48, 114);
+  ctx.fillText(`${perfume.brand} ${perfume.name}`.slice(0, 38), 48, 114);
 
   const conc = perfume.concentration || "EDP";
   ctx.fillStyle = "#5F5F6E";
   ctx.font = "18px sans-serif";
-  ctx.fillText(`Önerilen Yoğunluk: ${conc} • Kalıcılık ${perfume.longevity_score}/5`, 48, 148);
+  ctx.fillText(`Yoğunluk türü: ${conc}, tahmini kalıcılık ${perfume.longevity_score}/5`, 48, 148);
 
   const svgData = new XMLSerializer().serializeToString(svgEl);
   const svgBlob = new Blob([svgData], { type: "image/svg+xml;charset=utf-8" });
@@ -126,7 +126,7 @@ async function downloadRecipePng(perfume, svgEl, prefs, onNotify) {
 
   ctx.fillStyle = "#1E1E24";
   ctx.font = "bold 20px sans-serif";
-  ctx.fillText("Nota Yoğunluk Dağılımı", 48, 565);
+  ctx.fillText("Tahmini nota dengesi", 48, 565);
 
   const lines = [
     `Üst (%${topPct}): ${perfume.top_notes}`,
@@ -141,12 +141,12 @@ async function downloadRecipePng(perfume, svgEl, prefs, onNotify) {
   if (prefs?.skin) {
     ctx.fillStyle = "#8B6930";
     ctx.font = "bold 17px sans-serif";
-    ctx.fillText(`Cilt Tercihi: ${prefs.skin.toUpperCase()}`, 48, 735);
+    ctx.fillText(`Cilt Tercihi: ${prefs.skin}`, 48, 735);
   }
 
   ctx.fillStyle = "#5F5F6E";
   ctx.font = "15px sans-serif";
-  ctx.fillText("Mağazada bu kokuyu veya muadilini bulmak için QR kodu okutun.", 48, 865);
+  ctx.fillText("Bu kokuyu veya benzerini bulmak için QR kodu okut.", 48, 865);
 
   const link = document.createElement("a");
   link.download = `kokunu-bul-recete-${perfume.id}.png`;
@@ -164,7 +164,7 @@ export function openQrRecipeModal(perfume, { skin = "", intensity = "", onNotify
   const headCard = document.createElement("div");
   headCard.className = "qr-perfume-head";
   const nameEl = document.createElement("h3");
-  nameEl.textContent = `${perfume.brand} — ${perfume.name}`;
+  nameEl.textContent = `${perfume.brand} ${perfume.name}`;
   const concBadge = document.createElement("span");
   concBadge.className = "recipe-conc-badge";
   concBadge.textContent = perfume.concentration || "EDP";
@@ -177,12 +177,12 @@ export function openQrRecipeModal(perfume, { skin = "", intensity = "", onNotify
   const scanHint = document.createElement("p");
   scanHint.className = "qr-scan-hint";
   scanHint.textContent =
-    "Telefon kamerası ile okutulduğunda uygulama indirmeden parfümcü reçete sayfasını açar. İnternet zayıfsa aşağıdaki özeti doğrudan gösterebilirsiniz.";
+    "Mağazada bu kodu okut, parfümün özeti açılsın. İnternet zayıfsa aşağıdaki özeti göster.";
 
   const miniSummary = document.createElement("div");
   miniSummary.className = "qr-mini-summary";
   const miniTitle = document.createElement("h4");
-  miniTitle.textContent = "Çevrimdışı Mini Nota Yoğunluk Özeti";
+  miniTitle.textContent = "Tahmini nota dengesi";
 
   const bars = document.createElement("div");
   bars.className = "note-pct-bars";
@@ -213,7 +213,7 @@ export function openQrRecipeModal(perfume, { skin = "", intensity = "", onNotify
       await navigator.clipboard.writeText(recipeUrl);
       onNotify?.("Reçete bağlantısı kopyalandı.");
     } catch (_err) {
-      onNotify?.("Bağlantı kopyalanamadı, adres çubuğundan paylaşabilirsiniz.");
+      onNotify?.("Bağlantı kopyalanamadı, adresi tarayıcının üst çubuğundan kopyala.");
     }
   });
 

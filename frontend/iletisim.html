@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Kokunu Bul ekibine ulaş: öneri, hata bildirimi ve kişisel veri istekleri.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#BCDB9B">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:site_name" content="Kokunu Bul">
+  <meta property="og:title" content="İletişim | Kokunu Bul">
+  <meta property="og:description" content="Kokunu Bul ekibine ulaş: öneri, hata bildirimi ve kişisel veri istekleri.">
+  <meta property="og:image" content="/assets/perfumes/amber-gold.webp">
+  <title>İletişim | Kokunu Bul</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" href="/assets/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/tokens.css?v=30">
+  <link rel="stylesheet" href="/css/layout.css?v=30">
+  <link rel="stylesheet" href="/css/styles.css?v=30">
+  <link rel="stylesheet" href="/css/phase7.css?v=30">
+  <link rel="stylesheet" href="/css/home.css?v=30">
+  <link rel="stylesheet" href="/css/home-sections.css?v=30">
+  <link rel="stylesheet" href="/css/account.css?v=30">
+  <link rel="stylesheet" href="/css/pages.css?v=30">
+  <link rel="stylesheet" href="/css/theme.css?v=30">
+</head>
+<body class="home" data-scent="gourmand">
+  <a class="skip-link" href="#main-content">İçeriğe geç</a>
+
+  <header class="hm-header">
+    <div class="hm-wrap hm-header-inner">
+      <a class="hm-logo" href="/" aria-label="Kokunu Bul ana sayfa">Kokunu Bul</a>
+      <nav class="hm-nav" aria-label="Ana gezinme">
+        <a href="/">Ana Sayfa</a>
+        <a href="/quiz.html">Test</a>
+        <a href="/catalog.html">Katalog</a>
+        <a href="/gift.html">Hediye Seç</a>
+        <a href="/stores.html">Parfümcüler</a>
+        <a href="#favoriler" data-open-favorites="true">Favorilerim <span class="fav-badge" data-fav-count>0</span></a>
+        <details class="hm-more">
+          <summary>Tüm Özellikler</summary>
+          <div class="hm-more-panel">
+            <a href="/#gunun-kokusu"><strong>Günün Kokusu</strong><span>Bugünkü havaya göre bir öneri al.</span></a>
+            <a href="/catalog.html"><strong>Nota Kaşifi</strong><span>Sevdiğin notayı yaz, içinde geçen parfümleri gör.</span></a>
+            <a href="/catalog.html"><strong>Karşılaştır</strong><span>Katalogda Kıyasla düğmesine bas, üç parfümü yan yana koy.</span></a>
+            <a href="/quiz.html"><strong>Koku Kimliğin</strong><span>Testi çöz, sonucunu kart yapıp paylaş.</span></a>
+            <a href="/#tasteOnboardingSection"><strong>Kullandığın Kokular</strong><span>Şişeleri işaretle, sana göre yeni keşifler çıksın.</span></a>
+            <a href="/account.html"><strong>Koku Günlüğü</strong><span>Üye ol, hangi gün ne sıktığını not et.</span></a>
+            <a href="/catalog.html"><strong>Parfümcüye Göster</strong><span>Parfümün sayfasındaki bağlantıdan QR reçetesini aç.</span></a>
+            <a href="/#yorumlar"><strong>Yorumlar</strong><span>Kullananların ne dediğini oku.</span></a>
+            <a href="/iletisim.html"><strong>Sorular ve İletişim</strong><span>Merak ettiğini oku ya da bize yaz.</span></a>
+          </div>
+        </details>
+      </nav>
+      <a class="hm-account" href="/account.html" data-account-link>Giriş Yap</a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div class="pg-hero">
+      <div class="hm-wrap">
+        <h1>Bize yaz</h1>
+        <p>Hatalı bir nota mı gördün, listede olmayan bir parfüm mü var? Söyle, düzeltelim.</p>
+      </div>
+    </div>
+    <div class="hm-wrap ct-body ct-split">
+      <form id="contactForm" class="ac-card ac-form lg-form" method="post">
+        <label>Adın
+          <input name="name" type="text" autocomplete="name" minlength="2" maxlength="60" required>
+        </label>
+        <label>E-posta
+          <input name="email" type="email" autocomplete="email" maxlength="254" required>
+        </label>
+        <label>Mesajın
+          <textarea name="message" rows="6" minlength="10" maxlength="2000" required></textarea>
+        </label>
+        <input class="hp-field" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <p class="ac-hint">Bilgilerini yalnızca sana cevap vermek için kullanırız. Ayrıntısı <a href="/gizlilik.html">gizlilik sayfasında</a>.</p>
+        <p id="contactStatus" class="ac-error" role="alert"></p>
+        <button class="hm-btn" type="submit">Gönder</button>
+      </form>
+      <section class="ct-faq" aria-labelledby="faqTitle">
+        <h2 id="faqTitle">Sık sorulanlar</h2>
+        <details open>
+          <summary>Buradaki parfümler gerçek mi?</summary>
+          <p>Evet, katalogdaki her parfüm gerçek bir markanın gerçek ürünüdür. Bazı görseller temsilîdir, bunu parfümün sayfasında yazarız.</p>
+        </details>
+        <details>
+          <summary>Siteden parfüm satın alabilir miyim?</summary>
+          <p>Hayır, satış yapmıyoruz. Parfümün sayfasındaki bağlantılar mağazalarda arama yapar, <a href="/stores.html">Parfümcüler</a> sayfası da ilindeki mağazaları gösterir.</p>
+        </details>
+        <details>
+          <summary>Uyum yüzdesi nasıl hesaplanıyor?</summary>
+          <p>Testte verdiğin cevapları parfümün notaları, mevsimi, kalıcılığı ve fiyat düzeyiyle karşılaştırıyoruz. Bu bir tahmindir, son kararı teninde deneyerek ver.</p>
+        </details>
+        <details>
+          <summary>Üye olmak zorunda mıyım?</summary>
+          <p>Hayır. Test, katalog ve mağazalar üyeliksiz çalışır. Üye olursan favorilerin ve koku geçmişin her cihazında görünür.</p>
+        </details>
+        <details>
+          <summary>Hesabımı nasıl silerim?</summary>
+          <p><a href="/account.html">Hesap sayfanda</a> şifreni yazıp hesabını silebilirsin. Verilerin de onunla birlikte silinir.</p>
+        </details>
+      </section>
+      <p class="lg-direct is-hidden" data-site-contact></p>
+    </div>
+  </main>
+
+  <aside id="favoritesDrawer" class="drawer-backdrop" aria-label="Favori parfümlerim">
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <h2 class="section-title">Favorilerim</h2>
+        <button id="closeFavoritesBtn" class="btn btn-secondary btn-sm" type="button" aria-label="Favoriler penceresini kapat">
+          Kapat
+        </button>
+      </div>
+      <div id="favoritesList"></div>
+    </div>
+  </aside>
+
+  <footer class="hm-footer">
+    <div class="hm-wrap">
+      <nav class="hm-footer-nav" aria-label="Alt gezinme">
+        <a href="/">Ana Sayfa</a>
+        <a href="/quiz.html">Koku Testi</a>
+        <a href="/catalog.html">Katalog</a>
+        <a href="/gift.html">Hediye Seç</a>
+        <a href="/stores.html">Parfümcüler</a>
+        <a href="/iletisim.html">İletişim</a>
+        <a href="/gizlilik.html">Gizlilik</a>
+        <a href="/kosullar.html">Kullanım Koşulları</a>
+      </nav>
+      <p>© 2026 Kokunu Bul. Bağımsız bir keşif sitesidir; adı geçen markalarla bağlantısı yoktur.</p>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/js/contact.js?v=30"></script>
+</body>
+</html>

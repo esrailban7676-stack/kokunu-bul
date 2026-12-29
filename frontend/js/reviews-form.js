@@ -1,8 +1,9 @@
-import { submitPerfumeReview } from "./api.js";
+import { submitPerfumeReview } from "./api.js?v=30";
+import { getUser } from "./session.js?v=30";
 
 const RATING_LABELS = { 1: "Zayıf", 2: "Orta Altı", 3: "Dengeli", 4: "Çok İyi", 5: "Mükemmel" };
 
-function createStarPicker(labelText, fieldName, initialValue, onChange) {
+export function createStarPicker(labelText, fieldName, initialValue, onChange) {
   let current = initialValue;
   const wrapper = document.createElement("div");
   wrapper.className = "form-field";
@@ -78,7 +79,7 @@ export function createReviewForm(perfumeId, { onCreated, onNotify } = {}) {
   const authorInput = document.createElement("input");
   Object.assign(authorInput, {
     id: "reviewAuthorInput", type: "text", className: "review-input",
-    minLength: 2, maxLength: 40, required: true, placeholder: "Örn. Selin K.",
+    minLength: 2, maxLength: 40, required: true, placeholder: "Örn. Selin K.", value: getUser()?.name || "",
   });
 
   const skinSelect = document.createElement("select");
@@ -169,7 +170,7 @@ export function createReviewForm(perfumeId, { onCreated, onNotify } = {}) {
         sillage_rating: state.sillage_rating, skin_type: skinSelect.value,
         comment, website: honeypot.value,
       });
-      authorInput.value = "";
+      authorInput.value = getUser()?.name || "";
       commentInput.value = "";
       honeypot.value = "";
       counterEl.textContent = "0 / 500";

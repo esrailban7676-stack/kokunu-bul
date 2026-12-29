@@ -9,6 +9,21 @@ SORT_SQL_MAP = {
     "newest": "p.id DESC",
 }
 
+# Dünyada çok satan ve gerçek şişe fotoğrafı bulunanlar; katalog bunlarla açılır
+BESTSELLERS = (
+    "N°5", "Sauvage", "J'adore", "Libre", "Bleu de Chanel", "Miss Dior", "Acqua di Giò", "Light Blue",
+    "Black Opium", "1 Million", "Flowerbomb", "Eros", "Sì", "Terre d'Hermès", "Bright Crystal", "Le Male",
+)
+
+
+def recommended_order(items: List[dict]) -> List[dict]:
+    """Önce çok satanlar, sonra gerçek fotoğrafı olanlar, sonra diğerleri; eşitlerde sıra bozulmaz."""
+    rank = {name: index for index, name in enumerate(BESTSELLERS)}
+    return sorted(
+        items, key=lambda item: ("/gercek/" not in item["image_url"], rank.get(item["name"], len(rank)))
+    )
+
+
 _BASE_SELECT = """
     SELECT
         p.*,
@@ -25,6 +40,7 @@ _BASE_SELECT = """
             AVG(longevity_rating) AS average_longevity,
             AVG(sillage_rating) AS average_sillage
         FROM reviews
+        WHERE hidden = 0
         GROUP BY perfume_id
     ) r ON r.perfume_id = p.id
     WHERE 1 = 1
@@ -92,7 +108,8 @@ def build_perfumes_query(
             query += (
                 " AND ("
                 "TR_LOWER(p.name) LIKE ? ESCAPE '\\'"
-                " OR TR_LOWER(p.brand) LIKE ? ESCAPE '\\'"
+                " OR TR_LOWER(p.known_as) LIKE ? ESCAPE '\\'"
+                " OR TR_LOWER(p.brand || ' ' || p.name) LIKE ? ESCAPE '\\'"
                 " OR TR_LOWER(p.top_notes) LIKE ? ESCAPE '\\'"
                 " OR TR_LOWER(p.heart_notes) LIKE ? ESCAPE '\\'"
                 " OR TR_LOWER(p.base_notes) LIKE ? ESCAPE '\\'"
@@ -100,7 +117,7 @@ def build_perfumes_query(
                 " OR TR_LOWER(p.description) LIKE ? ESCAPE '\\'"
                 ")"
             )
-            params.extend([pattern] * 7)
+            params.extend([pattern] * 8)
 
     if min_rating is not None and min_rating > 0:
         query += " AND COALESCE(r.average_rating, 0.0) >= ?"

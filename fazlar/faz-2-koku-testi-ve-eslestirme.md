@@ -1,6 +1,6 @@
 # Faz 2: Kişiye Özel Koku Testi ve Öneri Motoru
 
-**Süre:** Hafta 1 (Gün 4–7)  
+**Süre:** Hafta 1 (Gün 4–6)  
 **Hedef:** Kullanıcıyı sıkmayan, görsel ve hızlı bir koku testi ile yüksek isabetli kişiselleştirilmiş parfüm önerisi sunmak.
 
 ---
@@ -42,10 +42,17 @@
   - **"Favorilere Ekle"** kalp butonu (`localStorage` ile giriş yapmadan kaydetme)
 - [x] **"Testi Tekrar Çöz"** butonu ekle.
 
+### 2.4 Test, Günün Kokusu ve Hediye Seç (Genişletme)
+- [x] Teste "Parfüm kimin için?", "Sevdiğin parfümü yaz" ve "Her mevsim" seçenekleri (6 sorudan 8 soruya)
+- [x] Öneride bütçe, mevsim, erkek/kadın önceliği ve çeşitlilik dengesi (`backend/recommender.py`)
+- [x] Her parfüme özel "neden sana yakışır" açıklaması (`backend/recommend_reason.py`)
+- [x] Günün Kokusu: havaya ve koku geçmişine göre günlük öneri (`backend/daily_scent.py`, `backend/weather.py`)
+- [x] Hediye Seç: dört soruluk test ve paylaşılabilir bağlantı (`frontend/gift.html`)
+
 ---
 
 ## Faz 2 Tamamlanma Kriteri (Test)
-- 6 soruluk test akıcı şekilde tamamlanıyor, geri dönülebiliyor.
+- 8 soruluk test akıcı şekilde tamamlanıyor, geri dönülebiliyor.
 - Farklı cevap kombinasyonları mantıklı ve tutarlı farklı parfümler öneriyor.
 - Geçersiz API isteği gönderildiğinde sunucu 400/422 hata kodu ile güvenli yanıt dönüyor.
 - Favorilere eklenen parfümler sayfa yenilense bile kaybolmuyor.

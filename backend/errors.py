@@ -8,6 +8,11 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import FileResponse, JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
+try:
+    from backend.telemetry import record_server_error
+except ImportError:
+    from telemetry import record_server_error
+
 logger = logging.getLogger("kokunu_bul")
 
 
@@ -42,7 +47,7 @@ def register_error_handlers(app: FastAPI, frontend_dir: Path) -> None:
         return JSONResponse(
             status_code=422,
             content={
-                "detail": "Gönderilen bilgiler geçersiz veya eksik. Lütfen alanları kontrol edip tekrar deneyin."
+                "detail": "Gönderilen bilgiler geçersiz veya eksik. Alanları kontrol edip tekrar dene."
             },
             headers={"Cache-Control": "no-store"},
         )
@@ -50,10 +55,11 @@ def register_error_handlers(app: FastAPI, frontend_dir: Path) -> None:
     @app.exception_handler(Exception)
     async def unhandled_exception_handler(request: Request, exc: Exception):
         logger.error("Unhandled error on %s: %s", request.url.path, exc.__class__.__name__)
+        record_server_error(request.url.path, exc)
         return JSONResponse(
             status_code=500,
             content={
-                "detail": "Beklenmeyen bir sunucu hatası oluştu. Lütfen kısa süre sonra tekrar deneyin."
+                "detail": "Beklenmeyen bir sunucu hatası oluştu. Kısa süre sonra tekrar dene."
             },
             headers={"Cache-Control": "no-store"},
         )

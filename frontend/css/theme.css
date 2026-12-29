@@ -1,0 +1,165 @@
+/* Bütün sayfalarda ortak görünüm. En son yüklenir; ana ekranın dilini diğer ekranlara taşır. */
+.home .btn-primary { background: var(--scent-ink); color: #FFFFFF; box-shadow: none; }
+.home .btn-primary:hover { background: var(--scent-ink); filter: brightness(1.15); }
+.home .btn-secondary { border: 1.5px solid rgba(30, 30, 36, 0.22); }
+.home .btn-secondary:hover { border-color: var(--scent-ink); }
+.home .section-title,
+.home .review-modal-title,
+.home .perfume-card h3 { font-family: var(--font-serif); }
+.home .perfume-card h3 { font-size: 1.8rem; line-height: 1.05; }
+.home .perfume-card { border: 0; border-radius: 28px; box-shadow: none; }
+.home .primary-card { border: 2px solid var(--scent-ink); }
+.home .perfume-card .perfume-img { border-radius: 20px; }
+.rs-brand { margin: 0 0 0.2rem; color: var(--scent-ink); font-weight: 700; }
+.home .perfume-card h3 a:hover { text-decoration: underline; text-underline-offset: 5px; }
+.home .match-badge { flex: none; align-self: flex-start; background: var(--scent-ink); color: #FFFFFF; white-space: nowrap; }
+.home .reason-box { border: 0; border-radius: 18px; background: #F6F1EA; }
+.home .pyramid-label { color: var(--scent-ink); }
+.home .scent-identity-card { border: 0; border-radius: 28px; background: var(--scent-bg); color: var(--scent-ink); box-shadow: none; }
+.home .identity-title { color: inherit; font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1; }
+.home .scent-identity-card .perfume-desc { max-width: 60ch; color: inherit; font-size: 1.05rem; }
+.home .axis-track { background: rgba(255, 255, 255, 0.55); }
+.home .axis-fill { background: var(--scent-ink); }
+.home .last-quiz-banner { border: 0; border-radius: 20px; background: #FFFFFF; color: var(--text-primary); }
+.home .review-modal { border-radius: 28px; }
+.home .pairings-section { border: 0; border-radius: 22px; }
+.home .filter-pill { min-height: 44px; border-radius: 999px; }
+.home .filter-pill.is-active { border-color: var(--scent-ink); background: var(--scent-ink); color: #FFFFFF; }
+.home .state-box { border: 0; border-radius: 28px; }
+.home .toast { z-index: 300; }
+.perfume-meta, .review-modal-brand, .recipe-brand, .fallback-caption { text-transform: none; letter-spacing: 0; }
+
+/* Kısa sayfalarda alt bölüm ekranın dibinde kalır */
+body.home { display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; }
+.home > main { flex: 1 0 auto; }
+
+/* Sayfa başı */
+.pg-hero { padding-block: 1.25rem 3rem; background: var(--scent-bg); color: var(--scent-ink); }
+.pg-hero h1 { margin: 0; font-family: var(--font-serif); font-size: clamp(3rem, 7vw, 5.4rem); font-weight: 600; line-height: 0.95; letter-spacing: -0.02em; text-wrap: balance; overflow-wrap: break-word; }
+.pg-hero h1 + p { margin: 1.1rem 0 0; max-width: 52ch; font-size: 1.1rem; }
+.pg-full { display: grid; align-content: center; min-height: 62vh; }
+
+/* Katalog */
+.ct-body { padding-block: 2rem 4.5rem; }
+.pg-hero .search-wrap { max-width: 640px; margin-top: 1.75rem; }
+.pg-hero .catalog-search-input { min-height: 60px; padding-inline: 1.5rem 3.5rem; border: 3px solid var(--scent-ink); border-radius: 999px; font-size: 1.05rem; }
+.pg-hero .catalog-search-input:focus { outline: 3px solid #FFFFFF; outline-offset: 2px; }
+.pg-hero .search-clear-btn { right: 0.8rem; width: 40px; height: 40px; }
+.ct-filters { margin-bottom: 1.5rem; padding: 0 1.5rem; border-radius: 28px; background: #FFFFFF; }
+.ct-filters summary { padding-block: 1.1rem; font-size: 1.06rem; font-weight: 700; cursor: pointer; }
+.ct-filter-count { display: inline-block; min-width: 1.6rem; margin-left: 0.4rem; padding: 0.05rem 0.45rem; border-radius: 999px; background: var(--scent-ink); color: #FFFFFF; font-size: 0.82rem; text-align: center; }
+.ct-filter-grid { display: grid; gap: 1.4rem 2rem; padding-bottom: 1.6rem; }
+.ct-filters .filter-group-label { color: inherit; font-size: 0.94rem; letter-spacing: 0; text-transform: none; }
+.ct-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 262px), 1fr)); gap: 1.4rem 1.1rem; margin-top: 1.4rem; }
+.ct-grid .skeleton-card { min-height: 430px; border-radius: 28px; }
+.ct-more { margin-top: 2.5rem; text-align: center; }
+.ct-more p { margin: 0 0 0.9rem; color: var(--text-muted); }
+.hm-card h3 a::after { position: absolute; inset: 0; content: ""; }
+.ct-card { position: relative; }
+.ct-card:hover h3 a, a.hm-card:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.hm-card img { background: #F3EFE8; }
+.hm-card .note-list { margin-bottom: 1.1rem; }
+.ct-actions { position: relative; z-index: 1; display: flex; gap: 0.5rem; margin-top: auto; }
+.ct-actions button { flex: 1; min-height: 44px; padding: 0 0.75rem; border: 1.5px solid rgba(30, 30, 36, 0.22); border-radius: 999px; background: #FFFFFF; color: var(--text-primary); font-size: 0.88rem; font-weight: 700; }
+.ct-actions button:hover { border-color: var(--scent-ink); }
+.ct-actions button.is-active { border-color: var(--scent-ink); background: var(--scent-ink); color: #FFFFFF; }
+.home .compare-bar { border-radius: 24px; }
+.home .compare-bar .btn-primary { background: #F9D84E; color: #2E2100; }
+
+/* Mağazalar */
+.pg-hero .kvkk-note { color: inherit; font-size: 0.94rem; }
+.pg-hero .perfume-context-banner { border-radius: 999px; background: #FFFFFF; color: var(--scent-ink); }
+.pg-hero .location-notice { border: 0; border-radius: 18px; background: #FFFFFF; color: var(--text-primary); }
+.pg-hero .manual-panel { border: 0; }
+.pg-hero .city-search-input { min-height: 54px; max-width: 640px; border: 0; border-radius: 999px; padding-inline: 1.4rem; background: #FFFFFF; }
+.pg-hero .city-chip { min-height: 44px; border: 0; font-weight: 700; }
+.home .shop-card, .home .map-card { border: 0; border-radius: 24px; box-shadow: none; }
+.home .shop-card.is-active { outline: 2px solid var(--scent-ink); }
+.home #perfumeryMap { border-radius: 18px; }
+.home .distance-badge { background: var(--scent-bg); color: var(--scent-ink); }
+.home .radius-pill { min-height: 44px; }
+.home .state-box .btn { margin-top: 0.75rem; }
+
+/* Reçete */
+.home .recipe-card { border: 0; border-radius: 28px; box-shadow: none; }
+.home .recipe-card { padding: clamp(1.25rem, 3vw, 2rem); gap: 1.75rem; }
+.home .recipe-hero { grid-template-columns: minmax(110px, 260px) 1fr; gap: 1.25rem 2rem; align-items: center; }
+.home .recipe-hero img { width: 100%; height: auto; aspect-ratio: 4 / 3; border-radius: 20px; }
+.home .recipe-card h3 { margin: 0 0 0.75rem; font-family: var(--font-serif); font-size: 1.7rem; line-height: 1.1; }
+.recipe-summary { margin: 0.6rem 0 0; max-width: 60ch; }
+.home .recipe-conc-badge { border: 0; background: var(--scent-bg); color: var(--scent-ink); }
+.home .note-pct-fill { background: var(--scent-ink); }
+.home .recipe-title-row h2 { margin: 0; font-family: var(--font-serif); font-size: clamp(1.8rem, 5vw, 2.6rem); line-height: 1; }
+.home .recipe-advice-box { border: 0; border-radius: 18px; }
+
+/* Fiyat bağlantıları */
+.buy-links { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.buy-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.2rem; border-radius: 999px; background: #1E1E24; color: #FFFFFF; font-size: 0.92rem; font-weight: 700; }
+.buy-links a:hover { background: #3A3A44; }
+
+/* Alt bölüm */
+.hm-footer .hm-wrap { display: grid; gap: 1.25rem; }
+.hm-footer p { margin: 0; color: #C9C2B8; }
+.hm-footer-nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
+.hm-footer-nav a { padding-block: 0.6rem; font-weight: 600; }
+.hm-footer-nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
+a.hm-hero-known { font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+.qz-shared { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 2rem; padding: 1.25rem 1.5rem; border-radius: 24px; background: var(--scent-bg); color: var(--scent-ink); font-weight: 600; }
+.fav-item a:hover { text-decoration: underline; }
+
+@media (min-width: 860px) {
+  .ct-filter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ct-wide { grid-column: 1 / -1; }
+}
+
+/* Test sonucu: geniş ekranda ilk öneri iki sütun */
+@media (min-width: 860px) {
+  .home .primary-card { display: grid; grid-template-columns: 1.05fr 1fr; column-gap: 2.5rem; align-content: start; }
+  .home .primary-card > * { grid-column: 2; }
+  .home .primary-card > .perfume-img, .home .primary-card > .perfume-img-fallback { grid-column: 1; grid-row: 1 / span 12; align-self: start; margin: 0; }
+}
+
+/* Kart fotoğrafı: şişenin kapağı hiçbir genişlikte kesilmez */
+.home .hm-card img, .home .hm-card .perfume-img-fallback { height: auto; aspect-ratio: 5 / 4; object-position: 50% 45%; }
+.home .review-profile-meta { justify-content: flex-start; gap: 0.6rem; }
+.home .review-profile-meta > span { flex: 1 0 100%; }
+.review-modal-body .buy-links { margin-top: 0.9rem; }
+@media (min-width: 860px) {
+  .home .primary-card { grid-template-rows: repeat(10, auto) 1fr; }
+}
+
+/* Yer arama */
+.st-locate { margin-top: 1.75rem; }
+.st-address { margin-top: 1.5rem; }
+.st-address label { display: block; margin-bottom: 0.5rem; font-weight: 700; }
+.st-address-row { display: flex; flex-wrap: wrap; gap: 0.6rem; max-width: 760px; }
+.st-address-row .city-search-input { flex: 1 1 260px; }
+.st-address-row .hm-btn { padding-block: 0.75rem; }
+.home .tag-pill.is-perfumery { background: var(--scent-ink); color: #FFFFFF; }
+#resultsToolbar { scroll-margin-top: 1rem; }
+
+/* Ana sayfada yorumlar */
+.hr-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1rem; margin-top: 2rem; }
+.hr-card { display: block; max-width: 560px; padding: 1.4rem; border-radius: 28px; background: #FFFFFF; }
+.hr-card:hover .hr-head strong { text-decoration: underline; text-underline-offset: 4px; }
+.hr-head { display: flex; align-items: center; gap: 0.9rem; }
+.hr-head img { flex: none; width: 72px; height: 72px; object-fit: cover; border-radius: 20px; }
+.hr-head strong { display: block; font-family: var(--font-serif); font-size: 1.5rem; line-height: 1.05; }
+.hr-head span, .hr-author { color: var(--text-muted); font-size: 0.9rem; }
+.hr-stars { margin: 1rem 0 0.35rem; color: #8A6329; letter-spacing: 0.08em; }
+.hr-text { margin: 0; overflow-wrap: anywhere; }
+.hr-author { margin: 0.9rem 0 0; }
+.hr-invite { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem 2rem; padding: 2rem; border-radius: 28px; background: #FBE3E3; color: #6E1A38; }
+.hr-invite p { margin: 0; max-width: 52ch; font-size: 1.12rem; }
+@media (max-width: 560px) {
+  .home .recipe-hero { grid-template-columns: 1fr; }
+}
+
+/* Karşılaştırma penceresi */
+.home .compare-col { border: 0; border-radius: 24px; background: #FFFDF9; }
+.home .compare-col > img { border-radius: 18px; }
+.home .compare-col h3 { font-size: 1.8rem; line-height: 1.05; }
+.home .compare-row-block { font-size: 0.98rem; }
+.home .compare-row-label { color: var(--scent-ink); font-size: 0.9rem; letter-spacing: 0; text-transform: none; }
+.home .compare-col .perfume-rating-chip { align-self: flex-start; }
+.home .review-modal-title { font-size: 2rem; line-height: 1.05; }

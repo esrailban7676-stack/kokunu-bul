@@ -1,0 +1,42 @@
+/* Günün Kokusu: hava durumuna göre günlük öneri */
+.hm-daily [hidden] { display: none; }
+.hm-daily { background: #D6E9F2; color: #0B3558; }
+.hm-daily-grid { display: flex; flex-wrap: wrap; align-items: center; gap: 2rem 3.5rem; }
+.hm-daily-copy { flex: 1 1 340px; min-width: 0; }
+.hm-daily-lead { margin: 0.9rem 0 0; max-width: 46ch; font-size: 1.06rem; }
+.hm-daily-weather { margin: 0.9rem 0 0; font-size: 1.06rem; font-weight: 600; }
+.hm-daily-pick { min-height: 11rem; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1.5px solid rgba(11, 53, 88, 0.25); }
+.hm-daily-source { margin: 0; font-size: 0.94rem; font-weight: 700; }
+.hm-daily-pick h3 { margin: 0.2rem 0 0; font-family: var(--font-serif); font-size: clamp(2.1rem, 4vw, 3rem); line-height: 1.05; }
+.hm-daily-brand { margin: 0.25rem 0 0; font-size: 0.94rem; }
+.hm-daily-reason { margin: 0.9rem 0 0; max-width: 44ch; font-size: 1.06rem; }
+.hm-daily .hm-btn { padding: 0.8rem 1.5rem; border-color: #0B3558; font-size: 0.98rem; }
+.hm-daily .hm-btn:not(.hm-btn--line) { background: #0B3558; }
+.hm-daily-place { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; margin-top: 1.75rem; }
+.hm-daily-place label { font-size: 0.94rem; font-weight: 700; }
+.hm-daily-place select {
+  min-height: 46px;
+  padding: 0 1rem;
+  border: 1.5px solid #0B3558;
+  border-radius: 999px;
+  background: #FFFFFF;
+  color: #0B3558;
+  font: inherit;
+}
+.hm-daily-locate { min-height: 46px; padding: 0; border: 0; background: none; color: inherit; font-size: 0.94rem; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.hm-daily-locate:disabled { opacity: 0.6; cursor: wait; }
+.hm-daily-note { margin: 0.6rem 0 0; max-width: 60ch; font-size: 0.86rem; }
+.hm-daily-note a { text-decoration: underline; }
+.hm-daily-figure { flex: 0 1 380px; min-width: 0; margin: 0 auto; }
+.hm-daily-figure img, .hm-daily-figure .perfume-img-fallback {
+  width: 100%;
+  height: 340px;
+  aspect-ratio: auto;
+  object-fit: cover;
+  border-radius: 28px;
+  background: #EFE7DB;
+}
+@media (max-width: 640px) {
+  .hm-daily-figure { flex-basis: 100%; order: -1; }
+  .hm-daily-figure img, .hm-daily-figure .perfume-img-fallback { height: 220px; }
+}

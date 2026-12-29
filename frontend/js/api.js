@@ -1,4 +1,5 @@
 const DEFAULT_TIMEOUT_MS = 8000;
+const SEARCH_TIMEOUT_MS = 25000;
 
 function resolveApiBase() {
   if (window.location.protocol === "file:") {
@@ -9,17 +10,18 @@ function resolveApiBase() {
 
 const API_BASE = resolveApiBase();
 
-async function requestJson(path, options = {}) {
+export async function requestJson(path, options = {}) {
   if (typeof navigator !== "undefined" && navigator.onLine === false) {
     throw new Error("İnternet bağlantın kesilmiş görünüyor. Bağlantını kontrol edip tekrar dene.");
   }
 
   const controller = new AbortController();
-  const timeoutId = window.setTimeout(() => controller.abort(), DEFAULT_TIMEOUT_MS);
+  const { timeoutMs = DEFAULT_TIMEOUT_MS, ...fetchOptions } = options;
+  const timeoutId = window.setTimeout(() => controller.abort(), timeoutMs);
 
   try {
     const response = await fetch(`${API_BASE}${path}`, {
-      ...options,
+      ...fetchOptions,
       signal: controller.signal,
       headers: {
         Accept: "application/json",
@@ -69,6 +71,7 @@ export function fetchPerfumes(options = 6) {
   } else if (options && typeof options === "object") {
     const {
       limit,
+      offset,
       q,
       season,
       note,
@@ -78,6 +81,7 @@ export function fetchPerfumes(options = 6) {
       sort,
     } = options;
     if (limit) params.set("limit", String(limit));
+    if (offset) params.set("offset", String(offset));
     if (q && q.trim()) params.set("q", q.trim().slice(0, 80));
     if (season) params.set("season", season);
     if (note) params.set("note", note);
@@ -106,13 +110,29 @@ export function requestTasteProfile(payload) {
   });
 }
 
+export function requestDailyScent(payload) {
+  return requestJson("/api/daily-scent", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  });
+}
+
 export function fetchNearbyShops(lat, lng, radius = 5000) {
   const params = new URLSearchParams({
     lat: String(lat),
     lng: String(lng),
     radius: String(radius),
   });
-  return requestJson(`/api/nearby-shops?${params.toString()}`);
+  return requestJson(`/api/nearby-shops?${params.toString()}`, { timeoutMs: SEARCH_TIMEOUT_MS });
+}
+
+export function searchPlace(text) {
+  return requestJson(`/api/konum-ara?${new URLSearchParams({ q: text })}`, { timeoutMs: SEARCH_TIMEOUT_MS });
+}
+
+export function fetchLatestReviews(limit = 6) {
+  return requestJson(`/api/reviews/latest?limit=${limit}`);
 }
 
 export function fetchPerfumeReviews(
@@ -150,4 +170,44 @@ export function fetchPerfumeRecipe(perfumeId, { skin = "", intensity = "" } = {}
   return requestJson(
     `/api/perfumes/${encodeURIComponent(perfumeId)}/recipe${qs ? `?${qs}` : ""}`
   );
+}
+
+export function sendJson(path, body, method = "POST") {
+  return requestJson(path, {
+    method,
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+}
+
+export function fetchCurrentUser() {
+  return requestJson("/api/auth/me");
+}
+
+export function registerAccount({ name, email, password, acceptStorage }) {
+  return sendJson("/api/auth/register", { name, email, password, accept_storage: acceptStorage });
+}
+
+export function loginAccount({ email, password }) {
+  return sendJson("/api/auth/login", { email, password });
+}
+
+export function logoutAccount() {
+  return sendJson("/api/auth/logout", {});
+}
+
+export function changeAccountPassword(currentPassword, newPassword) {
+  return sendJson("/api/auth/password", { current_password: currentPassword, new_password: newPassword });
+}
+
+export function deleteAccount(password) {
+  return sendJson("/api/me/delete", { password });
+}
+
+export function fetchAccountData() {
+  return requestJson("/api/me/data");
+}
+
+export function saveAccountData(payload) {
+  return sendJson("/api/me/data", payload, "PUT");
 }

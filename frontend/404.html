@@ -3,64 +3,99 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Aradığınız sayfa bulunamadı. Kokunu Bul ana sayfasına dönerek koku testine başlayabilirsiniz.">
+  <meta name="description" content="Aradığın sayfa bulunamadı. Kokunu Bul ana sayfasına dönerek koku testine başlayabilirsin.">
   <meta name="robots" content="noindex, follow">
-  <meta name="theme-color" content="#FAF8F5">
+  <meta name="theme-color" content="#CDB3EE">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="tr_TR">
   <meta property="og:site_name" content="Kokunu Bul">
   <meta property="og:title" content="Sayfa Bulunamadı (404) — Kokunu Bul">
-  <meta property="og:description" content="Aradığınız sayfa bulunamadı. Kokunu Bul ile imza parfümünü keşfetmeye devam et.">
+  <meta property="og:description" content="Aradığın sayfa bulunamadı. Kokunu Bul ile imza parfümünü keşfetmeye devam et.">
   <meta property="og:image" content="/assets/perfumes/amber-gold.webp">
-  <title>Sayfa Bulunamadı (404) — Kokunu Bul</title>
+  <title>Sayfa Bulunamadı (404) | Kokunu Bul</title>
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/tokens.css">
-  <link rel="stylesheet" href="/css/layout.css">
-  <link rel="stylesheet" href="/css/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/tokens.css?v=30">
+  <link rel="stylesheet" href="/css/layout.css?v=30">
+  <link rel="stylesheet" href="/css/styles.css?v=30">
+  <link rel="stylesheet" href="/css/home.css?v=30">
+  <link rel="stylesheet" href="/css/home-sections.css?v=30">
+  <link rel="stylesheet" href="/css/theme.css?v=30">
 </head>
-<body>
+<body class="home" data-scent="aromatic">
   <a class="skip-link" href="#main-content">İçeriğe geç</a>
 
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand-logo" href="/" aria-label="Kokunu Bul ana sayfa">
-        <span class="brand-dot" aria-hidden="true"></span>
-        <span>Kokunu Bul</span>
-      </a>
-      <nav class="main-nav is-inline" aria-label="Hızlı gezinme">
-        <a class="nav-link" href="/quiz.html">Test</a>
-        <a class="nav-link" href="/catalog.html">Katalog</a>
-        <a class="nav-link" href="/stores.html">Yakındaki Parfümcüler</a>
+  <header class="hm-header">
+    <div class="hm-wrap hm-header-inner">
+      <a class="hm-logo" href="/" aria-label="Kokunu Bul ana sayfa">Kokunu Bul</a>
+      <nav class="hm-nav" aria-label="Ana gezinme">
+        <a href="/">Ana Sayfa</a>
+        <a href="/quiz.html">Test</a>
+        <a href="/catalog.html">Katalog</a>
+        <a href="/gift.html">Hediye Seç</a>
+        <a href="/stores.html">Parfümcüler</a>
+        <a href="#favoriler" data-open-favorites="true">Favorilerim <span class="fav-badge" data-fav-count>0</span></a>
+        <details class="hm-more">
+          <summary>Tüm Özellikler</summary>
+          <div class="hm-more-panel">
+            <a href="/#gunun-kokusu"><strong>Günün Kokusu</strong><span>Bugünkü havaya göre bir öneri al.</span></a>
+            <a href="/catalog.html"><strong>Nota Kaşifi</strong><span>Sevdiğin notayı yaz, içinde geçen parfümleri gör.</span></a>
+            <a href="/catalog.html"><strong>Karşılaştır</strong><span>Katalogda Kıyasla düğmesine bas, üç parfümü yan yana koy.</span></a>
+            <a href="/quiz.html"><strong>Koku Kimliğin</strong><span>Testi çöz, sonucunu kart yapıp paylaş.</span></a>
+            <a href="/#tasteOnboardingSection"><strong>Kullandığın Kokular</strong><span>Şişeleri işaretle, sana göre yeni keşifler çıksın.</span></a>
+            <a href="/account.html"><strong>Koku Günlüğü</strong><span>Üye ol, hangi gün ne sıktığını not et.</span></a>
+            <a href="/catalog.html"><strong>Parfümcüye Göster</strong><span>Parfümün sayfasındaki bağlantıdan QR reçetesini aç.</span></a>
+            <a href="/#yorumlar"><strong>Yorumlar</strong><span>Kullananların ne dediğini oku.</span></a>
+            <a href="/iletisim.html"><strong>Sorular ve İletişim</strong><span>Merak ettiğini oku ya da bize yaz.</span></a>
+          </div>
+        </details>
       </nav>
+      <a class="hm-account" href="/account.html" data-account-link>Giriş Yap</a>
     </div>
   </header>
 
-  <main id="main-content" class="section">
-    <div class="container">
-      <section class="error-page-card" aria-labelledby="notFoundTitle">
-        <span class="eyebrow">Hata 404</span>
-        <h1 id="notFoundTitle" class="section-title">Aradığın Sayfa Bulunamadı</h1>
-        <p class="section-desc">
-          Girdiğin bağlantı taşınmış veya silinmiş olabilir. Ana sayfaya dönerek sana en çok yakışan
-          parfümü keşfetmeye devam edebilirsin.
-        </p>
-        <div class="error-page-actions">
-          <a class="btn btn-primary" href="/">Ana Sayfaya Dön</a>
-          <a class="btn btn-secondary" href="/quiz.html">Koku Testine Başla</a>
-          <a class="btn btn-secondary" href="/stores.html">Yakındaki Parfümcüler</a>
-        </div>
-      </section>
+  <main id="main-content" class="pg-hero pg-full">
+    <div class="hm-wrap">
+      <h1 id="notFoundTitle">Aradığın sayfa bulunamadı</h1>
+      <p>Bağlantı taşınmış veya silinmiş olabilir. Kokunu aramaya buradan devam edebilirsin.</p>
+      <div class="hm-actions">
+        <a class="hm-btn" href="/">Ana Sayfaya Dön</a>
+        <a class="hm-btn hm-btn--line" href="/catalog.html">Kataloğu Gez</a>
+      </div>
     </div>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>© 2026 Kokunu Bul — Kişisel Parfüm Keşif Platformu</span>
-      <span>Gizlilik odaklı parfüm rehberi</span>
+  <footer class="hm-footer">
+    <div class="hm-wrap">
+      <nav class="hm-footer-nav" aria-label="Alt gezinme">
+        <a href="/">Ana Sayfa</a>
+        <a href="/quiz.html">Koku Testi</a>
+        <a href="/catalog.html">Katalog</a>
+        <a href="/gift.html">Hediye Seç</a>
+        <a href="/stores.html">Parfümcüler</a>
+        <a href="/iletisim.html">İletişim</a>
+        <a href="/gizlilik.html">Gizlilik</a>
+        <a href="/kosullar.html">Kullanım Koşulları</a>
+      </nav>
+      <p>© 2026 Kokunu Bul. Bağımsız bir keşif sitesidir; adı geçen markalarla bağlantısı yoktur.</p>
     </div>
   </footer>
+  <aside id="favoritesDrawer" class="drawer-backdrop" aria-label="Favori parfümlerim">
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <h2 class="section-title">Favorilerim</h2>
+        <button id="closeFavoritesBtn" class="btn btn-secondary btn-sm" type="button" aria-label="Favoriler penceresini kapat">
+          Kapat
+        </button>
+      </div>
+      <div id="favoritesList"></div>
+    </div>
+  </aside>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/js/static-page.js?v=30"></script>
 </body>
 </html>

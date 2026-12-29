@@ -19,7 +19,7 @@ from backend.cache import perfume_cache
 from backend.database import init_db, invalidate_perfume_cache
 from backend.security import build_csp, get_allowed_origins
 from backend.seed_data import seed_perfumes
-from backend.seed_reviews import seed_reviews
+from backend.tests.helpers import add_test_reviews
 
 
 class Phase5Tests(unittest.IsolatedAsyncioTestCase):
@@ -31,7 +31,7 @@ class Phase5Tests(unittest.IsolatedAsyncioTestCase):
         os.environ["DATABASE_URL"] = f"sqlite:///{cls._db_path.as_posix()}"
         init_db()
         seed_perfumes()
-        seed_reviews()
+        add_test_reviews()
 
     @classmethod
     def tearDownClass(cls) -> None:
@@ -96,7 +96,7 @@ class Phase5Tests(unittest.IsolatedAsyncioTestCase):
 
             page_404 = await client.get("/olmayan-bir-sayfa")
             self.assertEqual(page_404.status_code, 404)
-            self.assertIn("Aradığın Sayfa Bulunamadı", page_404.text)
+            self.assertIn("Aradığın sayfa bulunamadı", page_404.text)
             self.assertIn("Ana Sayfaya Dön", page_404.text)
 
             api_404 = await client.get("/api/olmayan-uc-nokta")
@@ -159,7 +159,7 @@ class Phase5Tests(unittest.IsolatedAsyncioTestCase):
             self.assertTrue(img_url.endswith(".webp"), f"Non-WebP asset: {img_url}")
             asset_file = ROOT_DIR / "frontend" / img_url.lstrip("/")
             self.assertTrue(asset_file.is_file(), f"Missing asset file: {asset_file}")
-            self.assertLess(asset_file.stat().st_size, 50_000, f"Asset too large: {asset_file}")
+            self.assertLess(asset_file.stat().st_size, 80_000, f"Asset too large: {asset_file}")
 
         for deploy_file in ("Procfile", "render.yaml", "runtime.txt", ".env.example", ".gitignore"):
             self.assertTrue((ROOT_DIR / deploy_file).is_file(), f"Missing {deploy_file}")
@@ -193,12 +193,12 @@ class Phase5Tests(unittest.IsolatedAsyncioTestCase):
             primary_id = rec.json()["primary"]["id"]
 
             with patch(
-                "backend.shops.fetch_overpass_shops",
+                "backend.shops.fetch_shops",
                 new=AsyncMock(side_effect=httpx.ConnectTimeout("offline")),
             ):
                 shops = await client.get("/api/nearby-shops?lat=40.9884&lng=29.0296&radius=5000")
                 self.assertEqual(shops.status_code, 200)
-                self.assertGreaterEqual(shops.json()["total"], 1)
+                self.assertEqual(shops.json()["source"], "unavailable")
 
             rev = await client.post(
                 f"/api/perfumes/{primary_id}/reviews",

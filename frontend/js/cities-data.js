@@ -1,3 +1,5 @@
+import { PROVINCES } from "./province-shops.js?v=30";
+
 export const TURKISH_LOCATIONS = [
   { id: "ist-kadikoy", label: "İstanbul / Kadıköy", lat: 40.9884, lng: 29.0296 },
   { id: "ist-besiktas", label: "İstanbul / Beşiktaş", lat: 41.0430, lng: 29.0074 },
@@ -23,6 +25,12 @@ export const TURKISH_LOCATIONS = [
   { id: "mer-yenisehir", label: "Mersin / Yenişehir", lat: 36.7875, lng: 34.5882 },
   { id: "sam-atakum", label: "Samsun / Atakum", lat: 41.3263, lng: 36.2775 },
 ];
+
+/** Listede ilçesi bulunmayan iller de günlük öneride seçilebilsin diye il merkezleri eklenir. */
+const listed = new Set(TURKISH_LOCATIONS.map((item) => item.label.split(" / ")[0]));
+PROVINCES.filter((item) => !listed.has(item.name)).forEach(({ name, lat, lng }) => {
+  TURKISH_LOCATIONS.push({ id: `il-${name}`, label: name, lat, lng });
+});
 
 export function filterLocations(query) {
   const normalized = (query || "").trim().toLocaleLowerCase("tr-TR");

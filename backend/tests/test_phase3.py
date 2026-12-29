@@ -43,10 +43,10 @@ class Phase3Tests(unittest.IsolatedAsyncioTestCase):
             bad_radius = await client.get("/api/nearby-shops?lat=41&lng=29&radius=100")
             self.assertEqual(bad_radius.status_code, 422)
 
-    async def test_fallback_when_overpass_unavailable_and_sorted_by_distance(self) -> None:
+    async def test_unavailable_map_service_is_reported_and_not_cached(self) -> None:
         transport = httpx.ASGITransport(app=app)
         with patch(
-            "backend.shops.fetch_overpass_shops",
+            "backend.shops.fetch_shops",
             new=AsyncMock(side_effect=httpx.ConnectTimeout("timeout")),
         ):
             async with httpx.AsyncClient(transport=transport, base_url="http://test") as client:
@@ -55,16 +55,11 @@ class Phase3Tests(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual(res.headers.get("cache-control"), "no-store")
                 data = res.json()
 
-                self.assertEqual(data["source"], "fallback")
-                self.assertFalse(data["cached"])
-                self.assertGreaterEqual(data["total"], 2)
-
-                distances = [shop["distance_m"] for shop in data["items"]]
-                self.assertEqual(distances, sorted(distances))
-                self.assertTrue(all(d <= 5000 for d in distances))
-                self.assertTrue(
-                    all(shop["directions_url"].startswith("https://www.google.com/maps/dir/") for shop in data["items"])
-                )
+                self.assertEqual(data["source"], "unavailable")
+                self.assertEqual(data["items"], [])
+                self.assertTrue(data["search_url"].startswith("https://www.google.com/maps/search/"))
+                again = await client.get("/api/nearby-shops?lat=40.9884&lng=29.0296&radius=5000")
+                self.assertFalse(again.json()["cached"])
 
     async def test_overpass_success_and_ten_minute_cache(self) -> None:
         mock_shops = [
@@ -88,14 +83,16 @@ class Phase3Tests(unittest.IsolatedAsyncioTestCase):
         mock_fetch = AsyncMock(return_value=mock_shops)
         transport = httpx.ASGITransport(app=app)
 
-        with patch("backend.shops.fetch_overpass_shops", new=mock_fetch):
+        with patch("backend.shops.fetch_shops", new=mock_fetch):
             async with httpx.AsyncClient(transport=transport, base_url="http://test") as client:
                 first = await client.get("/api/nearby-shops?lat=40.9884&lng=29.0296&radius=5000")
                 self.assertEqual(first.status_code, 200)
                 first_data = first.json()
-                self.assertEqual(first_data["source"], "overpass")
+                self.assertEqual(first_data["source"], "openstreetmap")
                 self.assertFalse(first_data["cached"])
-                self.assertEqual(first_data["items"][0]["name"], "Yakın Kozmetik")
+                # Kozmetik daha yakın olsa da parfümeri üstte
+                self.assertEqual([shop["name"] for shop in first_data["items"]], ["Uzak Parfümeri", "Yakın Kozmetik"])
+                mock_fetch.assert_awaited_once_with(40.99, 29.03, 6000)
 
                 second = await client.get("/api/nearby-shops?lat=40.9885&lng=29.0297&radius=5000")
                 self.assertEqual(second.status_code, 200)
@@ -105,7 +102,7 @@ class Phase3Tests(unittest.IsolatedAsyncioTestCase):
 
     async def test_no_coordinates_persisted_in_database(self) -> None:
         transport = httpx.ASGITransport(app=app)
-        with patch("backend.shops.fetch_overpass_shops", new=AsyncMock(return_value=[])):
+        with patch("backend.shops.fetch_shops", new=AsyncMock(return_value=[])):
             async with httpx.AsyncClient(transport=transport, base_url="http://test") as client:
                 res = await client.get("/api/nearby-shops?lat=10.1234&lng=20.5678&radius=5000")
                 self.assertEqual(res.status_code, 200)

@@ -15,7 +15,7 @@ if str(ROOT_DIR) not in sys.path:
 from backend.app import app
 from backend.database import init_db, invalidate_perfume_cache
 from backend.seed_data import seed_perfumes
-from backend.seed_reviews import seed_reviews
+from backend.tests.helpers import add_test_reviews
 
 
 class Phase7Tests(unittest.IsolatedAsyncioTestCase):
@@ -27,7 +27,7 @@ class Phase7Tests(unittest.IsolatedAsyncioTestCase):
         os.environ["DATABASE_URL"] = f"sqlite:///{cls._db_path.as_posix()}"
         init_db()
         seed_perfumes()
-        seed_reviews()
+        add_test_reviews()
 
     @classmethod
     def tearDownClass(cls) -> None:
@@ -110,7 +110,7 @@ class Phase7Tests(unittest.IsolatedAsyncioTestCase):
             self.assertNotIn("innerHTML", content, f"innerHTML found in {rel}")
 
         fav_js = (ROOT_DIR / "frontend" / "js" / "favorites.js").read_text(encoding="utf-8")
-        self.assertIn("Koku Gardırobum", fav_js)
+        self.assertIn("Favorilerim", fav_js)
         self.assertIn("gunluk", fav_js)
         self.assertIn("gece", fav_js)
 

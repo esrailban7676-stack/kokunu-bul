@@ -7,3 +7,10 @@ venv/
 .venv/
 .DS_Store
 node_modules/
+_yedek/
+test_sonucu.txt
+data/foto_ham/
+Claude outputs/
+guvenlik_sonucu.txt
+github-yukle.bat
+github_sonucu.txt
