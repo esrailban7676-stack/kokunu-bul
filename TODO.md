@@ -175,7 +175,6 @@ Detay: `fazlar/faz-9-ciceksi-tasarim-ve-koku-gecmisi.md`
 
 - [x] Canlı yayın: https://kokunu-bul.onrender.com
 - [x] Kullanım kılavuzu (`KULLANIM_KILAVUZU.md`)
-
 - [ ] Kalan 123 parfümün gerçek şişe fotoğrafı (yönetici panelinden yüklenebilir)
 - [ ] Nota bilgilerinin marka sayfalarından kontrol edilmesi
 - [ ] Bayburt, Çankırı, Kilis ve Tunceli için ikinci mağaza

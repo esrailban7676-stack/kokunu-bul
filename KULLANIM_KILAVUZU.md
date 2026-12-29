@@ -20,7 +20,7 @@
 4. [Parfümleri karşılaştır](#4-parfümleri-karşılaştır)
 5. [Parfüm sayfasını incele](#5-parfüm-sayfasını-incele)
 6. [Parfümcüye QR kodla göster](#6-parfümcüye-qr-kodla-göster)
-7. [İlindeki mağazaları bul](#7-ilindeki-mağazaları-bul)
+7. [Yaşadığın ildeki mağazaları bul](#7-yaşadığın-ildeki-mağazaları-bul)
 8. [Günün kokusuna bak](#8-günün-kokusuna-bak)
 9. [Hediye seç](#9-hediye-seç)
 10. [Üye ol, günlük tut, yorum yaz](#10-üye-ol-günlük-tut-yorum-yaz)
@@ -134,7 +134,7 @@ Aradığın parfüm mağazada yoksa parfümcüye benzerini sorabilirsin.
 
 ---
 
-## 7. İlindeki mağazaları bul
+## 7. Yaşadığın ildeki mağazaları bul
 
 1. Menüden **Parfümcüler**'e bas.
 2. Üç yoldan birini seç:
