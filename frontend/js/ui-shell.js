@@ -1,7 +1,7 @@
-import { fetchPerfumes } from "./api.js?v=31";
-import { refreshStoredFavorites, renderFavoritesDrawer, updateFavoriteBadges } from "./favorites.js?v=31";
-import { initSession } from "./session.js?v=31";
-import { initTelemetry } from "./telemetry.js?v=31";
+import { fetchPerfumes } from "./api.js?v=32";
+import { refreshStoredFavorites, renderFavoritesDrawer, updateFavoriteBadges } from "./favorites.js?v=32";
+import { initSession } from "./session.js?v=32";
+import { initTelemetry } from "./telemetry.js?v=32";
 
 let toastTimer = null;
 let offlineBannerEl = null;

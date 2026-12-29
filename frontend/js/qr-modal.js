@@ -1,4 +1,4 @@
-import { buildRecipeUrl, createQrSvgElement } from "./qr.js?v=31";
+import { buildRecipeUrl, createQrSvgElement } from "./qr.js?v=32";
 
 let qrBackdropEl = null;
 let qrBodyEl = null;

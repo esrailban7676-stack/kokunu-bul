@@ -1,6 +1,6 @@
-import { sendJson } from "./api.js?v=31";
-import "./static-page.js?v=31";
-import { getUser } from "./session.js?v=31";
+import { sendJson } from "./api.js?v=32";
+import "./static-page.js?v=32";
+import { getUser } from "./session.js?v=32";
 
 const form = document.getElementById("contactForm");
 const statusEl = document.getElementById("contactStatus");

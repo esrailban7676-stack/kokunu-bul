@@ -1,6 +1,6 @@
 <div align="center">
 
-<br />
+<img src="docs/gorseller/simge.png" width="110" alt="Kokunu Bul uygulama simgesi" />
 
 # ❀ KOKUNU BUL ❀
 
@@ -11,6 +11,7 @@
 <br />
 
 <p>
+  <a href="https://github.com/esrailban7676-stack/kokunu-bul/actions/workflows/tests.yml"><img src="https://github.com/esrailban7676-stack/kokunu-bul/actions/workflows/tests.yml/badge.svg" alt="Test durumu" /></a>
   <img src="https://img.shields.io/badge/FastAPI-1E1E24?style=flat-square&logo=fastapi&logoColor=C59D5F" alt="FastAPI" />
   <img src="https://img.shields.io/badge/SQLite-1E1E24?style=flat-square&logo=sqlite&logoColor=C59D5F" alt="SQLite" />
   <img src="https://img.shields.io/badge/HTML5%20%E2%80%A2%20CSS3%20%E2%80%A2%20JS-C59D5F?style=flat-square&logoColor=1E1E24" alt="Web Stack" />
@@ -20,19 +21,19 @@
 
 <br />
 
-<p>
-  <img src="frontend/assets/perfumes/floral-rose.webp" width="180" alt="Çiçeksi Gül Koleksiyonu" />
-  &nbsp;&nbsp;
-  <img src="frontend/assets/perfumes/amber-gold.webp" width="180" alt="Sıcak Amber Koleksiyonu" />
-  &nbsp;&nbsp;
-  <img src="frontend/assets/perfumes/lavender-mist.webp" width="180" alt="Lavanta & Aromatik Koleksiyon" />
-  &nbsp;&nbsp;
-  <img src="frontend/assets/perfumes/citrus-fresh.webp" width="180" alt="Ferah Narenciye Koleksiyonu" />
-</p>
+### [🌸 Canlı siteyi aç: kokunu-bul.onrender.com](https://kokunu-bul.onrender.com)
+
+[📖 Kullanım Kılavuzu](KULLANIM_KILAVUZU.md)
+
+<sub>Site ücretsiz sunucuda çalışır. Bir süre kullanılmadıysa ilk açılış bir dakika sürebilir.</sub>
 
 <br />
 
-[Deneyim](#-platform-deneyimi) &nbsp;✦&nbsp; [Akış](#-sistem-akışı) &nbsp;✦&nbsp; [3 Haftalık Plan](#-3-haftalık-yol-haritası) &nbsp;✦&nbsp; [Kurulum](#-hızlı-kurulum) &nbsp;✦&nbsp; [Güvenlik](#-güvenlik-ve-gizlilik)
+<a href="https://kokunu-bul.onrender.com"><img src="docs/gorseller/ana-sayfa.webp" width="820" alt="Kokunu Bul ana sayfası" /></a>
+
+<br />
+
+[Deneyim](#-platform-deneyimi) &nbsp;✦&nbsp; [Ekranlar](#-ekran-görüntüleri) &nbsp;✦&nbsp; [Akış](#-sistem-akışı) &nbsp;✦&nbsp; [3 Haftalık Plan](#-3-haftalık-yol-haritası) &nbsp;✦&nbsp; [Kurulum](#-hızlı-kurulum) &nbsp;✦&nbsp; [Güvenlik](#-güvenlik-ve-gizlilik)
 
 </div>
 
@@ -85,6 +86,30 @@
 
 ---
 
+## ✦ Ekran Görüntüleri
+
+<table>
+  <tr>
+    <td width="50%" valign="top"><img src="docs/gorseller/test-sonucu.webp" alt="Test sonucu ve koku kimliği" /><br /><sub><strong>Test sonucu ve koku kimliği</strong></sub></td>
+    <td width="50%" valign="top"><img src="docs/gorseller/katalog.webp" alt="Katalog ve kıyaslama" /><br /><sub><strong>Katalog ve kıyaslama</strong></sub></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><img src="docs/gorseller/parfum-sayfasi.webp" alt="Parfüm sayfası" /><br /><sub><strong>Parfüm sayfası</strong></sub></td>
+    <td width="50%" valign="top"><img src="docs/gorseller/magazalar.webp" alt="Seçilen ildeki mağazaların parfümleri" /><br /><sub><strong>Seçilen ildeki mağazaların parfümleri</strong></sub></td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><img src="docs/gorseller/gunun-kokusu.webp" alt="Havaya göre günün kokusu" /><br /><sub><strong>Havaya göre günün kokusu</strong></sub></td>
+    <td width="50%" valign="top"><img src="docs/gorseller/menu.webp" alt="Tüm Özellikler menüsü" /><br /><sub><strong>Tüm Özellikler menüsü</strong></sub></td>
+  </tr>
+</table>
+
+<div align="center">
+  <img src="docs/gorseller/telefon.webp" width="720" alt="Telefonda ana sayfa, koku testi ve katalog" />
+  <br /><sub><strong>Telefonda</strong></sub>
+</div>
+
+---
+
 ## ✦ Sistem Akışı
 
 ```mermaid
@@ -109,7 +134,7 @@ Tüm detaylar ve işaretleme kutuları [TODO.md](TODO.md) dosyasında takip edil
 | **02** | ✅ | Hafta 1 • Gün 4–6 | **Koku Testi ve Eşleştirme** | 8 adımlı stepper test, ağırlıklı uyum algoritması, nota piramidi, favoriler; **+** Günün Kokusu, Hediye Seç | [Detay](fazlar/faz-2-koku-testi-ve-eslestirme.md) |
 | **03** | ✅ | Hafta 2 • Gün 7–10 | **Konum ve Parfümcüler** | KVKK konum onayı, Leaflet/OSM haritası, mesafe sıralaması, şehir yedeği; **+** 81 ilin mağazaları | [Detay](fazlar/faz-3-konum-ve-parfumculer.md) |
 | **04** | ✅ | Hafta 2 • Gün 11–13 | **Yorumlar ve Topluluk** | Yıldız, kalıcılık/yayılım barları, cilt tipi filtresi, XSS/SQLi/spam koruması; **+** üyelik, Koku Günlüğü, Yönetici Paneli | [Detay](fazlar/faz-4-yorumlar-ve-topluluk.md) |
-| **05** | ✅ | Hafta 2–3 • Gün 14–15 | **Performans, Denetim ve Yayın** | Önbellek/GZip optimizasyonu, güvenlik kontrolü, 404/hata sayfaları, SEO ve yayın; **+** 110 otomatik test, hata kaydı | [Detay](fazlar/faz-5-performans-test-ve-yayin.md) |
+| **05** | ✅ | Hafta 2–3 • Gün 14–15 | **Performans, Denetim ve Yayın** | Önbellek/GZip optimizasyonu, güvenlik kontrolü, 404/hata sayfaları, SEO ve yayın; **+** 112 otomatik test, hata kaydı | [Detay](fazlar/faz-5-performans-test-ve-yayin.md) |
 | **06** | ✅ | Hafta 3 • Gün 16–17 | **Görseller, Katalog ve Nota Kaşifi** | Özgün `WebP` parfüm fotoğrafları, 40+ katalog, arama/filtre ve karşılaştırma; **+** 159 gerçek parfüm, 36 gerçek şişe fotoğrafı | [Detay](fazlar/faz-6-gorseller-katalog-ve-kasif.md) |
 | **07** | ✅ | Hafta 3 • Gün 18–19 | **Koku Kimliği, Katmanlama ve PWA** | Paylaşılabilir PNG kart, layering & muadil önerileri, Koku Gardırobu, PWA; **+** bağlantıyla sonuç paylaşma, cihazlar arası eşitleme | [Detay](fazlar/faz-7-koku-kimligi-katmanlama-ve-pwa.md) |
 | **08** | ✅ | Hafta 3 • Gün 20 | **QR Koku Reçetesi ve Parfümcü Asistanı** | Yerel SVG QR, nota yoğunluk dağılımı (`%`), konsantrasyon ve mobil reçete ekranı; **+** yenilenen reçete ekranı | [Detay](fazlar/faz-8-qr-koku-recetesi-ve-parfumcu.md) |
@@ -145,7 +170,7 @@ python -m backend.make_admin eposta@ornek.com   # Windows: yonetici-yap.bat
 
 Depo kökünde hazır [`render.yaml`](render.yaml), [`Procfile`](Procfile) ve [`runtime.txt`](runtime.txt) bulunur:
 
-- **Render (Blueprint):** Render panelinde *New → Blueprint* seçip bu GitHub reposunu bağla; `render.yaml` yapılandırması otomatik algılanır. Canlı alan adın oluştuktan sonra `ALLOWED_ORIGINS` değerini kendi alan adınla güncelle (örn. `https://kokunu-bul.onrender.com`).
+- **Render (Blueprint):** Site şu an [kokunu-bul.onrender.com](https://kokunu-bul.onrender.com) adresinde bu yolla yayında. Kendi kopyan için *New → Blueprint* seçip repoyu bağla; `ADMIN_EMAIL` ve `ADMIN_PASSWORD` değerlerini Render sorar. Farklı bir adres aldıysan `ALLOWED_ORIGINS` ve `SITE_URL` değerlerini güncelle.
 - **Railway:** *New Project → Deploy from GitHub repo* seç; `Procfile` komutu (`uvicorn backend.app:app --host 0.0.0.0 --port ${PORT:-8000}`) ile otomatik başlar. Ortam değişkenleri olarak `APP_ENV=production`, `TRUST_PROXY_HEADERS=true` ve `ALLOWED_ORIGINS=https://<alan-adin>` ekle.
 
 - **Kalıcı veri:** Render'ın ücretsiz planında SQLite dosyası yeniden başlatmada silinir. `render.yaml` içindeki `disk` notunu izleyerek kalıcı disk ekle.
@@ -184,8 +209,10 @@ kokunu-bul/
 │   ├── assets/perfumes/   # Optimize edilmiş WebP parfüm görselleri
 │   ├── css/               # tokens, layout, styles, quiz, map, reviews, catalog
 │   └── js/                # api, main, quiz, results, catalog*, compare, stores, map, favorites, reviews-*
+├── docs/gorseller/        # README ve kılavuz ekran görüntüleri
 ├── fazlar/                # Faz 01 – Faz 09 uygulama planları
 ├── .env.example           # Örnek ortam değişkenleri
+├── KULLANIM_KILAVUZU.md   # Adım adım kullanım anlatımı
 ├── TODO.md                # Ana görev kontrol listesi
 └── README.md              # Proje vitrini ve kurulum rehberi
 ```

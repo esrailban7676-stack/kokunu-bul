@@ -99,7 +99,7 @@ Detay: `fazlar/faz-5-performans-test-ve-yayin.md`
 
 **Genişletme: Testler ve Ölçüm**
 
-- [x] 110 otomatik testin tamamı geçti (29.12.2026, `testler.bat`)
+- [x] 112 otomatik testin tamamı geçti (29.12.2026, `testler.bat`)
 - [x] Kişisel veri içermeyen ziyaret sayaçları ve hata kaydı (`backend/telemetry.py`)
 - [x] `sitemap.xml` ve `robots.txt` (`backend/pages.py`)
 - [x] Tek tıkla başlatma: `baslat.bat`
@@ -172,6 +172,9 @@ Detay: `fazlar/faz-9-ciceksi-tasarim-ve-koku-gecmisi.md`
 ---
 
 ## Kalan İşler
+
+- [x] Canlı yayın: https://kokunu-bul.onrender.com
+- [x] Kullanım kılavuzu (`KULLANIM_KILAVUZU.md`)
 
 - [ ] Kalan 123 parfümün gerçek şişe fotoğrafı (yönetici panelinden yüklenebilir)
 - [ ] Nota bilgilerinin marka sayfalarından kontrol edilmesi

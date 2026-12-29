@@ -255,6 +255,7 @@
 .compare-col-actions { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: auto; padding-top: 0.75rem; }
 
 body.has-compare-bar { padding-bottom: 5.5rem; }
+body.has-compare-bar .toast { bottom: 6.5rem; } /* Bildirim, Karşılaştır düğmesini örtmesin */
 
 @media (min-width: 768px) {
   .catalog-hero { padding: 2rem; }

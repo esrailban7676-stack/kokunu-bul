@@ -1,4 +1,4 @@
-import { PROVINCES } from "./province-shops.js?v=31";
+import { PROVINCES } from "./province-shops.js?v=32";
 
 export const TURKISH_LOCATIONS = [
   { id: "ist-kadikoy", label: "İstanbul / Kadıköy", lat: 40.9884, lng: 29.0296 },
