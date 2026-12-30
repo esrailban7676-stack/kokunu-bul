@@ -1,8 +1,8 @@
-import { isFavorite, toggleFavorite } from "./favorites.js?v=38";
-import { applyImageFallback } from "./image-fallback.js?v=38";
-import { createKnownAs } from "./perfume-info.js?v=38";
-import { openQrRecipeModal } from "./qr-modal.js?v=38";
-import { formatRatingText } from "./reviews-render.js?v=38";
+import { isFavorite, toggleFavorite } from "./favorites.js?v=39";
+import { applyImageFallback } from "./image-fallback.js?v=39";
+import { createKnownAs } from "./perfume-info.js?v=39";
+import { openQrRecipeModal } from "./qr-modal.js?v=39";
+import { formatRatingText } from "./reviews-render.js?v=39";
 
 const TIER_LABELS = {
   ekonomik: "Ekonomik",

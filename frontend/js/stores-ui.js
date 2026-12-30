@@ -1,5 +1,5 @@
-import { formatDistance } from "./map.js?v=38";
-import { originalShopsFor } from "./original-shops.js?v=38";
+import { formatDistance } from "./map.js?v=39";
+import { originalShopsFor } from "./original-shops.js?v=39";
 
 function createShopCards(province, shops) {
   return shops.map(([brand, branch, address, phone]) => {

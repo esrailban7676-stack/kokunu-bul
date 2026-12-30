@@ -288,8 +288,6 @@ class RealCatalogTests(unittest.IsolatedAsyncioTestCase):
                 self.assertIn('href="/gizlilik.html"', html, path.name)
                 self.assertNotIn("style=", html, path.name)
                 for link in set(re.findall(r'(?:src|href)="(/[^"#]*)"', html)):
-                    if link.endswith(".apk") and not (ROOT_DIR / "frontend" / link[1:]).is_file():
-                        continue  # APK, GitHub Actions ilk kez derleyince eklenir
                     self.assertEqual((await client.get(link)).status_code, 200, f"{path.name}: {link}")
 
 

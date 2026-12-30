@@ -45,7 +45,7 @@ public class MainActivity extends Activity {
         cover.setTextSize(20);
         cover.setPadding(64, 64, 64, 64);
         cover.setTextColor(0xFF24401A);
-        cover.setBackgroundColor(getColor(R.color.yesil));
+        cover.setBackgroundColor(getColor(R.color.pembe));
         cover.setText(R.string.aciliyor);
         cover.setOnClickListener(new View.OnClickListener() {
             @Override

@@ -1,4 +1,4 @@
-import { t } from "./i18n.js?v=38";
+import { t } from "./i18n.js?v=39";
 
 /** Telefonda paylaşım menüsünü açar, desteklenmiyorsa bağlantıyı kopyalar. */
 export async function shareLink({ title, text = "", url }, notify) {

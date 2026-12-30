@@ -1,11 +1,8 @@
 name: Android uygulaması
 
-# android/ değişince APK'yı derler, sanal telefonda açar, sonra frontend/kokunu-bul.apk olarak siteye koyar.
+# Elle başlatılır: APK'yı derler, sanal telefonda açar, sonra frontend/kokunu-bul.apk olarak siteye koyar.
 # İmza anahtarı her derlemede yenidir: yeni sürüm kurulmadan önce eskisi kaldırılmalıdır.
 on:
-  push:
-    branches: [main]
-    paths: ["android/**", ".github/workflows/android.yml"]
   workflow_dispatch:
 
 permissions:

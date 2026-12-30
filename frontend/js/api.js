@@ -1,4 +1,4 @@
-import { toTurkish } from "./i18n.js?v=38";
+import { toTurkish } from "./i18n.js?v=39";
 
 const DEFAULT_TIMEOUT_MS = 8000;
 const SEARCH_TIMEOUT_MS = 25000;

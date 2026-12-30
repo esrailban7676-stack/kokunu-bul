@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <color name="yesil">#BCDB9B</color>
+  <color name="pembe">#F5B5C4</color>
   <style name="Tema" parent="android:Theme.Material.Light.NoActionBar">
-    <item name="android:windowBackground">@color/yesil</item>
-    <item name="android:statusBarColor">@color/yesil</item>
+    <item name="android:windowBackground">@color/pembe</item>
+    <item name="android:statusBarColor">@color/pembe</item>
     <item name="android:windowLightStatusBar">true</item>
   </style>
 </resources>

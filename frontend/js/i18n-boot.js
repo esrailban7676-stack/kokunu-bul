@@ -3,7 +3,7 @@
 (function () {
   "use strict";
 
-  const VERSION = "38";
+  const VERSION = "39";
   const STORAGE_KEY = "kokunu_bul_lang";
   /** Dil adları listede ziyaretçinin kendi dilinde yazar: Türkçe sayfada "Almanca", İngilizce sayfada "German". */
   const LANGUAGES = { tr: "Türkçe", en: "İngilizce", de: "Almanca", ar: "Arapça", ru: "Rusça" };
