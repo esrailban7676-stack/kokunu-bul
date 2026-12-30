@@ -36,9 +36,6 @@ def build_csp() -> str:
     )
 
 
-DEFAULT_CSP = build_csp()
-
-
 def get_allowed_origins() -> List[str]:
     """Read and sanitize CORS allowed origins from ALLOWED_ORIGINS env var."""
     raw = os.getenv("ALLOWED_ORIGINS", "http://127.0.0.1:8000")

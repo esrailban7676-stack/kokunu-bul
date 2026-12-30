@@ -117,11 +117,6 @@
 }
 
 /* Mobile-first recipe.html */
-.recipe-shell {
-  padding: 1.5rem 0 3rem;
-  max-width: 760px;
-  margin: 0 auto;
-}
 
 .recipe-card {
   background: var(--surface, #ffffff);

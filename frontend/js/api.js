@@ -1,4 +1,4 @@
-import { toTurkish } from "./i18n.js?v=40";
+import { toTurkish } from "./i18n.js?v=41";
 
 const DEFAULT_TIMEOUT_MS = 8000;
 const SEARCH_TIMEOUT_MS = 25000;
@@ -60,10 +60,6 @@ export async function requestJson(path, options = {}) {
   } finally {
     window.clearTimeout(timeoutId);
   }
-}
-
-export function fetchHealth() {
-  return requestJson("/api/health");
 }
 
 export function fetchPerfumes(options = 6) {

@@ -1,5 +1,5 @@
-import { requestJson } from "./api.js?v=40";
-import { initShell } from "./ui-shell.js?v=40";
+import { requestJson } from "./api.js?v=41";
+import { initShell } from "./ui-shell.js?v=41";
 
 /** Künye bilgisi .env dosyasından gelir; girilmemişse sayfadaki genel ifade kalır. */
 export async function fillSiteInfo() {

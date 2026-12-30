@@ -138,7 +138,7 @@ Tüm detaylar ve işaretleme kutuları [TODO.md](TODO.md) dosyasında takip edil
 | **02** | ✅ | Hafta 1 • Gün 4–6 | **Koku Testi ve Eşleştirme** | 9 adımlı stepper test, ağırlıklı uyum algoritması, nota piramidi, favoriler; **+** Günün Kokusu, Hediye Seç | [Detay](fazlar/faz-2-koku-testi-ve-eslestirme.md) |
 | **03** | ✅ | Hafta 2 • Gün 7–10 | **Konum ve Parfümcüler** | KVKK konum onayı, Leaflet/OSM haritası, mesafe sıralaması, şehir yedeği; **+** 81 ilin mağazaları | [Detay](fazlar/faz-3-konum-ve-parfumculer.md) |
 | **04** | ✅ | Hafta 2 • Gün 11–13 | **Yorumlar ve Topluluk** | Yıldız, kalıcılık/yayılım barları, cilt tipi filtresi, XSS/SQLi/spam koruması; **+** üyelik, Koku Günlüğü, Yönetici Paneli | [Detay](fazlar/faz-4-yorumlar-ve-topluluk.md) |
-| **05** | ✅ | Hafta 2–3 • Gün 14–15 | **Performans, Denetim ve Yayın** | Önbellek/GZip optimizasyonu, güvenlik kontrolü, 404/hata sayfaları, SEO ve yayın; **+** 112 otomatik test, hata kaydı | [Detay](fazlar/faz-5-performans-test-ve-yayin.md) |
+| **05** | ✅ | Hafta 2–3 • Gün 14–15 | **Performans, Denetim ve Yayın** | Önbellek/GZip optimizasyonu, güvenlik kontrolü, 404/hata sayfaları, SEO ve yayın; **+** 125 otomatik test, hata kaydı | [Detay](fazlar/faz-5-performans-test-ve-yayin.md) |
 | **06** | ✅ | Hafta 3 • Gün 16–17 | **Görseller, Katalog ve Nota Kaşifi** | Özgün `WebP` parfüm fotoğrafları, 40+ katalog, arama/filtre ve karşılaştırma; **+** 159 gerçek parfüm, 36 gerçek şişe fotoğrafı | [Detay](fazlar/faz-6-gorseller-katalog-ve-kasif.md) |
 | **07** | ✅ | Hafta 3 • Gün 18–19 | **Koku Kimliği, Katmanlama ve PWA** | Paylaşılabilir PNG kart, layering & muadil önerileri, Koku Gardırobu, PWA; **+** bağlantıyla sonuç paylaşma, cihazlar arası eşitleme | [Detay](fazlar/faz-7-koku-kimligi-katmanlama-ve-pwa.md) |
 | **08** | ✅ | Hafta 3 • Gün 20 | **QR Koku Reçetesi ve Parfümcü Asistanı** | Yerel SVG QR, nota yoğunluk dağılımı (`%`), konsantrasyon ve mobil reçete ekranı; **+** yenilenen reçete ekranı | [Detay](fazlar/faz-8-qr-koku-recetesi-ve-parfumcu.md) |
@@ -177,8 +177,8 @@ Depo kökünde hazır [`render.yaml`](render.yaml), [`Procfile`](Procfile) ve [`
 - **Render (Blueprint):** Site şu an [kokunu-bul.onrender.com](https://kokunu-bul.onrender.com) adresinde bu yolla yayında. Kendi kopyan için *New → Blueprint* seçip repoyu bağla; `ADMIN_EMAIL` ve `ADMIN_PASSWORD` değerlerini Render sorar. Farklı bir adres aldıysan `ALLOWED_ORIGINS` ve `SITE_URL` değerlerini güncelle.
 - **Railway:** *New Project → Deploy from GitHub repo* seç; `Procfile` komutu (`uvicorn backend.app:app --host 0.0.0.0 --port ${PORT:-8000}`) ile otomatik başlar. Ortam değişkenleri olarak `APP_ENV=production`, `TRUST_PROXY_HEADERS=true` ve `ALLOWED_ORIGINS=https://<alan-adin>` ekle.
 
-- **Kalıcı veri:** Render'ın ücretsiz planında SQLite dosyası yeniden başlatmada silinir. `render.yaml` içindeki `disk` notunu izleyerek kalıcı disk ekle.
-- **Şifre e-postaları:** `SITE_URL`, `SMTP_HOST`, `SMTP_USER`, `SMTP_PASSWORD` ve `MAIL_FROM` değerlerini barındırma panelinden gir.
+- **Kalıcı veri:** Render'ın ücretsiz planında SQLite dosyası yeniden başlatmada silinir. Kayıtların kalması için ücretsiz Upstash bilgilerini gir; adımlar [CANLI_AYARLAR.md](CANLI_AYARLAR.md) dosyasında.
+- **Şifre e-postaları:** Render'ın ücretsiz planı SMTP'yi kapattığı için `BREVO_API_KEY` ve `MAIL_FROM` kullanılır. SMTP'ye izin veren sunucuda `SMTP_HOST`, `SMTP_USER`, `SMTP_PASSWORD` ve `MAIL_FROM` yeterlidir. İkisinde de `SITE_URL` gerekir.
 - **Hava durumu:** MET Norway verisi CC BY 4.0 lisanslıdır; ticari kullanıma açıktır. Canlıda `CONTACT_EMAIL` girilmelidir.
 
 ---
@@ -209,6 +209,7 @@ kokunu-bul/
 ├── backend/               # FastAPI servisleri, SQLite katmanı, öneri/harita/yorum modülleri
 │   └── tests/             # Faz bazlı otomatik birim ve entegrasyon testleri
 ├── data/                  # Parfüm kataloğu (perfumes.json); reviews_seed.json yalnızca eski örnek yorumları temizlemek içindir
+│   └── ceviriler/         # Dört dilin çeviri metinleri ve nota ansiklopedisi
 ├── frontend/              # Modüler HTML5, parfümeri CSS sistemi ve Vanilla JS
 │   ├── assets/perfumes/   # Optimize edilmiş WebP parfüm görselleri
 │   ├── css/               # tokens, layout, styles, quiz, map, reviews, catalog
@@ -216,6 +217,7 @@ kokunu-bul/
 ├── docs/gorseller/        # README ve kılavuz ekran görüntüleri
 ├── fazlar/                # Faz 01 – Faz 09 uygulama planları
 ├── .env.example           # Örnek ortam değişkenleri
+├── CANLI_AYARLAR.md       # Canlı sitenin Render, Upstash ve Brevo ayarları
 ├── KULLANIM_KILAVUZU.md   # Adım adım kullanım anlatımı
 ├── TODO.md                # Ana görev kontrol listesi
 └── README.md              # Proje vitrini ve kurulum rehberi

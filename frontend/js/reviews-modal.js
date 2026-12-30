@@ -1,10 +1,10 @@
-import { createBuyLinks } from "./buy-links.js?v=40";
-import { logToday } from "./diary-log.js?v=40";
-import { applyImageFallback } from "./image-fallback.js?v=40";
-import { createPairingsSection } from "./pairings-view.js?v=40";
-import { createKnownAs } from "./perfume-info.js?v=40";
-import { openQrRecipeModal } from "./qr-modal.js?v=40";
-import { createReviewsSection } from "./reviews-section.js?v=40";
+import { createBuyLinks } from "./buy-links.js?v=41";
+import { logToday } from "./diary-log.js?v=41";
+import { applyImageFallback } from "./image-fallback.js?v=41";
+import { createPairingsSection } from "./pairings-view.js?v=41";
+import { createKnownAs } from "./perfume-info.js?v=41";
+import { openQrRecipeModal } from "./qr-modal.js?v=41";
+import { createReviewsSection } from "./reviews-section.js?v=41";
 
 let backdropEl = null;
 let modalBodyEl = null;

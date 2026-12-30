@@ -99,7 +99,7 @@ Detay: `fazlar/faz-5-performans-test-ve-yayin.md`
 
 **Genişletme: Testler ve Ölçüm**
 
-- [x] 112 otomatik testin tamamı geçti (29.12.2026, `testler.bat`)
+- [x] 125 otomatik testin tamamı geçti (30.12.2026, `testler.bat`)
 - [x] Kişisel veri içermeyen ziyaret sayaçları ve hata kaydı (`backend/telemetry.py`)
 - [x] `sitemap.xml` ve `robots.txt` (`backend/pages.py`)
 - [x] Tek tıkla başlatma: `baslat.bat`
@@ -177,18 +177,17 @@ Detay: `fazlar/faz-9-ciceksi-tasarim-ve-koku-gecmisi.md`
 - [x] İsteğe bağlı ten rengi sorusu (öneriye etkisi küçüktür, kaydedilmez)
 - [x] Nota ansiklopedisi: 90 nota sayfası (`backend/notes.py`, `data/ceviriler/nota-ansiklopedisi.txt`)
 - [x] İngilizce, Almanca, Arapça ve Rusça (`frontend/js/i18n-boot.js`, metinler `data/ceviriler/`, sözlükleri `python backend/build_i18n.py` üretir)
+- [x] Canlı yayın: https://kokunu-bul.onrender.com
+- [x] Kullanım kılavuzu (`KULLANIM_KILAVUZU.md`)
+- [x] Kalıcı kayıt (`backend/cloud_backup.py`), Brevo ile e-posta (`backend/mailer.py`) ve telefona indirme sayfası (`frontend/indir.html`)
 
 ---
 
 ## Kalan İşler
 
 - [ ] Çevirilerin o dilleri bilen birine okutulması
-
-- [x] Canlı yayın: https://kokunu-bul.onrender.com
-- [x] Kullanım kılavuzu (`KULLANIM_KILAVUZU.md`)
 - [ ] Kalan 123 parfümün gerçek şişe fotoğrafı (yönetici panelinden yüklenebilir)
 - [ ] Nota bilgilerinin marka sayfalarından kontrol edilmesi
 - [ ] Bayburt, Çankırı, Kilis ve Tunceli için ikinci mağaza
-- [x] Kalıcı kayıt (`backend/cloud_backup.py`), Brevo ile e-posta (`backend/mailer.py`) ve telefona indirme sayfası (`frontend/indir.html`)
 - [ ] Render paneline Upstash, Brevo, `SITE_OWNER` ve `CONTACT_EMAIL` bilgilerinin girilmesi (`CANLI_AYARLAR.md`)
 - [ ] Yasal metinlerin bir hukukçuya gösterilmesi

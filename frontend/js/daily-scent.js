@@ -1,10 +1,10 @@
-import { requestDailyScent } from "./api.js?v=40";
-import { TURKISH_LOCATIONS } from "./cities-data.js?v=40";
-import { logToday } from "./diary-log.js?v=40";
-import { getFavorites } from "./favorites.js?v=40";
-import { applyImageFallback } from "./image-fallback.js?v=40";
-import { openReviewsModal } from "./reviews-modal.js?v=40";
-import { getHistoryPayload } from "./scent-history.js?v=40";
+import { requestDailyScent } from "./api.js?v=41";
+import { TURKISH_LOCATIONS } from "./cities-data.js?v=41";
+import { logToday } from "./diary-log.js?v=41";
+import { getFavorites } from "./favorites.js?v=41";
+import { applyImageFallback } from "./image-fallback.js?v=41";
+import { openReviewsModal } from "./reviews-modal.js?v=41";
+import { getHistoryPayload } from "./scent-history.js?v=41";
 
 /** Yalnızca seçilen şehrin adı tarayıcıda tutulur; GPS konumu hiçbir yere yazılmaz. */
 const CITY_KEY = "kokunu_bul_daily_city_v1";

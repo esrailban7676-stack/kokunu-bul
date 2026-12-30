@@ -45,31 +45,7 @@
 
 .btn-secondary:hover { border-color: var(--accent-gold); }
 
-.hero-card {
-  position: relative;
-  background: linear-gradient(155deg, #FFFFFF 0%, var(--bg-warm) 100%);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  padding: 1.5rem;
-  box-shadow: var(--shadow-card);
-}
-
-.hero-card-img {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  border-radius: var(--radius-md);
-}
-
-.hero-card-caption {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: 1rem;
-  gap: 0.75rem;
-}
-
-.step-card, .perfume-card {
+.perfume-card {
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
@@ -78,28 +54,13 @@
   transition: transform var(--transition), box-shadow var(--transition);
 }
 
-.step-card:hover, .perfume-card:hover {
+.perfume-card:hover {
   transform: translateY(-3px);
   box-shadow: var(--shadow-hover);
 }
 
-.step-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: var(--accent-gold-soft);
-  color: var(--accent-gold-dark);
-  font-family: var(--font-serif);
-  font-size: 1.25rem;
-  font-weight: 700;
-  margin-bottom: 1rem;
-}
-
-.step-card h3, .perfume-card h3 { margin: 0 0 0.45rem; font-size: 1.12rem; }
-.step-card p, .perfume-desc { margin: 0; color: var(--text-muted); font-size: 0.92rem; }
+.perfume-card h3 { margin: 0 0 0.45rem; font-size: 1.12rem; }
+.perfume-desc { margin: 0; color: var(--text-muted); font-size: 0.92rem; }
 
 .perfume-img {
   width: 100%;
@@ -209,9 +170,3 @@
 }
 
 .toast.is-visible { opacity: 1; transform: translateY(0); }
-
-.section-cta {
-  display: flex;
-  justify-content: center;
-  margin-top: 2rem;
-}

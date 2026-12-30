@@ -1,4 +1,4 @@
-import { QUIZ_STEPS } from "./quiz-data.js?v=40";
+import { QUIZ_STEPS } from "./quiz-data.js?v=41";
 
 /** Test cevapları adreste sıra numarası olarak taşınır; ad, konum, ten rengi veya koku geçmişi yazılmaz. */
 const STEPS = QUIZ_STEPS.filter((step) => step.options && !step.private);

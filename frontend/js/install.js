@@ -1,4 +1,4 @@
-import { initShell } from "./ui-shell.js?v=40";
+import { initShell } from "./ui-shell.js?v=41";
 
 const button = document.getElementById("installBtn");
 const status = document.getElementById("installStatus");
