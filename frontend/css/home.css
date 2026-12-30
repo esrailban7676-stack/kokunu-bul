@@ -256,10 +256,12 @@ html:not([lang="tr"]) .hm-header-inner { flex-wrap: wrap; }
 [dir="rtl"] .hm-more-panel { right: auto; left: max(1.5rem, calc((100% - 1180px) / 2)); }
 [dir="rtl"] .hm-hero h1, [dir="rtl"] .pg-hero h1, [dir="rtl"] .quiz-question { line-height: 1.25; letter-spacing: 0; }
 [dir="rtl"] .option-card, [dir="rtl"] .qz-result { text-align: right; }
-/* Uzun menülü dillerde dar masaüstü */
-@media (min-width: 1000px) and (max-width: 1099px) {
-  html:not([lang="tr"]) .hm-header-inner { flex-wrap: nowrap; gap: 0.6rem; }
-  html:not([lang="tr"]) .hm-nav { gap: 0.55rem; font-size: 0.8rem; }
-  html:not([lang="tr"]) :is(.hm-lang, .hm-account) { font-size: 0.8rem; }
+/* Dar masaüstü: menü sıkışınca düğme yazısı kesilmesin */
+.hm-account, .hm-lang { flex: none; }
+@media (min-width: 1000px) and (max-width: 1140px) {
+  .hm-header-inner, html:not([lang="tr"]) .hm-header-inner { flex-wrap: nowrap; gap: 0.6rem; }
+  .hm-nav { gap: 0.6rem; font-size: 0.8rem; }
+  .hm-lang { max-width: 6.4rem; }
+  .hm-lang, .hm-account { font-size: 0.8rem; }
 }
 .review-sort-select { min-height: 44px; }

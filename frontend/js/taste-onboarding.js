@@ -1,15 +1,15 @@
-import { fetchPerfumes, requestTasteProfile } from "./api.js?v=35";
-import { pickDistinctImages } from "./home-data.js?v=35";
-import { applyImageFallback } from "./image-fallback.js?v=35";
-import { createKnownAs } from "./perfume-info.js?v=35";
-import { searchPerfumes } from "./perfume-search.js?v=35";
+import { fetchPerfumes, requestTasteProfile } from "./api.js?v=36";
+import { pickDistinctImages } from "./home-data.js?v=36";
+import { applyImageFallback } from "./image-fallback.js?v=36";
+import { createKnownAs } from "./perfume-info.js?v=36";
+import { searchPerfumes } from "./perfume-search.js?v=36";
 import {
   clearScentHistory,
   getHistoryCounts,
   getHistoryPayload,
   getScentHistory,
   setPerfumeReaction,
-} from "./scent-history.js?v=35";
+} from "./scent-history.js?v=36";
 
 const REACTION_CYCLE = ["", "loved", "liked", "disliked"];
 const REACTION_LABELS = {

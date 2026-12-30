@@ -156,6 +156,28 @@ class SecurityTests(unittest.IsolatedAsyncioTestCase):
             source = path.read_text(encoding="utf-8")
             self.assertIsNone(re.search(r"innerHTML|outerHTML|insertAdjacentHTML|document\.write|\beval\(", source), path.name)
 
+    async def test_note_pages_reject_injected_addresses(self) -> None:
+        async with self.client() as client:
+            for bad in ("%3Cscript%3Ealert(1)%3C%2Fscript%3E", "..%2F..%2F.env", "gul'%20OR%201=1--", "gul%00", "a" * 3000):
+                page = await client.get(f"/nota/{bad}")
+                self.assertEqual(page.status_code, 404, bad[:40])
+                self.assertNotIn("alert(1)", page.text)
+            for path in ("/notalar", "/nota/gul"):
+                headers = (await client.get(path)).headers
+                self.assertIn("default-src 'self'", headers["content-security-policy"], path)
+                self.assertEqual(headers["x-frame-options"], "DENY", path)
+            for path in ("/data/ceviriler/arayuz-1.txt", "/i18n/../../.env", "/i18n/%2e%2e/%2e%2e/.env"):
+                self.assertEqual((await client.get(path)).status_code, 404, path)
+
+    async def test_multi_choice_quiz_rejects_abuse(self) -> None:
+        good = {"scent_family": ["gül"], "season": ["yaz"], "occasion": ["gece"], "intensity": "dengeli",
+                "skin_type": "kuru", "budget": ["orta"]}
+        async with self.client() as client:
+            self.assertEqual((await client.post("/api/recommend", json=good)).status_code, 200)
+            for bad in ({"scent_family": ["gül"] * 500}, {"season": [["yaz"]]}, {"occasion": {"a": 1}}, {"budget": None},
+                        {"skin_tone": "<script>"}, {"skin_tone": ["açık"]}, {"scent_family": ["'; DROP TABLE users;--"]}):
+                self.assertEqual((await client.post("/api/recommend", json={**good, **bad})).status_code, 422, str(bad)[:60])
+
     async def test_oversized_bodies_are_rejected(self) -> None:
         async def hidden_size():
             for _ in range(20):

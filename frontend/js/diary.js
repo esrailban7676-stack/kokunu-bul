@@ -1,6 +1,6 @@
-import { deleteDiaryEntry, fetchDiary, updateDiaryEntry } from "./api-member.js?v=35";
-import { t } from "./i18n.js?v=35";
-import { formatDay, make, makeButton, makeConfirmButton } from "./dom.js?v=35";
+import { deleteDiaryEntry, fetchDiary, updateDiaryEntry } from "./api-member.js?v=36";
+import { t } from "./i18n.js?v=36";
+import { formatDay, make, makeButton, makeConfirmButton } from "./dom.js?v=36";
 
 function hoursText(hours) {
   if (hours === null) return "Süre yazılmadı";

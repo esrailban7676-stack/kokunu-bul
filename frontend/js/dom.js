@@ -1,4 +1,4 @@
-import { getLocale } from "./i18n.js?v=35";
+import { getLocale } from "./i18n.js?v=36";
 
 /** Kısa öğe oluşturucu. Metin her zaman textContent ile yazılır, HTML olarak yorumlanmaz. */
 export function make(tag, className = "", text = "", props = {}) {

@@ -1,8 +1,8 @@
-import { t } from "./i18n.js?v=35";
-import { fetchPerfumes } from "./api.js?v=35";
-import { refreshStoredFavorites, renderFavoritesDrawer, updateFavoriteBadges } from "./favorites.js?v=35";
-import { initSession } from "./session.js?v=35";
-import { initTelemetry } from "./telemetry.js?v=35";
+import { t } from "./i18n.js?v=36";
+import { fetchPerfumes } from "./api.js?v=36";
+import { refreshStoredFavorites, renderFavoritesDrawer, updateFavoriteBadges } from "./favorites.js?v=36";
+import { initSession } from "./session.js?v=36";
+import { initTelemetry } from "./telemetry.js?v=36";
 
 let toastTimer = null;
 let offlineBannerEl = null;
