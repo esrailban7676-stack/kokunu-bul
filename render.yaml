@@ -27,10 +27,7 @@ services:
         sync: false
       - key: ADMIN_PASSWORD
         sync: false
-    # E-posta göndermek için panelden eklenebilir: SMTP_HOST, SMTP_USER, SMTP_PASSWORD, MAIL_FROM, SITE_OWNER, CONTACT_EMAIL
-    # Ücretsiz planda veritabanı her yeniden başlatmada silinir. Kalıcı olması için ücretli plana geç,
-    # aşağıdaki diski aç ve DATABASE_URL değerini sqlite:////var/data/kokunu_bul.db yap (dört eğik çizgi).
-    # disk:
-    #   name: kokunu-bul-data
-    #   mountPath: /var/data
-    #   sizeGB: 1
+    # Render panelinde Environment bölümüne eklenecekler (adımlar: CANLI_AYARLAR.md):
+    #   UPSTASH_REDIS_REST_URL, UPSTASH_REDIS_REST_TOKEN  kayıtlar sunucu yenilenince silinmez
+    #   BREVO_API_KEY, MAIL_FROM                          şifre yenileme ve doğrulama e-postaları
+    #   SITE_OWNER, CONTACT_EMAIL                         gizlilik ve iletişim sayfasındaki bilgiler

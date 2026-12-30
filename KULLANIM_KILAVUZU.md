@@ -198,6 +198,8 @@ Ana sayfada aşağı in ya da **Tüm Özellikler → Günün Kokusu**'na bas. Ş
 
 ## 11. Telefona uygulama olarak ekle
 
+En kolayı: telefonunda https://kokunu-bul.onrender.com/indir.html adresini aç ve **Uygulamayı İndir**'e bas.
+
 Kokunu Bul'u uygulama gibi ana ekranına ekleyebilirsin.
 
 - **Android (Chrome):** Sağ üstteki üç nokta → **Ana ekrana ekle**

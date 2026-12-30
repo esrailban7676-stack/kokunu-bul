@@ -21,7 +21,7 @@ except ImportError:
 
 FRONTEND_DIR = Path(__file__).resolve().parent.parent / "frontend"
 TEMPLATE = Path(__file__).resolve().parent / "templates" / "perfume.html"
-PUBLIC_PAGES = ("", "quiz.html", "catalog.html", "gift.html", "stores.html",
+PUBLIC_PAGES = ("", "quiz.html", "catalog.html", "gift.html", "stores.html", "indir.html",
                 "gizlilik.html", "kosullar.html", "iletisim.html")
 TIER_LABELS = {"ekonomik": "Ekonomik", "orta": "Orta", "lüks": "Lüks"}
 GENDER_LABELS = {"kadın": "Kadın", "erkek": "Erkek", "unisex": "Unisex"}

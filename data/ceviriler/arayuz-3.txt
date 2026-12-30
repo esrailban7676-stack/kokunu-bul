@@ -324,3 +324,22 @@ Dip Nota: {0}|Base note: {0}|Basisnote: {0}|القاعدة: {0}|База: {0}
 Kozmetik|Cosmetics|Kosmetik|مستحضرات تجميل|Косметика
 Telefon Et|Call|Anrufen|اتصل|Позвонить
 1 saatten az|Less than 1 hour|Unter 1 Stunde|أقل من ساعة|Меньше часа
+Telefona İndir|Get the app|App laden|حمّل التطبيق|Скачать приложение
+Kokunu Bul'u uygulama gibi telefonuna ekle.|Add Kokunu Bul to your phone like an app.|Füge Kokunu Bul wie eine App hinzu.|أضف Kokunu Bul إلى هاتفك كتطبيق.|Добавь Kokunu Bul на телефон как приложение.
+Telefonuna indir|Get it on your phone|Auf dein Handy laden|حمّله على هاتفك|Скачай на телефон
+Kokunu Bul'u ana ekranına ekle, uygulama gibi tek dokunuşla aç. Ücretsizdir, yer kaplamaz.|Add Kokunu Bul to your home screen and open it with one tap. It's free and takes almost no space.|Füge Kokunu Bul zum Startbildschirm hinzu und öffne es mit einem Tipp. Kostenlos und platzsparend.|أضف Kokunu Bul إلى الشاشة الرئيسية وافتحه بلمسة. مجاني ولا يشغل مساحة تُذكر.|Добавь Kokunu Bul на главный экран и открывай одним касанием. Бесплатно и почти без места.
+Uygulamayı İndir|Install app|App installieren|تثبيت التطبيق|Установить приложение
+Bu sayfayı Chrome'da aç.|Open this page in Chrome.|Öffne diese Seite in Chrome.|افتح هذه الصفحة في Chrome.|Открой эту страницу в Chrome.
+Uygulamayı İndir düğmesine bas ve Yükle'yi seç.|Press Install app and choose Install.|Tippe auf App installieren und wähle Installieren.|اضغط «تثبيت التطبيق» ثم اختر التثبيت.|Нажми «Установить приложение» и подтверди.
+Düğme çalışmazsa sağ üstteki üç noktaya, sonra Ana ekrana ekle'ye bas.|If the button doesn't work, tap the three dots at the top right, then Add to Home screen.|Falls es nicht klappt: oben rechts auf die drei Punkte, dann Zum Startbildschirm hinzufügen.|إن لم يعمل الزر فاضغط النقاط الثلاث أعلى الصفحة ثم «إضافة إلى الشاشة الرئيسية».|Если кнопка не работает, нажми три точки вверху и «Добавить на главный экран».
+iPhone ve iPad|iPhone and iPad|iPhone und iPad|iPhone وiPad|iPhone и iPad
+Bu sayfayı Safari'de aç.|Open this page in Safari.|Öffne diese Seite in Safari.|افتح هذه الصفحة في Safari.|Открой эту страницу в Safari.
+Paylaş düğmesine bas.|Tap the Share button.|Tippe auf Teilen.|اضغط زر المشاركة.|Нажми «Поделиться».
+Ana Ekrana Ekle'yi seç ve Ekle'ye bas.|Choose Add to Home Screen, then tap Add.|Wähle Zum Home-Bildschirm und tippe auf Hinzufügen.|اختر «إضافة إلى الشاشة الرئيسية» ثم «إضافة».|Выбери «На экран „Домой“» и нажми «Добавить».
+Bilgisayardaysan|On a computer?|Am Computer?|هل أنت على حاسوب؟|С компьютера?
+Telefonunun kamerasıyla bu kodu okut, sayfa telefonunda açılsın.|Scan this code with your phone's camera to open the page there.|Scanne den Code mit der Handykamera, um die Seite dort zu öffnen.|امسح الرمز بكاميرا هاتفك لتفتح الصفحة عليه.|Отсканируй код камерой телефона, и страница откроется там.
+Bu sayfayı telefonda açan QR kod|QR code that opens this page on your phone|QR-Code, der diese Seite auf dem Handy öffnet|رمز QR يفتح هذه الصفحة على الهاتف|QR-код, открывающий страницу на телефоне
+Kokunu Bul bu cihazda yüklü. Ana ekranından açabilirsin.|Kokunu Bul is installed. Open it from your home screen.|Kokunu Bul ist installiert. Öffne es vom Startbildschirm.|تم تثبيت Kokunu Bul. افتحه من الشاشة الرئيسية.|Kokunu Bul установлен. Открой его с главного экрана.
+Yükleme iptal edildi. İstediğin zaman yeniden deneyebilirsin.|Installation cancelled. You can try again any time.|Installation abgebrochen. Du kannst es jederzeit erneut versuchen.|أُلغي التثبيت. يمكنك المحاولة في أي وقت.|Установка отменена. Можно попробовать снова.
+iPhone'da yükleme Safari'nin Paylaş menüsünden yapılır. Adımlar aşağıda.|On iPhone you install from Safari's Share menu. See the steps below.|Auf dem iPhone geht es über das Teilen-Menü in Safari. Schritte siehe unten.|على iPhone يتم التثبيت من قائمة المشاركة في Safari. الخطوات أدناه.|На iPhone установка идёт через меню «Поделиться» в Safari. Шаги ниже.
+Tarayıcın yükleme penceresini açmadı. Aşağıdaki adımları izle.|Your browser didn't open the install window. Follow the steps below.|Dein Browser hat kein Installationsfenster geöffnet. Folge den Schritten unten.|لم يفتح متصفحك نافذة التثبيت. اتبع الخطوات أدناه.|Браузер не открыл окно установки. Следуй шагам ниже.

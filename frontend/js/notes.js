@@ -1,5 +1,5 @@
-import { normalizeText } from "./perfume-search.js?v=36";
-import { initShell } from "./ui-shell.js?v=36";
+import { normalizeText } from "./perfume-search.js?v=37";
+import { initShell } from "./ui-shell.js?v=37";
 
 const SEARCH_DEBOUNCE_MS = 300;
 

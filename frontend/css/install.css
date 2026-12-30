@@ -1,0 +1,14 @@
+/* Telefona indirme sayfası */
+.in-hero { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem 2.25rem; }
+.in-hero img { border-radius: 26px; }
+.in-hero > div { flex: 1 1 300px; }
+.in-hero .hm-btn { margin-top: 1.5rem; }
+.in-hero .in-status { min-height: 1.6em; margin: 0.9rem 0 0; font-weight: 600; }
+.in-body { display: grid; gap: 1.1rem; align-items: start; padding-block: 2.5rem 5rem; }
+.in-card { padding: 1.6rem 1.75rem; border: 3px solid #FFFFFF; border-radius: 26px; background: #FFFFFF; }
+.in-card.is-mine { border-color: var(--scent-ink); }
+.in-card h2 { margin: 0 0 0.75rem; font-family: var(--font-serif); font-size: 1.9rem; line-height: 1.1; }
+.in-card ol { display: grid; gap: 0.6rem; margin: 0; padding-inline-start: 1.25rem; font-size: 1.04rem; }
+.in-card p { margin: 0 0 1rem; }
+@media (min-width: 860px) { .in-body { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 859px) { .in-qr { display: none; } }

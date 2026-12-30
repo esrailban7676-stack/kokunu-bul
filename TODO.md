@@ -189,5 +189,6 @@ Detay: `fazlar/faz-9-ciceksi-tasarim-ve-koku-gecmisi.md`
 - [ ] Kalan 123 parfümün gerçek şişe fotoğrafı (yönetici panelinden yüklenebilir)
 - [ ] Nota bilgilerinin marka sayfalarından kontrol edilmesi
 - [ ] Bayburt, Çankırı, Kilis ve Tunceli için ikinci mağaza
-- [ ] Canlı yayında kalıcı disk, e-posta (SMTP), `SITE_OWNER` ve `CONTACT_EMAIL` ayarları
+- [x] Kalıcı kayıt (`backend/cloud_backup.py`), Brevo ile e-posta (`backend/mailer.py`) ve telefona indirme sayfası (`frontend/indir.html`)
+- [ ] Render paneline Upstash, Brevo, `SITE_OWNER` ve `CONTACT_EMAIL` bilgilerinin girilmesi (`CANLI_AYARLAR.md`)
 - [ ] Yasal metinlerin bir hukukçuya gösterilmesi

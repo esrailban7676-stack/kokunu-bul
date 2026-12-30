@@ -21,6 +21,7 @@ try:
     from backend.body_limit import BodyLimitMiddleware
     from backend.cache import CachedStaticFiles
     from backend.catalog_query import recommended_order
+    from backend.cloud_backup import from_env as cloud_backup_from_env
     from backend.contact import router as contact_router
     from backend.daily_routes import router as daily_router
     from backend.database import get_perfume_count, init_db, list_perfumes, perfume_exists
@@ -60,6 +61,7 @@ except ImportError:
     from body_limit import BodyLimitMiddleware
     from cache import CachedStaticFiles
     from catalog_query import recommended_order
+    from cloud_backup import from_env as cloud_backup_from_env
     from contact import router as contact_router
     from daily_routes import router as daily_router
     from database import get_perfume_count, init_db, list_perfumes, perfume_exists
@@ -99,11 +101,19 @@ reviews_post_rate_limiter = InMemoryRateLimiter(max_requests=3, window_seconds=6
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
+    backup = cloud_backup_from_env()
+    if backup:
+        backup.restore()
     init_db()
     seed_perfumes()
     remove_sample_reviews()
     ensure_admin()
+    if backup:
+        backup.start()
+    _app.state.backup = backup
     yield
+    if backup:
+        backup.stop()
 
 
 _PROD_MODE = is_production()
@@ -133,12 +143,13 @@ app.add_middleware(
 
 
 @app.get("/api/health")
-def health_check() -> dict:
+def health_check(request: Request) -> dict:
     """Verify server and database readiness."""
     return {
         "status": "ok",
         "service": "kokunu-bul",
         "perfume_count": get_perfume_count(),
+        "persistent": bool(getattr(getattr(request.app.state, "backup", None), "ready", False)),
     }
 
 

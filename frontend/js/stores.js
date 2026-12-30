@@ -1,8 +1,8 @@
-import { fetchNearbyShops, searchPlace } from "./api.js?v=36";
-import { filterLocations } from "./cities-data.js?v=36";
-import { PROVINCES, nearestProvince, provinceFromLabel } from "./province-shops.js?v=36";
-import { renderProvincePerfumes } from "./province-perfumes.js?v=36";
-import { PerfumeryMap } from "./map.js?v=36";
+import { fetchNearbyShops, searchPlace } from "./api.js?v=37";
+import { filterLocations } from "./cities-data.js?v=37";
+import { PROVINCES, nearestProvince, provinceFromLabel } from "./province-shops.js?v=37";
+import { renderProvincePerfumes } from "./province-perfumes.js?v=37";
+import { PerfumeryMap } from "./map.js?v=37";
 import {
   renderEmptyShopsState,
   renderErrorShopsState,
@@ -10,8 +10,8 @@ import {
   renderShopCards,
   renderShopSkeletons,
   renderUnavailableState,
-} from "./stores-ui.js?v=36";
-import { initShell, showToast } from "./ui-shell.js?v=36";
+} from "./stores-ui.js?v=37";
+import { initShell, showToast } from "./ui-shell.js?v=37";
 
 const el = (id) => document.getElementById(id);
 const findNearbyBtn = el("findNearbyBtn");
