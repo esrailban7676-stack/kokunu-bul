@@ -1,6 +1,7 @@
-import { fetchLatestReviews } from "./api.js?v=32";
-import { formatDay, make } from "./dom.js?v=32";
-import { SKIN_LABELS, renderStarsText } from "./reviews-render.js?v=32";
+import { t } from "./i18n.js?v=35";
+import { fetchLatestReviews } from "./api.js?v=35";
+import { formatDay, make } from "./dom.js?v=35";
+import { SKIN_LABELS, renderStarsText } from "./reviews-render.js?v=35";
 
 function createReviewTile(review) {
   const { perfume } = review;
@@ -15,8 +16,8 @@ function createReviewTile(review) {
   tile.append(
     head,
     stars,
-    make("p", "hr-text", review.comment),
-    make("p", "hr-author", `${review.author_name}, ${SKIN_LABELS[review.skin_type].toLocaleLowerCase("tr")}, ${formatDay(review.created_at)}`)
+    make("p", "hr-text", review.comment, { translate: false, dir: "auto" }),
+    make("p", "hr-author", `${review.author_name}, ${t(SKIN_LABELS[review.skin_type].toLocaleLowerCase("tr"))}, ${formatDay(review.created_at)}`, { translate: false })
   );
   return tile;
 }

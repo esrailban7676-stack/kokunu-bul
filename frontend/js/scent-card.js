@@ -1,6 +1,7 @@
-import { buildShareUrl } from "./quiz-share.js?v=32";
-import { shareLink } from "./share.js?v=32";
-import { track } from "./telemetry.js?v=32";
+import { mirrorForRtl, t } from "./i18n.js?v=35";
+import { buildShareUrl } from "./quiz-share.js?v=35";
+import { shareLink } from "./share.js?v=35";
+import { track } from "./telemetry.js?v=35";
 
 const ARCHETYPE_MAP = {
   gül: {
@@ -41,7 +42,8 @@ const CHOICE_POINTS = 5;
 /** Seçilen koku ailesi ve parfümün karakterleri puanlanır; dört eksenin toplamı %100 eder. */
 export function computeAxes(tags, family) {
   const points = [0, 0, 0, 0];
-  points[AXIS_BY_TAG[family]] += CHOICE_POINTS;
+  const families = [].concat(family);
+  families.forEach((item) => { points[AXIS_BY_TAG[item]] += CHOICE_POINTS / families.length; });
   tags.forEach((tag, order) => {
     if (tag in AXIS_BY_TAG) points[AXIS_BY_TAG[tag]] += TAG_POINTS[order] ?? 1;
   });
@@ -57,17 +59,27 @@ export function computeAxes(tags, family) {
   return AXIS_LABELS.map((label, index) => ({ label, value: values[index] }));
 }
 
+/** Birden fazla cevap seçildiyse önerilen parfüme uyanı öne alır. */
+function mainChoice(value, fits = []) {
+  const values = [].concat(value ?? []);
+  return values.find((item) => fits.includes(item)) || values[0];
+}
+
 export function buildScentIdentity(data) {
   const criteria = data?.criteria || {};
   const primary = data?.primary || {};
-  const family = criteria.scent_family || "gül";
+  const tags = primary.floral_tags || [];
+  const chosen = [].concat(criteria.scent_family || "gül");
+  const family = tags.find((tag) => chosen.includes(tag)) || chosen[0];
+  const occasion = mainChoice(criteria.occasion, primary.occasions);
+  const oneSeason = [].concat(criteria.season ?? []).length === 1 ? mainChoice(criteria.season) : "";
   const group = ARCHETYPE_MAP[family] || ARCHETYPE_MAP.gül;
   const archetype =
-    group[criteria.occasion] || group[criteria.season] || group.default;
+    group[occasion] || group[oneSeason] || group.default;
 
-  const axes = computeAxes(primary.floral_tags || [], family);
+  const axes = computeAxes(tags, chosen);
 
-  const season = SEASON_PHRASES[criteria.season] || "Yılın her günü";
+  const season = SEASON_PHRASES[oneSeason] || "Yılın her günü";
   const summary = `${season} ${criteria.intensity || "dengeli"} bir iz bırakıyorsun. İmza kokun ${primary.brand || ""} ${primary.name || ""}.`;
 
   return { archetype, axes, summary };
@@ -100,6 +112,7 @@ export function exportScentCardPng(identity, data, format = "square") {
   canvas.height = height;
   const ctx = canvas.getContext("2d");
   if (!ctx) return false;
+  mirrorForRtl(ctx, width);
 
   const grad = ctx.createLinearGradient(0, 0, width, height);
   grad.addColorStop(0, "#FAF8F5");
@@ -117,16 +130,16 @@ export function exportScentCardPng(identity, data, format = "square") {
 
   ctx.fillStyle = "#9C7840";
   ctx.font = "600 28px sans-serif";
-  ctx.fillText("KOKUNU BUL • KİŞİSEL KOKU KİMLİĞİ", padX, y);
+  ctx.fillText(t("KOKUNU BUL • KİŞİSEL KOKU KİMLİĞİ"), padX, y);
   y += 72;
 
   ctx.fillStyle = "#1E1E24";
   ctx.font = "700 62px Georgia, serif";
-  y = wrapText(ctx, identity.archetype, padX, y, width - padX * 2, 74) + 20;
+  y = wrapText(ctx, t(identity.archetype), padX, y, width - padX * 2, 74) + 20;
 
   ctx.fillStyle = "#5C5C66";
   ctx.font = "400 30px sans-serif";
-  y = wrapText(ctx, identity.summary, padX, y, width - padX * 2, 42) + 40;
+  y = wrapText(ctx, t(identity.summary), padX, y, width - padX * 2, 42) + 40;
 
   ctx.fillStyle = "#FFFFFF";
   ctx.fillRect(padX, y, width - padX * 2, isStory ? 240 : 190);
@@ -136,26 +149,26 @@ export function exportScentCardPng(identity, data, format = "square") {
 
   ctx.fillStyle = "#9C7840";
   ctx.font = "700 26px sans-serif";
-  ctx.fillText(`İMZA PARFÜMÜN • %${primary.match_score} UYUM`, padX + 36, y + 54);
+  ctx.fillText(t(`İMZA PARFÜMÜN • %${primary.match_score} UYUM`), padX + 36, y + 54);
   ctx.fillStyle = "#1E1E24";
   ctx.font = "700 44px Georgia, serif";
   ctx.fillText(`${primary.brand || ""} ${primary.name || ""}`, padX + 36, y + 112);
   ctx.fillStyle = "#5C5C66";
   ctx.font = "400 26px sans-serif";
-  ctx.fillText(`Kalp Notalar: ${primary.heart_notes || "-"}`, padX + 36, y + 160);
+  ctx.fillText(t(`Kalp Notalar: ${primary.heart_notes || "-"}`), padX + 36, y + 160);
 
   y += (isStory ? 290 : 240);
   ctx.fillStyle = "#1E1E24";
   ctx.font = "700 28px sans-serif";
-  ctx.fillText("KOKU KARAKTERİN", padX, y);
+  ctx.fillText(t("KOKU KARAKTERİN"), padX, y);
   y += 42;
 
   identity.axes.forEach((axis) => {
     ctx.fillStyle = "#1E1E24";
     ctx.font = "600 26px sans-serif";
-    ctx.fillText(`${axis.label}`, padX, y);
+    ctx.fillText(t(`${axis.label}`), padX, y);
     ctx.fillStyle = "#9C7840";
-    ctx.fillText(`%${axis.value}`, width - padX - 70, y);
+    ctx.fillText(t(`%${axis.value}`), width - padX - 70, y);
 
     ctx.fillStyle = "#E7DFD3";
     ctx.fillRect(padX, y + 14, width - padX * 2, 16);
@@ -166,7 +179,7 @@ export function exportScentCardPng(identity, data, format = "square") {
 
   ctx.fillStyle = "#5C5C66";
   ctx.font = "500 24px sans-serif";
-  ctx.fillText("kokunubul • Sana en çok yakışan kokuyu keşfet", padX, height - 88);
+  ctx.fillText(t("kokunubul • Sana en çok yakışan kokuyu keşfet"), padX, height - 88);
 
   const link = document.createElement("a");
   link.download = `kokunu-bul-kimlik-${format}.png`;

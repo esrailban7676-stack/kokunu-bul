@@ -1,0 +1,255 @@
+# tr | en | de | ar | ru   (test, sonuç, öneri cümleleri ve nota ansiklopedisi)
+Hangi koku ailelerini seversin?|Which scent families do you like?|Welche Duftfamilien magst du?|أي العائلات العطرية تحب؟|Какие семейства ароматов тебе нравятся?
+En fazla üç tane seçebilirsin.|You can choose up to three.|Du kannst bis zu drei wählen.|يمكنك اختيار ثلاث كحد أقصى.|Можно выбрать до трёх.
+En fazla {0} seçenek işaretleyebilirsin.|You can select up to {0} options.|Du kannst höchstens {0} Optionen wählen.|يمكنك اختيار {0} خيارات كحد أقصى.|Можно выбрать не больше {0}.
+Zarif, romantik ve kadifemsi çiçeksi notalar|Elegant, romantic and velvety floral notes|Elegante, romantische, samtige Blütennoten|نفحات زهرية أنيقة ورومانسية ومخملية|Изящные, романтичные, бархатные цветочные ноты
+Işıltılı, etkileyici beyaz çiçek dokunuşu|A radiant, striking white floral touch|Strahlende, eindrucksvolle weiße Blüten|لمسة زهور بيضاء مشعة ومؤثرة|Сияющие, выразительные белые цветы
+Dingin, temiz ve doğal aromatik ferahlık|Calm, clean and natural aromatic freshness|Ruhige, saubere, natürliche Frische|انتعاش عطري هادئ ونظيف وطبيعي|Спокойная, чистая, естественная свежесть
+Vanilya / Tatlı|Vanilla / Sweet|Vanille / Süß|فانيليا / حلو|Ваниль / сладкие
+Sıcak, kremsi ve sarıcı gurme notalar|Warm, creamy and cozy gourmand notes|Warme, cremige, umhüllende Gourmandnoten|نفحات حلويات دافئة وكريمية|Тёплые, кремовые, уютные гурманские ноты
+Narenciye / Taze|Citrus / Fresh|Zitrus / Frisch|حمضيات / منعش|Цитрус / свежие
+Bergamot, limon ve canlı Akdeniz enerjisi|Bergamot, lemon and lively Mediterranean energy|Bergamotte, Zitrone und mediterrane Energie|برغموت وليمون وطاقة متوسطية|Бергамот, лимон и энергия Средиземноморья
+Odunsu / Baharatlı|Woody / Spicy|Holzig / Würzig|خشبي / توابل|Древесные / пряные
+Sedir, sandal, vetiver ve sıcak baharatlar|Cedar, sandalwood, vetiver and warm spices|Zeder, Sandelholz, Vetiver und warme Gewürze|أرز وصندل وفيتيفر وتوابل دافئة|Кедр, сандал, ветивер и тёплые пряности
+Parfüm kimin için?|Who is the perfume for?|Für wen ist das Parfum?|لمن العطر؟|Для кого аромат?
+Kadın ve erkek seçiminde unisex kokuları da gösteririz.|For women and men we also show unisex scents.|Bei Damen und Herren zeigen wir auch Unisex-Düfte.|عند اختيار نسائي أو رجالي نعرض أيضًا العطور المشتركة.|Для женщин и мужчин показываем и унисекс.
+Kadın ve unisex parfümler|Women's and unisex perfumes|Damen- und Unisex-Parfums|عطور نسائية ومشتركة|Женские и унисекс
+Erkek ve unisex parfümler|Men's and unisex perfumes|Herren- und Unisex-Parfums|عطور رجالية ومشتركة|Мужские и унисекс
+Yalnızca herkesin kullanabildiği kokular|Only scents anyone can wear|Nur Düfte für alle|عطور تناسب الجميع فقط|Только ароматы для всех
+Bütün parfümler arasından seçelim|Let us choose from all perfumes|Aus allen Parfums wählen|لنختر من بين كل العطور|Выберем из всех ароматов
+Daha önce kullanıp sevdiğin bir parfüm var mı?|Is there a perfume you've worn and loved?|Gibt es ein Parfum, das du geliebt hast?|هل هناك عطر استخدمته وأحببته؟|Есть аромат, который ты носил и любил?
+Adını yaz, listeden seç. Sonuçların onun notalarına göre şekillensin.|Type its name and pick it from the list. Its notes will shape your results.|Gib den Namen ein und wähle ihn aus. Seine Noten prägen dein Ergebnis.|اكتب اسمه واختره من القائمة لتتشكل نتائجك حسب نفحاته.|Введи название и выбери из списка — его ноты повлияют на результат.
+Bu parfümü hangi mevsimlerde kullanacaksın?|In which seasons will you wear it?|In welchen Jahreszeiten trägst du es?|في أي المواسم ستستخدمه؟|В какие сезоны будешь носить?
+Birden fazla seçebilirsin. Hava sıcaklığı parfümün yayılımını doğrudan etkiler.|You can choose more than one. Temperature directly affects how a perfume projects.|Mehrfachauswahl möglich. Die Temperatur beeinflusst die Entfaltung direkt.|يمكنك اختيار أكثر من واحد. تؤثر الحرارة مباشرة في فوحان العطر.|Можно выбрать несколько. Температура прямо влияет на раскрытие аромата.
+Taze çiçekler ve dengeli bahar havası|Fresh flowers and mild spring air|Frische Blüten und milde Frühlingsluft|زهور نضرة وهواء ربيعي معتدل|Свежие цветы и мягкий весенний воздух
+Sıcak günlerde bunaltmayan serin notalar|Cool notes that don't overwhelm on hot days|Kühle Noten, die an heißen Tagen nicht erdrücken|نفحات باردة لا تثقل في الأيام الحارة|Прохладные ноты, не душащие в жару
+Yumuşak odunsu ve sıcak geçiş kokuları|Soft woody and warm transitional scents|Weiche, holzige und warme Übergangsdüfte|عطور انتقالية خشبية ناعمة ودافئة|Мягкие древесные и тёплые ароматы
+Derin, kalıcı ve sıcak tutan yoğun notalar|Deep, lasting, warming rich notes|Tiefe, haltbare, wärmende Noten|نفحات كثيفة عميقة وثابتة ودافئة|Глубокие, стойкие, согревающие ноты
+Yıl boyunca rahatça sıkabileceğin tek bir koku|One scent you can wear comfortably all year|Ein Duft für das ganze Jahr|عطر واحد يناسبك طوال العام|Один аромат на весь год
+Parfümü nerelerde kullanacaksın?|Where will you wear it?|Wo wirst du es tragen?|أين ستستخدم العطر؟|Где будешь носить аромат?
+Birden fazla seçebilirsin. Kullanım ortamına göre koku karakterini dengeliyoruz.|You can choose more than one. We balance the scent's character to the setting.|Mehrfachauswahl möglich. Wir stimmen den Duftcharakter auf den Anlass ab.|يمكنك اختيار أكثر من واحد. نوازن طابع العطر حسب المكان.|Можно выбрать несколько. Мы подбираем характер аромата под обстановку.
+Günlük / Okul|Everyday / School|Alltag / Schule|يومي / مدرسة|Каждый день / учёба
+Her gün rahatça sıkılabilen imza koku|A signature scent easy to wear every day|Ein Signaturduft für jeden Tag|عطر مميز مريح لكل يوم|Лёгкий в носке аромат на каждый день
+Ofis / Resmi|Office / Formal|Büro / Formell|مكتب / رسمي|Офис / официально
+Temiz, profesyonel ve dengeli duruş|Clean, professional and balanced|Sauber, professionell und ausgewogen|حضور نظيف ومهني ومتزن|Чисто, профессионально, сдержанно
+Gece / Davet|Evening / Party|Abend / Feier|سهرة / مناسبة|Вечер / праздник
+Akılda kalan, çekici ve dikkat çekici iz|A memorable, attractive and striking trail|Eine einprägsame, anziehende Spur|أثر جذاب ولافت لا يُنسى|Запоминающийся, притягательный шлейф
+Spor / Ferah|Sport / Fresh|Sport / Frisch|رياضة / منعش|Спорт / свежесть
+Aktif anlar için hafif ve canlandırıcı tazelik|Light, invigorating freshness for active moments|Leichte, belebende Frische für aktive Momente|انتعاش خفيف ومنشط للحظات النشاط|Лёгкая бодрящая свежесть для активных моментов
+Kokun ne kadar yoğun olsun?|How strong should your scent be?|Wie intensiv soll dein Duft sein?|ما قوة العطر التي تريدها؟|Насколько насыщенным должен быть аромат?
+Yakın tene yakınlık mı, güçlü bir iz bırakmak mı?|Close to the skin, or a strong trail?|Hautnah oder mit starker Spur?|قريب من البشرة أم أثر قوي؟|Близко к коже или мощный шлейф?
+Hafif ve Temiz|Light and clean|Leicht und sauber|خفيف ونظيف|Лёгкий и чистый
+Yormayan, taze ve sade ikinci ten hissi|A fresh, simple second-skin feel|Frisch und schlicht wie eine zweite Haut|إحساس بشرة ثانية منعش وبسيط|Свежий и простой, как вторая кожа
+Dengeli ve Zarif|Balanced and elegant|Ausgewogen und elegant|متوازن وأنيق|Сбалансированный и изящный
+Gün boyu hissedilen sofistike orta yoğunluk|Sophisticated medium strength, noticeable all day|Raffinierte mittlere Intensität für den ganzen Tag|كثافة متوسطة راقية تُحس طوال اليوم|Утончённая средняя насыщенность на весь день
+Yoğun ve Kalıcı|Strong and lasting|Intensiv und haltbar|قوي وثابت|Насыщенный и стойкий
+Yüksek yayılımlı, saatlerce süren güçlü etki|High projection, a powerful effect for hours|Starke Sillage, kräftige Wirkung über Stunden|فوحان عالٍ وتأثير قوي لساعات|Сильный шлейф, мощный эффект на часы
+Cilt tipin nasıl?|What's your skin type?|Welchen Hauttyp hast du?|ما نوع بشرتك؟|Какой у тебя тип кожи?
+Cilt yapısı parfümün kalıcılığını belirler; emin değilsen son seçeneği seçebilirsin.|Skin type affects how long perfume lasts; if you're unsure, pick the last option.|Der Hauttyp beeinflusst die Haltbarkeit; im Zweifel nimm die letzte Option.|نوع البشرة يؤثر في ثبات العطر؛ إن لم تكن متأكدًا فاختر الخيار الأخير.|Тип кожи влияет на стойкость; если не уверен, выбери последний вариант.
+Kuru|Dry|Trocken|جافة|Сухая
+Daha yüksek kalıcılıklı ve zengin baz notaları seçilir|We favor longer-lasting scents with rich base notes|Haltbarere Düfte mit reicher Basis|نختار عطورًا أثبت بقاعدة غنية|Выберем более стойкие с богатой базой
+Karma|Combination|Mischhaut|مختلطة|Комбинированная
+Dengeli nota geçişleri sunan parfümler öne çıkar|Perfumes with balanced transitions come first|Düfte mit ausgewogenen Übergängen|تتقدم العطور ذات الانتقالات المتوازنة|Приоритет ароматам с плавными переходами
+Yağlı|Oily|Fettig|دهنية|Жирная
+Kokuyu uzun süre tutan ciltler için ferah denge|A fresh balance for skin that holds scent longer|Frische Balance für Haut, die Duft lange hält|توازن منعش للبشرة التي تحتفظ بالعطر طويلًا|Свежий баланс для кожи, которая долго держит аромат
+Bilmiyorum|I don't know|Weiß nicht|لا أعرف|Не знаю
+Her cilt tipine uyum sağlayan dengeli öneriler|Balanced picks that suit every skin type|Ausgewogene Tipps für jeden Hauttyp|اقتراحات متوازنة لكل أنواع البشرة|Универсальные варианты для любой кожи
+Ten rengin hangisine yakın?|Which is closest to your skin tone?|Welcher Hautton kommt deinem am nächsten?|أي لون أقرب إلى بشرتك؟|Какой тон кожи ближе к твоему?
+Kokunun tende nasıl durduğunu asıl cilt tipin belirler. Bu cevap yalnızca birbirine çok yakın öneriler arasında küçük bir tercih yapar, kaydedilmez ve paylaşılmaz.|How a scent wears depends mainly on your skin type. This answer only nudges the choice between very close matches; it is not stored or shared.|Wie ein Duft wirkt, hängt vor allem vom Hauttyp ab. Diese Antwort gibt nur bei sehr ähnlichen Treffern einen kleinen Ausschlag und wird weder gespeichert noch geteilt.|يتحدد أداء العطر أساسًا بنوع بشرتك. هذه الإجابة ترجّح قليلًا بين اقتراحات متقاربة جدًا، ولا تُحفظ ولا تُشارك.|Звучание аромата зависит прежде всего от типа кожи. Этот ответ лишь слегка влияет на выбор между очень близкими вариантами, не сохраняется и не передаётся.
+Açık Tenli|Fair|Hell|بشرة فاتحة|Светлый
+Pudralı ve taze kokulara küçük bir öncelik|A small preference for powdery and fresh scents|Leichter Vorrang für pudrige und frische Düfte|أولوية بسيطة للعطور البودرية والمنعشة|Небольшой приоритет пудровым и свежим
+Buğday Tenli|Wheatish|Weizenfarben|بشرة قمحية|Пшеничный
+Sıcak amber ve vanilyaya küçük bir öncelik|A small preference for warm amber and vanilla|Leichter Vorrang für warmen Amber und Vanille|أولوية بسيطة للعنبر الدافئ والفانيليا|Небольшой приоритет тёплой амбре и ванили
+Esmer|Tan|Gebräunt|بشرة سمراء|Смуглый
+Baharatlı ve odunsu kokulara küçük bir öncelik|A small preference for spicy and woody scents|Leichter Vorrang für würzige und holzige Düfte|أولوية بسيطة للعطور الحارة والخشبية|Небольшой приоритет пряным и древесным
+Koyu Tenli|Dark|Dunkel|بشرة داكنة|Тёмный
+Meyveli ve odunsu kokulara küçük bir öncelik|A small preference for fruity and woody scents|Leichter Vorrang für fruchtige und holzige Düfte|أولوية بسيطة للعطور الفاكهية والخشبية|Небольшой приоритет фруктовым и древесным
+Belirtmek İstemiyorum|Prefer not to say|Keine Angabe|لا أرغب في التحديد|Не хочу указывать
+Öneriler yalnızca diğer cevaplarına göre hazırlanır|Suggestions use only your other answers|Vorschläge nur nach deinen anderen Antworten|تُعد الاقتراحات حسب إجاباتك الأخرى فقط|Подбор только по остальным ответам
+Birden fazla seçebilirsin. Sana ayrıca her zaman bütçe dostu bir muadil alternatifi de göstereceğiz.|You can choose more than one. We'll also always show you a budget-friendly alternative.|Mehrfachauswahl möglich. Wir zeigen dir immer auch eine günstige Alternative.|يمكنك اختيار أكثر من واحد. وسنعرض لك دائمًا بديلًا اقتصاديًا.|Можно выбрать несколько. Мы всегда покажем и бюджетную альтернативу.
+Tüm segmentlerden en yüksek uyumlu kokular|The best matches from every price range|Die besten Treffer aus allen Preisklassen|الأنسب من كل الفئات|Лучшие совпадения из всех сегментов
+Ekonomik / Muadil Odaklı|Budget / Alternatives|Günstig / Alternativen|اقتصادي / بدائل|Бюджет / аналоги
+Ulaşılabilir fiyatlı yüksek performans|High performance at an accessible price|Viel Leistung zum kleinen Preis|أداء عالٍ بسعر في المتناول|Высокое качество по доступной цене
+Orta Segment|Mid-range|Mittelklasse|فئة متوسطة|Средний сегмент
+Fiyat ve kalite dengesi yüksek seçkiler|A good balance of price and quality|Gutes Preis-Leistungs-Verhältnis|توازن جيد بين السعر والجودة|Хороший баланс цены и качества
+Lüks / Niş|Luxury / Niche|Luxus / Nische|فاخر / نيش|Люкс / ниша
+Seçkin nota bileşenleri ve imza tasarımlar|Fine ingredients and signature creations|Erlesene Zutaten und Signaturkreationen|مكونات راقية وتصاميم مميزة|Изысканные компоненты и авторские композиции
+Parfümün adı|Perfume name|Name des Parfums|اسم العطر|Название аромата
+Örneğin Sauvage, Black Opium|For example Sauvage, Black Opium|Zum Beispiel Sauvage, Black Opium|مثلًا Sauvage أو Black Opium|Например, Sauvage, Black Opium
+Sevdiklerin|Your loved ones|Deine Lieblinge|ما أحببته|Твои любимые
+{0} seçimini kaldır|Remove {0}|{0} entfernen|أزل {0}|Убрать {0}
+Bu parfüm listemizde yok. Sevdiğin bir notasını yaz, örneğin vanilya ya da lavanta.|This perfume isn't on our list. Type a note you like in it, such as vanilla or lavender.|Dieses Parfum fehlt in unserer Liste. Gib eine Note daraus ein, etwa Vanille oder Lavendel.|هذا العطر ليس في قائمتنا. اكتب نفحة تحبها فيه مثل الفانيليا أو اللافندر.|Этого аромата нет в списке. Введи его любимую ноту, например ваниль или лаванду.
+Bilinen benzeri:|Known as similar to:|Bekannt ähnlich zu:|مشابه معروف لـ:|Известен как похожий на:
+Bilinen benzeri: {0}|Known as similar to: {0}|Bekannt ähnlich zu: {0}|مشابه معروف لـ: {0}|Известен как похожий на: {0}
+Ekle|Add|Hinzufügen|إضافة|Добавить
+Yok, geç|None, skip|Keins, weiter|لا يوجد، تخطَّ|Нет, пропустить
+{0} favorilerine eklendi.|{0} was added to your favorites.|{0} ist jetzt in deinen Favoriten.|أُضيف {0} إلى مفضلتك.|{0} добавлен в избранное.
+{0} favorilerinden çıkarıldı.|{0} was removed from your favorites.|{0} wurde aus deinen Favoriten entfernt.|أُزيل {0} من مفضلتك.|{0} удалён из избранного.
+{0} favorilere eklendi.|{0} was added to favorites.|{0} ist jetzt in den Favoriten.|أُضيف {0} إلى المفضلة.|{0} добавлен в избранное.
+{0} favorilerden çıkarıldı.|{0} was removed from favorites.|{0} wurde aus den Favoriten entfernt.|أُزيل {0} من المفضلة.|{0} удалён из избранного.
+Son keşfin: {0} (%{1} uyum)|Your last find: {0} ({1}% match)|Dein letzter Fund: {0} ({1} % Treffer)|آخر اكتشاف لك: {0} (توافق {1}%)|Твоя последняя находка: {0} (совпадение {1}%)
+Son Sonucumu Gör|See my last result|Letztes Ergebnis ansehen|شاهد آخر نتيجة|Показать последний результат
+Öneriler hesaplanırken bir sorun oluştu. Lütfen tekrar dene.|Something went wrong while preparing suggestions. Please try again.|Beim Berechnen ist etwas schiefgelaufen. Bitte versuche es erneut.|حدثت مشكلة أثناء إعداد الاقتراحات. حاول مرة أخرى.|При подборе возникла ошибка. Попробуй ещё раз.
+Seninle paylaşılan sonuç|Result shared with you|Mit dir geteiltes Ergebnis|نتيجة تمت مشاركتها معك|Результат, которым с тобой поделились
+Bir arkadaşın koku kimliğini seninle paylaştı. Seninki hangisi?|A friend shared their scent identity with you. What's yours?|Jemand hat seine Duftidentität mit dir geteilt. Welche ist deine?|شاركك صديق هويته العطرية. ما هويتك؟|Друг поделился своим ароматным портретом. А какой твой?
+Kendi Kokumu Bul|Find my own scent|Meinen eigenen Duft finden|اعثر على عطري أنا|Найти свой аромат
+Orta fiyat|Mid-range|Mittlere Preisklasse|سعر متوسط|Средняя цена
+{0} parfüm görseli|{0} perfume image|Bild des Parfums {0}|صورة عطر {0}|Изображение аромата {0}
+%{0} uyum|{0}% match|{0} % Treffer|توافق {0}%|Совпадение {0}%
+Üst:|Top:|Kopf:|العليا:|Верх:
+Kalp:|Heart:|Herz:|القلب:|Сердце:
+Dip:|Base:|Basis:|القاعدة:|База:
+Kalıcılık|Longevity|Haltbarkeit|الثبات|Стойкость
+Yayılım|Sillage|Sillage|الفوحان|Шлейф
+Kalıcılık: {0}|Longevity: {0}|Haltbarkeit: {0}|الثبات: {0}|Стойкость: {0}
+Yayılım: {0}|Sillage: {0}|Sillage: {0}|الفوحان: {0}|Шлейф: {0}
+Yakınımda Dene|Try near me|In der Nähe testen|جرّبه بالقرب مني|Попробовать рядом
+Yorumları Gör|See reviews|Bewertungen ansehen|شاهد التعليقات|Смотреть отзывы
+Favorilerde|In favorites|In Favoriten|في المفضلة|В избранном
+Favorilerinde|In your favorites|In deinen Favoriten|في مفضلتك|В избранном
+İlk önerimiz|Our first pick|Unsere erste Wahl|اقتراحنا الأول|Наш первый выбор
+Diğer seçeneklerin|Your other options|Deine weiteren Optionen|خياراتك الأخرى|Другие варианты
+Alternatif|Alternative|Alternative|بديل|Альтернатива
+Bütçe dostu|Budget-friendly|Preiswert|اقتصادي|Бюджетный
+Kadife Gül & Gece Zarafeti|Velvet Rose & Night Elegance|Samtrose & Eleganz der Nacht|ورد مخملي وأناقة الليل|Бархатная роза и элегантность ночи
+Zarif Çiçeksi İmza|Elegant Floral Signature|Elegante Blütensignatur|توقيع زهري أنيق|Изящный цветочный почерк
+Büyülü Yasemin & İpek Dokunuş|Enchanted Jasmine & Silk Touch|Zauberjasmin & Seidenhauch|ياسمين ساحر ولمسة حرير|Волшебный жасмин и прикосновение шёлка
+Işıltılı Beyaz Çiçek Ruhu|Radiant White Flower Spirit|Strahlende weiße Blütenseele|روح الزهور البيضاء المشعة|Сияющая душа белых цветов
+Aromatik Denge & Modern Klasik|Aromatic Balance & Modern Classic|Aromatische Balance & moderner Klassiker|توازن عطري وكلاسيكية عصرية|Ароматный баланс и современная классика
+Dingin Lavanta & Doğal Şıklık|Calm Lavender & Natural Chic|Ruhiger Lavendel & natürlicher Schick|لافندر هادئ وأناقة طبيعية|Спокойная лаванда и естественный шик
+Sıcak Amber & Gurme İmza|Warm Amber & Gourmand Signature|Warmer Amber & Gourmand-Signatur|عنبر دافئ وتوقيع حلو|Тёплая амбра и гурманский почерк
+Tatlı Vanilya & Sıcak Cazibe|Sweet Vanilla & Warm Charm|Süße Vanille & warmer Charme|فانيليا حلوة وسحر دافئ|Сладкая ваниль и тёплое обаяние
+Ferah Akdeniz Minimalisti|Fresh Mediterranean Minimalist|Frischer mediterraner Minimalist|بساطة متوسطية منعشة|Свежий средиземноморский минимализм
+Enerjik Narenciye & Gün Işığı|Energetic Citrus & Sunlight|Energie aus Zitrus & Sonnenlicht|حمضيات نشيطة وضوء الشمس|Энергия цитрусов и солнечный свет
+Derin Sedir & Gece Karizması|Deep Cedar & Night Charisma|Tiefe Zeder & Charisma der Nacht|أرز عميق وكاريزما الليل|Глубокий кедр и харизма ночи
+Sofistike Odunsu Karakter|Sophisticated Woody Character|Raffinierter holziger Charakter|طابع خشبي راقٍ|Утончённый древесный характер
+Sıcak ve tatlı|Warm and sweet|Warm und süß|دافئ وحلو|Тёплый и сладкий
+Odunsu ve derin|Woody and deep|Holzig und tief|خشبي وعميق|Древесный и глубокий
+Yılın her günü|Every day of the year|An jedem Tag des Jahres|كل أيام السنة|Каждый день года
+{0} hafif bir iz bırakıyorsun.|{0}, you leave a light trail.|{0} hinterlässt du eine leichte Spur.|{0} تترك أثرًا خفيفًا.|{0} ты оставляешь лёгкий шлейф.
+{0} dengeli bir iz bırakıyorsun.|{0}, you leave a balanced trail.|{0} hinterlässt du eine ausgewogene Spur.|{0} تترك أثرًا متوازنًا.|{0} ты оставляешь сбалансированный шлейф.
+{0} yoğun bir iz bırakıyorsun.|{0}, you leave a strong trail.|{0} hinterlässt du eine intensive Spur.|{0} تترك أثرًا قويًا.|{0} ты оставляешь насыщенный шлейф.
+İmza kokun {0}.|Your signature scent is {0}.|Dein Signaturduft ist {0}.|عطرك المميز هو {0}.|Твой аромат — {0}.
+KOKUNU BUL • KİŞİSEL KOKU KİMLİĞİ|KOKUNU BUL • PERSONAL SCENT IDENTITY|KOKUNU BUL • PERSÖNLICHE DUFTIDENTITÄT|KOKUNU BUL • الهوية العطرية الشخصية|KOKUNU BUL • ЛИЧНЫЙ АРОМАТНЫЙ ПОРТРЕТ
+İMZA PARFÜMÜN • %{0} UYUM|YOUR SIGNATURE PERFUME • {0}% MATCH|DEIN SIGNATURDUFT • {0} % TREFFER|عطرك المميز • توافق {0}%|ТВОЙ АРОМАТ • СОВПАДЕНИЕ {0}%
+Kalp Notalar: {0}|Heart notes: {0}|Herznoten: {0}|نفحات القلب: {0}|Ноты сердца: {0}
+KOKU KARAKTERİN|YOUR SCENT CHARACTER|DEIN DUFTCHARAKTER|طابعك العطري|ТВОЙ АРОМАТНЫЙ ХАРАКТЕР
+kokunubul • Sana en çok yakışan kokuyu keşfet|kokunubul • Discover the scent that suits you best|kokunubul • Entdecke den Duft, der zu dir passt|kokunubul • اكتشف العطر الأنسب لك|kokunubul • Найди аромат, который подходит тебе
+Paylaşılabilir Koku Kimliği Kartı|Shareable scent identity card|Teilbare Duftidentitätskarte|بطاقة هوية عطرية قابلة للمشاركة|Карточка ароматного портрета
+Kare Görsel İndir|Download square image|Quadratisches Bild laden|نزّل صورة مربعة|Скачать квадратную картинку
+Kare Koku Kimliği kartın PNG olarak indirildi.|Your square card was downloaded as PNG.|Deine quadratische Karte wurde als PNG gespeichert.|تم تنزيل بطاقتك المربعة بصيغة PNG.|Квадратная карточка скачана в PNG.
+Hikâye Görseli İndir|Download story image|Story-Bild laden|نزّل صورة للقصة|Скачать картинку для сторис
+Hikaye formatlı Koku Kimliği kartın indirildi.|Your story card was downloaded.|Deine Story-Karte wurde gespeichert.|تم تنزيل بطاقة القصة.|Карточка для сторис скачана.
+Sonucumu Paylaş|Share my result|Ergebnis teilen|شارك نتيجتي|Поделиться результатом
+Kokunu Bul, koku kimliğim|Kokunu Bul, my scent identity|Kokunu Bul, meine Duftidentität|Kokunu Bul، هويتي العطرية|Kokunu Bul, мой ароматный портрет
+Koku kimliğim: {0}. İmza kokum {1}.|My scent identity: {0}. My signature scent: {1}.|Meine Duftidentität: {0}. Mein Signaturduft: {1}.|هويتي العطرية: {0}. عطري المميز: {1}.|Мой ароматный портрет: {0}. Мой аромат: {1}.
+{0} {1} var; aradığın {2} karakter buradan geliyor.|{0}: {1}. This is where the {2} character you wanted comes from.|{0}: {1}. Daher kommt der gesuchte Charakter ({2}).|{0}: {1}؛ ومن هنا يأتي الطابع الذي تبحث عنه ({2}).|{0}: {1}. Отсюда нужный тебе характер ({2}).
+{0} {1} var ama aradığın {2} karakter geri planda.|{0}: {1}, but the {2} character you wanted stays in the background.|{0}: {1}, der gesuchte Charakter ({2}) bleibt aber im Hintergrund.|{0}: {1}، لكن الطابع الذي تبحث عنه ({2}) يبقى في الخلفية.|{0}: {1}, но нужный тебе характер ({2}) остаётся на втором плане.
+{0} etrafında kurulan {1} karakterli bir koku.|A scent of {1} character built around {0}.|Ein Duft rund um {0}, Charakter: {1}.|عطر بطابع ({1}) مبني حول {0}.|Аромат вокруг нот: {0}. Характер: {1}.
+{0} değil ama {1} ile yakın bir çizgide.|Not {0}, but close in style thanks to {1}.|Nicht im Charakter „{0}“, aber dank {1} in ähnlicher Richtung.|ليس ({0}) لكنه قريب منه بفضل {1}.|Не тот характер ({0}), но близко благодаря нотам: {1}.
+Açılışında|Opening|Auftakt|في الافتتاحية|В начале
+Kalbinde|Heart|Herz|في القلب|В сердце
+Dibinde|Base|Basis|في القاعدة|В базе
+beyaz çiçek|white floral|weißblumig|زهور بيضاء|белоцветочный
+tatlı ve sıcak|sweet and warm|süß und warm|حلو ودافئ|сладкий и тёплый
+Seçtiğin bütçenin üzerinde.|Above the budget you chose.|Über deinem gewählten Budget.|أعلى من الميزانية التي اخترتها.|Выше выбранного бюджета.
+En iyi {0} duyulur.|At its best {0}.|Am schönsten {0}.|في أفضل حالاته {0}.|Лучше всего звучит {0}.
+ilkbaharda|in spring|im Frühling|في الربيع|весной
+yazın|in summer|im Sommer|في الصيف|летом
+sonbaharda|in autumn|im Herbst|في الخريف|осенью
+kışın|in winter|im Winter|في الشتاء|зимой
+Yayılımı güçlü, bir iki fıs yeter.|It projects strongly; one or two sprays are enough.|Starke Sillage, ein bis zwei Sprüher reichen.|فوحانه قوي، تكفي رشة أو اثنتان.|Сильный шлейф, хватит одного-двух пшиков.
+İstediğinden daha hafif kalabilir.|It may be lighter than you want.|Könnte leichter sein, als du möchtest.|قد يكون أخف مما تريد.|Может оказаться легче, чем ты хочешь.
+İlk önerine göre daha uygun fiyatlı.|More affordable than your first pick.|Günstiger als deine erste Empfehlung.|أنسب سعرًا من اقتراحك الأول.|Доступнее первого варианта.
+İlk önerine göre daha uygun fiyatlı, onu ayıran nota {0}.|More affordable than your first pick; its distinguishing note is {0}.|Günstiger als deine erste Empfehlung; besondere Note: {0}.|أنسب سعرًا من اقتراحك الأول؛ وما يميزه نفحة {0}.|Доступнее первого варианта; отличительная нота — {0}.
+İlk önerinden daha belirgin bir iz bırakır.|Leaves a more noticeable trail than your first pick.|Hinterlässt eine deutlichere Spur als die erste Empfehlung.|يترك أثرًا أوضح من اقتراحك الأول.|Шлейф заметнее, чем у первого варианта.
+İlk önerinden daha belirgin bir iz bırakır, onu ayıran nota {0}.|Leaves a more noticeable trail than your first pick; its distinguishing note is {0}.|Deutlichere Spur als die erste Empfehlung; besondere Note: {0}.|يترك أثرًا أوضح من اقتراحك الأول؛ وما يميزه نفحة {0}.|Шлейф заметнее, чем у первого варианта; отличительная нота — {0}.
+İlk önerinden daha hafif ve tene yakın.|Lighter and closer to skin than your first pick.|Leichter und hautnäher als die erste Empfehlung.|أخف وأقرب إلى البشرة من اقتراحك الأول.|Легче и ближе к коже, чем первый вариант.
+İlk önerinden daha hafif ve tene yakın, onu ayıran nota {0}.|Lighter and closer to skin than your first pick; its distinguishing note is {0}.|Leichter und hautnäher als die erste Empfehlung; besondere Note: {0}.|أخف وأقرب إلى البشرة من اقتراحك الأول؛ وما يميزه نفحة {0}.|Легче и ближе к коже, чем первый вариант; отличительная нота — {0}.
+İlk önerin kadar kalıcı.|Lasts as long as your first pick.|Hält so lange wie die erste Empfehlung.|ثابت مثل اقتراحك الأول.|Такой же стойкий, как первый вариант.
+İlk önerin kadar kalıcı, onu ayıran nota {0}.|Lasts as long as your first pick; its distinguishing note is {0}.|Hält so lange wie die erste Empfehlung; besondere Note: {0}.|ثابت مثل اقتراحك الأول؛ وما يميزه نفحة {0}.|Такой же стойкий, как первый вариант; отличительная нота — {0}.
+gül|rose|Rose|ورد|роза
+yasemin|jasmine|Jasmin|ياسمين|жасмин
+odunsu|woody|holzig|خشبي|древесный
+baharatlı|spicy|würzig|حار بالتوابل|пряный
+narenciye|citrus|zitrisch|حمضيات|цитрусовый
+meyveli|fruity|fruchtig|فاكهي|фруктовый
+pudralı|powdery|pudrig|بودري|пудровый
+deniz|marine|marin|بحري|морской
+Odunsu|Woody|Holzig|خشبي|Древесный
+Meyveli|Fruity|Fruchtig|فاكهي|Фруктовый
+Pudralı|Powdery|Pudrig|بودري|Пудровый
+günlük|everyday|Alltag|يومي|каждый день
+ofis|office|Büro|مكتب|офис
+gece|evening|Abend|سهرة|вечер
+özel|special occasions|besondere Anlässe|مناسبات خاصة|особые случаи
+spor|sport|Sport|رياضة|спорт
+hafif|light|leicht|خفيف|лёгкий
+dengeli|balanced|ausgewogen|متوازن|сбалансированный
+yoğun|strong|intensiv|قوي|насыщенный
+Çiçekler|Flowers|Blüten|الزهور|Цветы
+Meyveler|Fruits|Früchte|الفواكه|Фрукты
+Ağaç ve yosunlar|Woods and mosses|Hölzer und Moose|الأخشاب والطحالب|Дерево и мхи
+Aromatik otlar|Aromatic herbs|Aromatische Kräuter|الأعشاب العطرية|Ароматные травы
+Çay ve yeşillik|Tea and greens|Tee und Grünes|الشاي والخضرة|Чай и зелень
+Tatlı ve gurme|Sweet and gourmand|Süß und Gourmand|الحلو والحلويات|Сладкие и гурманские
+Amber ve reçineler|Amber and resins|Amber und Harze|العنبر والراتنجات|Амбра и смолы
+Misk ve ten|Musk and skin|Moschus und Haut|المسك والبشرة|Мускус и кожа
+Deri ve tütün|Leather and tobacco|Leder und Tabak|الجلد والتبغ|Кожа и табак
+Her nota nasıl kokar, hangi parfümlerde geçer? Merak ettiğine dokun.|How does each note smell, and which perfumes have it? Tap the one you're curious about.|Wie riecht jede Note, und in welchen Parfums steckt sie? Tippe einfach darauf.|كيف تفوح كل نفحة وفي أي عطور توجد؟ المس ما يثير فضولك.|Как пахнет каждая нота и в каких ароматах она есть? Нажми на любую.
+Örneğin vanilya, misk, sedir|For example vanilla, musk, cedar|Zum Beispiel Vanille, Moschus, Zeder|مثلًا فانيليا، مسك، أرز|Например, ваниль, мускус, кедр
+Nota ara|Search notes|Note suchen|ابحث عن نفحة|Поиск ноты
+Bu adla bir nota bulamadık. Başka bir ad dene.|We couldn't find a note with that name. Try another.|Keine Note mit diesem Namen gefunden. Versuch einen anderen.|لم نجد نفحة بهذا الاسم. جرّب اسمًا آخر.|Такой ноты не нашлось. Попробуй другое название.
+{0} parfüm|Perfumes: {0}|Parfums: {0}|العطور: {0}|Ароматов: {0}
+{0} notası|The {0} note|Die Note {0}|نفحة {0}|Нота «{0}»
+Parfümün neresinde duyulur?|Where in the perfume does it appear?|Wo im Parfum taucht sie auf?|أين تظهر في العطر؟|Где в аромате она слышна?
+Sayılar katalogumuzdaki parfümlere göredir. Bir parfüm notayı birden fazla katmanda taşıyabilir.|Numbers are based on our catalog. A perfume can carry the note in more than one layer.|Zahlen nach unserem Katalog. Ein Parfum kann die Note in mehreren Schichten tragen.|الأرقام حسب كتالوجنا. قد يحمل العطر النفحة في أكثر من طبقة.|Числа по нашему каталогу. Нота может быть сразу в нескольких слоях.
+Bu başlıktaki notalar|Notes under this heading|Noten unter diesem Eintrag|النفحات تحت هذا العنوان|Ноты в этом разделе
+En çok birlikte kullanıldığı notalar|Notes it is most often paired with|Am häufigsten kombinierte Noten|النفحات الأكثر اقترانًا بها|С какими нотами чаще сочетается
+Bu notayı taşıyan parfümler|Perfumes with this note|Parfums mit dieser Note|عطور تحمل هذه النفحة|Ароматы с этой нотой
+Elindekiler arasında {0} en yakın olanlardan.|One of the closest fits you have {0}.|Einer deiner passendsten Düfte {0}.|من أقرب ما لديك {0}.|Один из самых подходящих у тебя {0}.
+{0} karakteri {1} yakışıyor.|Its character ({0}) is right {1}.|Sein Charakter ({0}) eignet sich {1}.|طابعه ({0}) مناسب {1}.|Его характер ({0}) подходит {1}.
+Yağışlı günde güzel duyulan bir karakteri var.|Its character smells lovely on a rainy day.|Sein Charakter kommt an Regentagen schön zur Geltung.|طابعه جميل في الأيام الماطرة.|Его характер хорошо звучит в дождливый день.
+Genel karakteri {0} uygun.|Its overall character is right {0}.|Sein Gesamtcharakter eignet sich {0}.|طابعه العام مناسب {0}.|Общий характер подходит {0}.
+Bugünkü havaya göre yoğun bir koku, az sıkman yeterli.|A rich scent for today's weather; a little is enough.|Für das heutige Wetter ein intensiver Duft; wenig genügt.|عطر كثيف لطقس اليوم؛ يكفي القليل.|Для сегодняшней погоды аромат плотный — хватит капли.
+sıcak havaya|for hot weather|für heißes Wetter|للطقس الحار|для жаркой погоды
+ılık havaya|for mild weather|für mildes Wetter|للطقس المعتدل|для мягкой погоды
+serin havaya|for cool weather|für kühles Wetter|للطقس البارد قليلًا|для прохладной погоды
+soğuk havaya|for cold weather|für kaltes Wetter|للطقس البارد|для холодной погоды
+kış günlerine|for winter days|für Wintertage|لأيام الشتاء|для зимних дней
+ilkbahar günlerine|for spring days|für Frühlingstage|لأيام الربيع|для весенних дней
+yaz günlerine|for summer days|für Sommertage|لأيام الصيف|для летних дней
+sonbahar günlerine|for autumn days|für Herbsttage|لأيام الخريف|для осенних дней
+açık|clear|klar|صافٍ|ясно
+parçalı bulutlu|partly cloudy|teils bewölkt|غائم جزئيًا|переменная облачность
+bulutlu|cloudy|bewölkt|غائم|облачно
+sisli|foggy|neblig|ضبابي|туман
+çiseli|drizzle|Nieselregen|رذاذ|морось
+yağmurlu|rainy|regnerisch|ممطر|дождь
+karlı|snowy|Schnee|مثلج|снег
+sağanak yağışlı|showers|Schauer|زخات مطر|ливни
+gök gürültülü sağanak|thunderstorms|Gewitter|عواصف رعدية|гроза
+Üst üste sıkıldığında {0} karşıtlığı kurar.|Layered together they create a contrast: {0}.|Übereinander entsteht ein Kontrast: {0}.|عند المزج يصنعان تباينًا: {0}.|В наслоении создают контраст: {0}.
+{0} açılışıyla {1} tabanını dengeler.|Its opening ({0}) balances the base ({1}).|Der Auftakt ({0}) gleicht die Basis ({1}) aus.|افتتاحيته ({0}) توازن القاعدة ({1}).|Начало ({0}) уравновешивает базу ({1}).
+Ortak notaları: {0}.|Shared notes: {0}.|Gemeinsame Noten: {0}.|نفحات مشتركة: {0}.|Общие ноты: {0}.
+Ortak karakterleri: {0}.|Shared character: {0}.|Gemeinsamer Charakter: {0}.|طابع مشترك: {0}.|Общий характер: {0}.
+Kalıcılığı ve mevsimi yakın bir seçenek.|An option with similar longevity and season.|Ähnliche Haltbarkeit und Jahreszeit.|خيار قريب في الثبات والموسم.|Близок по стойкости и сезону.
+Benzer Koku|Similar scent|Ähnlicher Duft|عطر مشابه|Похожий аромат
+Üstüne sık|Layer it|Darüber tragen|امزجه|Нанести поверх
+Kuru cilt — Esans uçuculuğunu azaltmak için EDP/Extrait yoğunluğu önerilir; nemlendirici sonrası nabız noktalarına 2–3 fıs idealdir.|Dry skin — EDP/Extrait is recommended so it fades more slowly; 2–3 sprays on pulse points after moisturizer are ideal.|Trockene Haut — EDP/Extrait empfohlen, damit der Duft länger hält; ideal sind 2–3 Sprüher auf die Pulspunkte nach der Pflege.|بشرة جافة — يُنصح بتركيز EDP/Extrait لإبطاء التبخر؛ 2–3 رشات على نقاط النبض بعد الترطيب مثالية.|Сухая кожа — лучше EDP/Extrait, чтобы аромат держался дольше; 2–3 пшика на точки пульса после крема.
+Karma cilt — Dengeli kalıcılık için EDP veya seçili bölgede Extrait uygundur; bilek ve boyun bölgesinde doğal yayılım gösterir.|Combination skin — EDP, or Extrait on selected spots, gives balanced longevity; it projects naturally on wrists and neck.|Mischhaut — EDP oder punktuell Extrait für ausgewogene Haltbarkeit; entfaltet sich natürlich an Handgelenk und Hals.|بشرة مختلطة — EDP أو Extrait في مواضع محددة لثبات متوازن؛ يفوح طبيعيًا على المعصم والرقبة.|Комбинированная кожа — EDP или точечно Extrait для ровной стойкости; естественно раскрывается на запястьях и шее.
+Yağlı cilt — Cilt yağı notaları güçlendirdiği için EDT veya hafif dozajlı EDP tercih edilmelidir; aşırı sıkmadan 1–2 fıs yeterlidir.|Oily skin — skin oils boost the notes, so choose EDT or a light dose of EDP; 1–2 sprays are enough.|Fettige Haut — Hautfett verstärkt die Noten, daher EDT oder wenig EDP; 1–2 Sprüher reichen.|بشرة دهنية — زيوت البشرة تقوّي النفحات، لذا اختر EDT أو قليلًا من EDP؛ تكفي 1–2 رشة.|Жирная кожа — кожный жир усиливает ноты, поэтому EDT или немного EDP; достаточно 1–2 пшиков.
+Hafif yayılım tercihi: Tene yakın, ofis ve günlük ortamlara uyumlu ferah dozaj.|Light projection: a fresh dose close to skin, suited to office and everyday use.|Leichte Sillage: frische, hautnahe Dosis für Büro und Alltag.|فوحان خفيف: جرعة منعشة قريبة من البشرة للمكتب واليوم العادي.|Лёгкий шлейф: свежая доза близко к коже, для офиса и каждого дня.
+Dengeli yayılım tercihi: Gün boyu hissedilen ama çevreyi yormayan klasik imza dozaj.|Balanced projection: a classic dose noticeable all day without tiring others.|Ausgewogene Sillage: klassische Dosis, den ganzen Tag spürbar, ohne zu stören.|فوحان متوازن: جرعة كلاسيكية تُحس طوال اليوم دون إزعاج.|Средний шлейф: классическая доза, заметная весь день, но не навязчивая.
+Yoğun yayılım tercihi: Kalp ve dip notaları öne çıkaran, akşam/özel günlere uygun güçlü esans oranı.|Strong projection: a rich concentration that brings out heart and base notes, for evenings and special days.|Starke Sillage: hohe Konzentration, betont Herz und Basis, für Abende und besondere Tage.|فوحان قوي: تركيز عالٍ يُبرز القلب والقاعدة للأمسيات والمناسبات.|Сильный шлейф: высокая концентрация, раскрывает сердце и базу, для вечера и особых дней.
+{0}: {1} karakterinde.|{0}. Character: {1}.|{0}. Charakter: {1}.|{0}. الطابع: {1}.|{0}. Характер: {1}.
+Tahmini denge: %{0} üst, %{1} kalp, %{2} dip nota.|Estimated balance: {0}% top, {1}% heart, {2}% base notes.|Geschätzte Balance: {0} % Kopf, {1} % Herz, {2} % Basis.|التوازن التقديري: {0}% عليا، {1}% قلب، {2}% قاعدة.|Примерный баланс: {0}% верх, {1}% сердце, {2}% база.
+Önerilen konsantrasyon: {0}.|Recommended concentration: {0}.|Empfohlene Konzentration: {0}.|التركيز المقترح: {0}.|Рекомендуемая концентрация: {0}.
+Cilt tipine göre nabız noktalarına 2–3 fıs uygulanabilir.|Apply 2–3 sprays to pulse points depending on skin type.|Je nach Hauttyp 2–3 Sprüher auf die Pulspunkte.|يمكن وضع 2–3 رشات على نقاط النبض حسب نوع البشرة.|2–3 пшика на точки пульса в зависимости от типа кожи.
+Sevdiğin {0} dokularıyla yüksek uyum yakalıyor.|A strong match with the character you love: {0}.|Passt sehr gut zu dem, was du magst: {0}.|يتوافق كثيرًا مع ما تحبه: {0}.|Отлично совпадает с тем, что ты любишь: {0}.
+Öne çıkan sevdiğin notalar: {0}.|What you like most: {0}.|Das magst du am meisten: {0}.|أكثر ما تحبه: {0}.|Больше всего тебе нравится: {0}.
+Sana ağır gelen {0} notalarından uzak, dengeli bir profil sunuyor.|A balanced profile away from what felt heavy to you: {0}.|Ausgewogenes Profil ohne das, was dir zu schwer war: {0}.|طابع متوازن بعيد عما كان ثقيلًا عليك: {0}.|Сбалансированный профиль без того, что показалось тяжёлым: {0}.
+{0} kalp notalarıyla yeni bir imza alternatifi sunuyor.|A new signature option with these heart notes: {0}.|Neue Signatur-Option mit den Herznoten {0}.|خيار جديد بنفحات القلب: {0}.|Новый вариант с нотами сердца: {0}.
+Koku profilini oluşturmak için daha önce kullandığın en az bir parfümü işaretle.|Mark at least one perfume you've worn to build your scent profile.|Markiere mindestens ein getragenes Parfum für dein Duftprofil.|علّم عطرًا واحدًا على الأقل استخدمته لبناء ملفك العطري.|Отметь хотя бы один аромат, который носил, чтобы создать профиль.
+Uzak durulan notalar filtrelendi: {0}.|Filtered out what you avoid: {0}.|Herausgefiltert, was du meidest: {0}.|استُبعد ما تتجنبه: {0}.|Исключено то, что ты избегаешь: {0}.
+Koku geçmişine göre dengeli yeni keşifler hazırlandı.|Balanced new finds based on your scent history.|Ausgewogene neue Funde nach deinem Duftverlauf.|أُعدت اكتشافات جديدة متوازنة حسب سجل عطورك.|Подобраны новые находки по твоей истории.

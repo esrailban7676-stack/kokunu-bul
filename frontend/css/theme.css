@@ -44,7 +44,7 @@ body.home { display: flex; flex-direction: column; min-height: 100vh; min-height
 .pg-hero .search-wrap { max-width: 640px; margin-top: 1.75rem; }
 .pg-hero .catalog-search-input { min-height: 60px; padding-inline: 1.5rem 3.5rem; border: 3px solid var(--scent-ink); border-radius: 999px; font-size: 1.05rem; }
 .pg-hero .catalog-search-input:focus { outline: 3px solid #FFFFFF; outline-offset: 2px; }
-.pg-hero .search-clear-btn { right: 0.8rem; width: 40px; height: 40px; }
+.pg-hero .search-clear-btn { inset-inline-end: 0.8rem; width: 40px; height: 40px; }
 .ct-filters { margin-bottom: 1.5rem; padding: 0 1.5rem; border-radius: 28px; background: #FFFFFF; }
 .ct-filters summary { padding-block: 1.1rem; font-size: 1.06rem; font-weight: 700; cursor: pointer; }
 .ct-filter-count { display: inline-block; min-width: 1.6rem; margin-left: 0.4rem; padding: 0.05rem 0.45rem; border-radius: 999px; background: var(--scent-ink); color: #FFFFFF; font-size: 0.82rem; text-align: center; }

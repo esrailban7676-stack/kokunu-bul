@@ -4,17 +4,18 @@ from html import escape
 import json
 from pathlib import Path
 from typing import Any, Dict, List, Optional
-from urllib.parse import quote
 
 from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import HTMLResponse, RedirectResponse, Response
 
 try:
     from backend.database import list_perfumes
+    from backend.notes import note_paths, note_url
     from backend.pairings import get_perfume_pairings
     from backend.verification import get_site_url
 except ImportError:
     from database import list_perfumes
+    from notes import note_paths, note_url
     from pairings import get_perfume_pairings
     from verification import get_site_url
 
@@ -47,7 +48,7 @@ def _find(perfume_id: int, catalog: Optional[List[Dict[str, Any]]] = None) -> Di
 
 def _chips(notes: str) -> str:
     items = [part.strip() for part in notes.split(",") if part.strip()]
-    return "".join(f'<li><a href="/catalog.html?q={quote(note)}">{escape(note)}</a></li>' for note in items)
+    return "".join(f'<li><a href="{note_url(note)}">{escape(note)}</a></li>' for note in items)
 
 
 def _meter(label: str, score: int) -> str:
@@ -131,7 +132,7 @@ def robots(request: Request) -> Response:
 @router.get("/sitemap.xml")
 def sitemap(request: Request) -> Response:
     base = _base_url(request)
-    paths = [f"/{page}" for page in PUBLIC_PAGES] + [item["page_url"] for item in list_perfumes()]
+    paths = [f"/{page}" for page in PUBLIC_PAGES] + note_paths() + [item["page_url"] for item in list_perfumes()]
     urls = "".join(f"<url><loc>{escape(base + path)}</loc></url>" for path in paths)
     xml = f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>'
     return Response(xml, media_type="application/xml", headers=HTML_HEADERS)

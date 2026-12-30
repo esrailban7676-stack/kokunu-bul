@@ -1,3 +1,5 @@
+import { toTurkish } from "./i18n.js?v=35";
+
 const DEFAULT_TIMEOUT_MS = 8000;
 const SEARCH_TIMEOUT_MS = 25000;
 
@@ -82,7 +84,7 @@ export function fetchPerfumes(options = 6) {
     } = options;
     if (limit) params.set("limit", String(limit));
     if (offset) params.set("offset", String(offset));
-    if (q && q.trim()) params.set("q", q.trim().slice(0, 80));
+    if (q && q.trim()) params.set("q", toTurkish(q.trim()).slice(0, 80));
     if (season) params.set("season", season);
     if (note) params.set("note", note);
     if (genderStyle) params.set("gender_style", genderStyle);

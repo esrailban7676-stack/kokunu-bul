@@ -1,4 +1,5 @@
-import { buildRecipeUrl, createQrSvgElement } from "./qr.js?v=32";
+import { mirrorForRtl, t } from "./i18n.js?v=35";
+import { buildRecipeUrl, createQrSvgElement } from "./qr.js?v=35";
 
 let qrBackdropEl = null;
 let qrBodyEl = null;
@@ -82,6 +83,7 @@ async function downloadRecipePng(perfume, svgEl, prefs, onNotify) {
   canvas.width = 760;
   canvas.height = 920;
   const ctx = canvas.getContext("2d");
+  mirrorForRtl(ctx, canvas.width);
 
   ctx.fillStyle = "#FAF8F5";
   ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -91,7 +93,7 @@ async function downloadRecipePng(perfume, svgEl, prefs, onNotify) {
 
   ctx.fillStyle = "#C59D5F";
   ctx.font = "bold 20px Georgia, serif";
-  ctx.fillText("KOKUNU BUL • PARFÜMCÜ REÇETESİ", 48, 68);
+  ctx.fillText(t("KOKUNU BUL • PARFÜMCÜ REÇETESİ"), 48, 68);
 
   ctx.fillStyle = "#1E1E24";
   ctx.font = "bold 34px Georgia, serif";
@@ -100,7 +102,7 @@ async function downloadRecipePng(perfume, svgEl, prefs, onNotify) {
   const conc = perfume.concentration || "EDP";
   ctx.fillStyle = "#5F5F6E";
   ctx.font = "18px sans-serif";
-  ctx.fillText(`Yoğunluk türü: ${conc}, tahmini kalıcılık ${perfume.longevity_score}/5`, 48, 148);
+  ctx.fillText(t(`Yoğunluk türü: ${conc}, tahmini kalıcılık ${perfume.longevity_score}/5`), 48, 148);
 
   const svgData = new XMLSerializer().serializeToString(svgEl);
   const svgBlob = new Blob([svgData], { type: "image/svg+xml;charset=utf-8" });
@@ -126,7 +128,7 @@ async function downloadRecipePng(perfume, svgEl, prefs, onNotify) {
 
   ctx.fillStyle = "#1E1E24";
   ctx.font = "bold 20px sans-serif";
-  ctx.fillText("Tahmini nota dengesi", 48, 565);
+  ctx.fillText(t("Tahmini nota dengesi"), 48, 565);
 
   const lines = [
     `Üst (%${topPct}): ${perfume.top_notes}`,
@@ -135,18 +137,18 @@ async function downloadRecipePng(perfume, svgEl, prefs, onNotify) {
   ];
   ctx.font = "17px sans-serif";
   lines.forEach((line, idx) => {
-    ctx.fillText(line.slice(0, 68), 48, 605 + idx * 34);
+    ctx.fillText(t(line).slice(0, 68), 48, 605 + idx * 34);
   });
 
   if (prefs?.skin) {
     ctx.fillStyle = "#8B6930";
     ctx.font = "bold 17px sans-serif";
-    ctx.fillText(`Cilt Tercihi: ${prefs.skin}`, 48, 735);
+    ctx.fillText(t(`Cilt Tercihi: ${prefs.skin}`), 48, 735);
   }
 
   ctx.fillStyle = "#5F5F6E";
   ctx.font = "15px sans-serif";
-  ctx.fillText("Bu kokuyu veya benzerini bulmak için QR kodu okut.", 48, 865);
+  ctx.fillText(t("Bu kokuyu veya benzerini bulmak için QR kodu okut."), 48, 865);
 
   const link = document.createElement("a");
   link.download = `kokunu-bul-recete-${perfume.id}.png`;

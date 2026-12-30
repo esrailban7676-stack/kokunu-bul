@@ -1,5 +1,5 @@
-import { submitPerfumeReview } from "./api.js?v=32";
-import { getUser } from "./session.js?v=32";
+import { submitPerfumeReview } from "./api.js?v=35";
+import { getUser } from "./session.js?v=35";
 
 const RATING_LABELS = { 1: "Zayıf", 2: "Orta Altı", 3: "Dengeli", 4: "Çok İyi", 5: "Mükemmel" };
 

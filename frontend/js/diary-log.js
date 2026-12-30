@@ -1,5 +1,5 @@
-import { addDiaryEntry } from "./api-member.js?v=32";
-import { getUser } from "./session.js?v=32";
+import { addDiaryEntry } from "./api-member.js?v=35";
+import { getUser } from "./session.js?v=35";
 
 /** "Bugün bunu sıktım": parfümü bugünün günlüğüne ekler. */
 export async function logToday(perfume, onNotify = () => {}) {

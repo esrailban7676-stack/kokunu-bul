@@ -1,0 +1,247 @@
+# tr | en | de | ar | ru
+Yasemin|Jasmine|Jasmin|ياسمين|Жасмин
+Vanilya|Vanilla|Vanille|فانيليا|Ваниль
+Sedir|Cedar|Zeder|أرز|Кедр
+Misk|Musk|Moschus|مسك|Мускус
+Bergamot|Bergamot|Bergamotte|برغموت|Бергамот
+Paçuli|Patchouli|Patschuli|باتشولي|Пачули
+Amber|Amber|Amber|عنبر|Амбра
+Vetiver|Vetiver|Vetiver|فيتيفر|Ветивер
+Sandal Ağacı|Sandalwood|Sandelholz|خشب الصندل|Сандал
+Lavanta|Lavender|Lavendel|لافندر|Лаванда
+Gül|Rose|Rose|ورد|Роза
+Portakal Çiçeği|Orange blossom|Orangenblüte|زهر البرتقال|Цветок апельсина
+Limon|Lemon|Zitrone|ليمون|Лимон
+İris|Iris|Iris|سوسن|Ирис
+Greyfurt|Grapefruit|Grapefruit|غريب فروت|Грейпфрут
+Tonka Fasulyesi|Tonka bean|Tonkabohne|حبة التونكا|Бобы тонка
+Mandalina|Mandarin|Mandarine|يوسفي|Мандарин
+Meşe Yosunu|Oakmoss|Eichenmoos|طحلب البلوط|Дубовый мох
+Pembe Biber|Pink pepper|Rosa Pfeffer|فلفل وردي|Розовый перец
+Sardunya|Geranium|Geranie|إبرة الراعي|Герань
+Kakule|Cardamom|Kardamom|هيل|Кардамон
+Adaçayı|Sage|Salbei|مريمية|Шалфей
+Armut|Pear|Birne|كمثرى|Груша
+Menekşe|Violet|Veilchen|بنفسج|Фиалка
+Beyaz Misk|White musk|Weißer Moschus|مسك أبيض|Белый мускус
+Nane|Mint|Minze|نعناع|Мята
+Deri|Leather|Leder|جلد|Кожа
+Siyah Frenk Üzümü|Blackcurrant|Schwarze Johannisbeere|كشمش أسود|Чёрная смородина
+Tarçın|Cinnamon|Zimt|قرفة|Корица
+Karabiber|Black pepper|Schwarzer Pfeffer|فلفل أسود|Чёрный перец
+Sümbülteber|Tuberose|Tuberose|مسك الروم|Тубероза
+Bal|Honey|Honig|عسل|Мёд
+Kaşmir Ağacı|Cashmere wood|Kaschmirholz|خشب الكشمير|Кашемировое дерево
+Neroli|Neroli|Neroli|نيرولي|Нероли
+Ananas|Pineapple|Ananas|أناناس|Ананас
+Ambergris|Ambergris|Ambra|عنبر رمادي|Серая амбра
+Şakayık|Peony|Pfingstrose|فاوانيا|Пион
+Portakal|Orange|Orange|برتقال|Апельсин
+Safran|Saffron|Safran|زعفران|Шафран
+Muskat|Nutmeg|Muskatnuss|جوزة الطيب|Мускатный орех
+Tütün|Tobacco|Tabak|تبغ|Табак
+Benzoin|Benzoin|Benzoe|بنزوين|Бензоин
+Kahve|Coffee|Kaffee|قهوة|Кофе
+Ahududu|Raspberry|Himbeere|توت العليق|Малина
+Zencefil|Ginger|Ingwer|زنجبيل|Имбирь
+Odunsu Notalar|Woody notes|Holzige Noten|نفحات خشبية|Древесные ноты
+İnci Çiçeği|Lily of the valley|Maiglöckchen|زنبق الوادي|Ландыш
+Biberiye|Rosemary|Rosmarin|إكليل الجبل|Розмарин
+Karamel|Caramel|Karamell|كراميل|Карамель
+Ambroxan|Ambroxan|Ambroxan|أمبروكسان|Амброксан
+Zambak|Lily|Lilie|زنبق|Лилия
+Guaiac Ağacı|Guaiac wood|Guajakholz|خشب الغاياك|Гваяковое дерево
+Elma|Apple|Apfel|تفاح|Яблоко
+Deniz Notaları|Sea notes|Meeresnoten|نفحات بحرية|Морские ноты
+Labdanum|Labdanum|Labdanum|لابدانوم|Лабданум
+Oud|Oud|Oud|عود|Уд
+Tütsü|Incense|Weihrauch|بخور|Благовония
+Gardenya|Gardenia|Gardenie|غاردينيا|Гардения
+Yeşil Elma|Green apple|Grüner Apfel|تفاح أخضر|Зелёное яблоко
+Liçi|Lychee|Litschi|ليتشي|Личи
+Frezya|Freesia|Freesie|فريزيا|Фрезия
+Manolya|Magnolia|Magnolie|ماغنوليا|Магнолия
+Pralin|Praline|Praline|برالين|Пралине
+Nilüfer|Water lily|Seerose|زنبق الماء|Водяная лилия
+Karanfil|Clove|Nelke|قرنفل|Гвоздика
+Buhur|Frankincense|Olibanum|لبان|Ладан
+Süet|Suede|Wildleder|سويد|Замша
+Ylang Ylang|Ylang-ylang|Ylang-Ylang|يلانغ يلانغ|Иланг-иланг
+Sümbül|Hyacinth|Hyazinthe|ياقوتية|Гиацинт
+Erik|Plum|Pflaume|برقوق|Слива
+Ambret|Ambrette|Ambrette|أمبريت|Амбретта
+Ardıç|Juniper|Wacholder|عرعر|Можжевельник
+Acı Badem|Bitter almond|Bittermandel|لوز مر|Горький миндаль
+Karaman Kimyonu|Caraway|Kümmel|كراوية|Тмин
+Badem|Almond|Mandel|لوز|Миндаль
+İncir|Fig|Feige|تين|Инжир
+Türk Gülü|Turkish rose|Türkische Rose|ورد تركي|Турецкая роза
+Fesleğen|Basil|Basilikum|ريحان|Базилик
+Defne Yaprağı|Bay leaf|Lorbeerblatt|ورق الغار|Лавровый лист
+Kavun|Melon|Melone|شمام|Дыня
+Çilek|Strawberry|Erdbeere|فراولة|Клубника
+Şeftali|Peach|Pfirsich|خوخ|Персик
+Kırmızı Meyveler|Red berries|Rote Beeren|فواكه حمراء|Красные ягоды
+Menekşe Yaprağı|Violet leaf|Veilchenblatt|ورق البنفسج|Лист фиалки
+Yeşil Mandalina|Green mandarin|Grüne Mandarine|يوسفي أخضر|Зелёный мандарин
+Kişniş|Coriander|Koriander|كزبرة|Кориандр
+Amber Ağacı|Amberwood|Amberholz|خشب العنبر|Амбровое дерево
+Kestane|Chestnut|Kastanie|كستناء|Каштан
+Rom|Rum|Rum|روم|Ром
+Biber|Pepper|Pfeffer|فلفل|Перец
+Elemi|Elemi|Elemi|إيليمي|Элеми
+Yasemin Sambac|Sambac jasmine|Sambac-Jasmin|ياسمين سامباك|Жасмин самбак
+Yuzu|Yuzu|Yuzu|يوزو|Юдзу
+Yeşil Çay|Green tea|Grüner Tee|شاي أخضر|Зелёный чай
+Kakao|Cocoa|Kakao|كاكاو|Какао
+Hindistan Cevizi|Coconut|Kokosnuss|جوز الهند|Кокос
+İncir Ağacı|Fig tree|Feigenbaum|شجرة التين|Инжирное дерево
+Mimoza|Mimosa|Mimose|ميموزا|Мимоза
+Vişne|Sour cherry|Sauerkirsche|كرز حامض|Вишня
+Peru Balsamı|Peru balsam|Perubalsam|بلسم بيرو|Перуанский бальзам
+Pamuk Şeker|Cotton candy|Zuckerwatte|غزل البنات|Сахарная вата
+Kekik|Thyme|Thymian|زعتر|Тимьян
+Leylak|Lilac|Flieder|ليلك|Сирень
+Siyah Çay|Black tea|Schwarzer Tee|شاي أسود|Чёрный чай
+Kiraz|Cherry|Kirsche|كرز|Черешня
+Aldehitler|Aldehydes|Aldehyde|ألدهيدات|Альдегиды
+Ayva|Quince|Quitte|سفرجل|Айва
+Heliotrop|Heliotrope|Heliotrop|هيليوتروب|Гелиотроп
+Sicilya Limonu|Sicilian lemon|Sizilianische Zitrone|ليمون صقلي|Сицилийский лимон
+Bambu|Bamboo|Bambus|خيزران|Бамбук
+Kayısı|Apricot|Aprikose|مشمش|Абрикос
+Orkide|Orchid|Orchidee|أوركيد|Орхидея
+Böğürtlen|Blackberry|Brombeere|توت أسود|Ежевика
+Kehribar|Fossil amber|Bernstein|كهرمان|Янтарь
+Zencefil Çiçeği|Ginger flower|Ingwerblüte|زهر الزنجبيل|Цветок имбиря
+Gül Ağacı|Rosewood|Rosenholz|خشب الورد|Розовое дерево
+Kan Portakalı|Blood orange|Blutorange|برتقال دموي|Красный апельсин
+Acı Portakal|Bitter orange|Bitterorange|نارنج|Горький апельсин
+Huş Ağacı|Birch|Birke|بتولا|Берёза
+Baharatlar|Spices|Gewürze|توابل|Пряности
+Kaşmir|Cashmere|Kaschmir|كشمير|Кашемир
+Ambroksan|Ambroxan|Ambroxan|أمبروكسان|Амброксан
+Tonka|Tonka|Tonka|تونكا|Тонка
+Vanilya Absolüt|Vanilla absolute|Vanille-Absolue|فانيليا مطلقة|Абсолют ванили
+Gayak Ağacı|Guaiac wood|Guajakholz|خشب الغاياك|Гваяковое дерево
+Jakaranda|Jacaranda|Jacaranda|جاكاراندا|Жакаранда
+Galbanum|Galbanum|Galbanum|قنة|Гальбанум
+Nar|Pomegranate|Granatapfel|رمان|Гранат
+Akaju|Mahogany|Mahagoni|ماهوغني|Красное дерево
+Yenibahar|Allspice|Piment|فلفل إفرنجي|Душистый перец
+İncir Yaprağı|Fig leaf|Feigenblatt|ورق التين|Лист инжира
+Papirüs|Papyrus|Papyrus|بردي|Папирус
+Beyaz Leylak|White lilac|Weißer Flieder|ليلك أبيض|Белая сирень
+Likör|Liqueur|Likör|ليكور|Ликёр
+Antep Fıstığı|Pistachio|Pistazie|فستق حلبي|Фисташка
+Dondurma|Ice cream|Eiscreme|آيس كريم|Мороженое
+Krem Şanti|Whipped cream|Schlagsahne|كريمة مخفوقة|Взбитые сливки
+Kimyon|Cumin|Kreuzkümmel|كمون|Кумин
+Beyaz Çay|White tea|Weißer Tee|شاي أبيض|Белый чай
+Artemisya|Artemisia|Artemisia|شيح|Артемизия
+Ambret Tohumu|Ambrette seed|Ambrettesamen|بذور الأمبريت|Семена амбретты
+Deniz Tuzu|Sea salt|Meersalz|ملح البحر|Морская соль
+Katran|Tar|Teer|قطران|Дёготь
+Rangoon Hanımeli|Rangoon creeper|Rangunschlinger|ياسمين رانغون|Квисквалис
+Misket Limonu|Lime|Limette|لايم|Лайм
+Saman|Hay|Heu|قش|Сено
+Siyah Gül|Black rose|Schwarze Rose|ورد أسود|Чёрная роза
+Yer Mantarı|Truffle|Trüffel|كمأة|Трюфель
+Datura|Datura|Stechapfel|داتورة|Дурман
+Esmer Şeker|Brown sugar|Brauner Zucker|سكر بني|Коричневый сахар
+Kayısı Çiçeği|Apricot blossom|Aprikosenblüte|زهر المشمش|Цветок абрикоса
+Çan Çiçeği|Bellflower|Glockenblume|زهرة الجرس|Колокольчик
+Beyaz Gül|White rose|Weiße Rose|ورد أبيض|Белая роза
+Beyaz Amber|White amber|Weißer Amber|عنبر أبيض|Белая амбра
+Çikolata|Chocolate|Schokolade|شوكولاتة|Шоколад
+Çay|Tea|Tee|شاي|Чай
+Yaban Çileği|Wild strawberry|Walderdbeere|فراولة برية|Земляника
+Beyaz Odun|White woods|Weiße Hölzer|أخشاب بيضاء|Белое дерево
+Ravent|Rhubarb|Rhabarber|راوند|Ревень
+Nergis|Narcissus|Narzisse|نرجس|Нарцисс
+Badem Sütü|Almond milk|Mandelmilch|حليب اللوز|Миндальное молоко
+Yeşil Mango|Green mango|Grüne Mango|مانجو خضراء|Зелёное манго
+Domates Yaprağı|Tomato leaf|Tomatenblatt|ورق الطماطم|Лист томата
+Lotus|Lotus|Lotus|لوتس|Лотос
+Çınar Ağacı|Plane tree|Platane|خشب الدلب|Платан
+Tiare Çiçeği|Tiare flower|Tiaré-Blüte|زهرة التياري|Цветок тиаре
+Tuzlu Vanilya|Salted vanilla|Gesalzene Vanille|فانيليا مملحة|Солёная ваниль
+Kivi|Kiwi|Kiwi|كيوي|Киви
+Beyaz Çikolata|White chocolate|Weiße Schokolade|شوكولاتة بيضاء|Белый шоколад
+Kapkek|Cupcake|Cupcake|كب كيك|Капкейк
+Tropikal Meyveler|Tropical fruits|Tropische Früchte|فواكه استوائية|Тропические фрукты
+Gurme Notalar|Gourmand notes|Gourmandnoten|نفحات حلويات|Гурманские ноты
+Köknar Reçinesi|Fir balsam|Tannenbalsam|راتنج التنوب|Пихтовая смола
+Ağaç Hatmi|Hibiscus|Hibiskus|كركديه|Гибискус
+Açık Odunsu Notalar|Blond woods|Helle Hölzer|أخشاب فاتحة|Светлое дерево
+Çam İğnesi|Pine needle|Kiefernnadel|إبر الصنوبر|Сосновая хвоя
+Sapodilla|Sapodilla|Sapodilla|سبوتة|Саподилла
+Siklamen|Cyclamen|Alpenveilchen|بخور مريم|Цикламен
+Siyah Amber|Black amber|Schwarzer Amber|عنبر أسود|Чёрная амбра
+Java Vetiveri|Java vetiver|Java-Vetiver|فيتيفر جاوي|Яванский ветивер
+Tütün Yaprağı|Tobacco leaf|Tabakblatt|ورق التبغ|Табачный лист
+Storaks|Styrax|Styrax|ميعة|Стиракс
+Mersin|Myrtle|Myrte|آس|Мирт
+Servi|Cypress|Zypresse|سرو|Кипарис
+Hurma|Date|Dattel|تمر|Финик
+Mür|Myrrh|Myrrhe|مر|Мирра
+Yeşil Yapraklar|Green leaves|Grüne Blätter|أوراق خضراء|Зелёные листья
+Anason|Anise|Anis|يانسون|Анис
+Kapuçino|Cappuccino|Cappuccino|كابتشينو|Капучино
+Sulu Notalar|Watery notes|Wässrige Noten|نفحات مائية|Водные ноты
+Akigala Ağacı|Akigalawood|Akigalaholz|خشب الأكيغالا|Акигалавуд
+Calabria Bergamotu|Calabrian bergamot|Kalabrische Bergamotte|برغموت كالابريا|Калабрийский бергамот
+Sichuan Biberi|Sichuan pepper|Szechuanpfeffer|فلفل سيشوان|Сычуаньский перец
+Frenk Üzümü|Currant|Johannisbeere|كشمش|Смородина
+Kan Mandalinası|Blood mandarin|Blutmandarine|يوسفي دموي|Красный мандарин
+Çakmak Taşı|Flint|Feuerstein|حجر الصوان|Кремень
+Kırmızı Biber|Red pepper|Roter Pfeffer|فلفل أحمر|Красный перец
+Yıldız Anason|Star anise|Sternanis|يانسون نجمي|Бадьян
+Zeytin Çiçeği|Olive blossom|Olivenblüte|زهر الزيتون|Цветок оливы
+Ambrette|Ambrette|Ambrette|أمبريت|Амбретта
+Sedir Yaprağı|Cedar leaf|Zedernblatt|ورق الأرز|Лист кедра
+Aldehit|Aldehyde|Aldehyd|ألدهيد|Альдегид
+Kediotu|Valerian|Baldrian|ناردين|Валериана
+Alıç|Hawthorn|Weißdorn|زعرور|Боярышник
+Meyan Kökü|Licorice|Lakritz|عرق السوس|Лакрица
+Çarkıfelek|Passionflower|Passionsblume|زهرة الآلام|Пассифлора
+Vanilya Orkidesi|Vanilla orchid|Vanilleorchidee|أوركيد الفانيليا|Ванильная орхидея
+Müge|Lily of the valley|Maiglöckchen|زنبق الوادي|Ландыш
+Su Yasemini|Water jasmine|Wasserjasmin|ياسمين الماء|Водный жасмин
+Tuz|Salt|Salz|ملح|Соль
+Şekerlenmiş Badem|Candied almond|Gebrannte Mandel|لوز مسكّر|Засахаренный миндаль
+Davana|Davana|Davana|دافانا|Давана
+Isparta Gülü|Isparta rose|Isparta-Rose|ورد إسبرطة|Испартская роза
+Osmantus|Osmanthus|Osmanthus|أوسمانثوس|Османтус
+Ozonik Notalar|Ozonic notes|Ozonische Noten|نفحات أوزونية|Озоновые ноты
+Fındık|Hazelnut|Haselnuss|بندق|Фундук
+Şeker|Sugar|Zucker|سكر|Сахар
+Vadi Zambağı|Lily of the valley|Maiglöckchen|زنبق الوادي|Ландыш
+Afrika Portakal Çiçeği|African orange flower|Afrikanische Orangenblüte|زهر البرتقال الأفريقي|Африканский апельсиновый цвет
+Pudramsı Notalar|Powdery notes|Pudrige Noten|نفحات بودرية|Пудровые ноты
+Pirinç|Rice|Reis|أرز مطبوخ|Рис
+İsli Vanilya|Smoked vanilla|Rauchige Vanille|فانيليا مدخنة|Копчёная ваниль
+Şekerli Kestane|Candied chestnut|Kandierte Kastanie|كستناء مسكّرة|Засахаренный каштан
+Yeşil Notalar|Green notes|Grüne Noten|نفحات خضراء|Зелёные ноты
+Laden|Rockrose|Zistrose|لاذن|Ладанник
+İpek Ağacı Çiçeği|Silk tree blossom|Seidenbaumblüte|زهر شجرة الحرير|Цветок шёлковой акации
+Krema|Cream|Sahne|كريمة|Сливки
+Beze|Meringue|Baiser|ميرانغ|Безе
+Şekerli Limon|Candied lemon|Kandierte Zitrone|ليمون مسكّر|Засахаренный лимон
+Şekerleme|Candy|Bonbon|سكاكر|Конфеты
+Pelin Otu|Wormwood|Wermut|شيح مر|Полынь
+Baharat|Spice|Gewürz|توابل|Пряность
+Ud Ağacı|Agarwood|Adlerholz|خشب العود|Агаровое дерево
+Kuru Odunsu Notalar|Dry woody notes|Trockene Holznoten|نفحات خشبية جافة|Сухие древесные ноты
+Diğer Çiçekler|Other flowers|Weitere Blüten|أزهار أخرى|Другие цветы
+Diğer Meyveler|Other fruits|Weitere Früchte|فواكه أخرى|Другие фрукты
+Çam ve Ardıç|Pine and juniper|Kiefer und Wacholder|الصنوبر والعرعر|Сосна и можжевельник
+Diğer Odunsu Notalar|Other woody notes|Weitere Holznoten|نفحات خشبية أخرى|Другие древесные ноты
+Diğer Baharatlar|Other spices|Weitere Gewürze|توابل أخرى|Другие пряности
+Aromatik Otlar|Aromatic herbs|Aromatische Kräuter|أعشاب عطرية|Ароматные травы
+Karamel ve Şeker|Caramel and sugar|Karamell und Zucker|الكراميل والسكر|Карамель и сахар
+Pralin ve Kuruyemiş|Praline and nuts|Praline und Nüsse|البرالين والمكسرات|Пралине и орехи
+Kakao ve Çikolata|Cocoa and chocolate|Kakao und Schokolade|الكاكاو والشوكولاتة|Какао и шоколад
+Rom ve Likör|Rum and liqueur|Rum und Likör|الروم والليكور|Ром и ликёр
+Pasta ve Krema|Pastry and cream|Gebäck und Sahne|الحلويات والكريمة|Выпечка и крем
+Sıra Dışı Notalar|Unusual notes|Ungewöhnliche Noten|نفحات غير مألوفة|Необычные ноты

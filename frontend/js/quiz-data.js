@@ -1,8 +1,10 @@
+/** `max` olan sorularda birden fazla cevap seçilir; `exclusive` seçeneği tek başına durur. */
 export const QUIZ_STEPS = [
   {
     key: "scent_family",
-    title: "En sevdiğin koku ailesi hangisi?",
-    hint: "İlk anda seni en çok çeken nota ailesini seç.",
+    max: 3,
+    title: "Hangi koku ailelerini seversin?",
+    hint: "En fazla üç tane seçebilirsin.",
     options: [
       { value: "gül", label: "Gül", sub: "Zarif, romantik ve kadifemsi çiçeksi notalar" },
       { value: "yasemin", label: "Yasemin", sub: "Işıltılı, etkileyici beyaz çiçek dokunuşu" },
@@ -31,8 +33,10 @@ export const QUIZ_STEPS = [
   },
   {
     key: "season",
-    title: "Bu parfümü en çok hangi mevsimde kullanacaksın?",
-    hint: "Hava sıcaklığı parfümün yayılımını doğrudan etkiler.",
+    max: 4,
+    exclusive: "her_mevsim",
+    title: "Bu parfümü hangi mevsimlerde kullanacaksın?",
+    hint: "Birden fazla seçebilirsin. Hava sıcaklığı parfümün yayılımını doğrudan etkiler.",
     options: [
       { value: "ilkbahar", label: "İlkbahar", sub: "Taze çiçekler ve dengeli bahar havası" },
       { value: "yaz", label: "Yaz", sub: "Sıcak günlerde bunaltmayan serin notalar" },
@@ -43,8 +47,9 @@ export const QUIZ_STEPS = [
   },
   {
     key: "occasion",
-    title: "Parfümü en çok nerede kullanacaksın?",
-    hint: "Kullanım ortamına göre koku karakterini dengeliyoruz.",
+    max: 4,
+    title: "Parfümü nerelerde kullanacaksın?",
+    hint: "Birden fazla seçebilirsin. Kullanım ortamına göre koku karakterini dengeliyoruz.",
     options: [
       { value: "günlük", label: "Günlük / Okul", sub: "Her gün rahatça sıkılabilen imza koku" },
       { value: "ofis", label: "Ofis / Resmi", sub: "Temiz, profesyonel ve dengeli duruş" },
@@ -74,9 +79,24 @@ export const QUIZ_STEPS = [
     ],
   },
   {
+    key: "skin_tone",
+    private: true,
+    title: "Ten rengin hangisine yakın?",
+    hint: "Kokunun tende nasıl durduğunu asıl cilt tipin belirler. Bu cevap yalnızca birbirine çok yakın öneriler arasında küçük bir tercih yapar, kaydedilmez ve paylaşılmaz.",
+    options: [
+      { value: "açık", label: "Açık Tenli", sub: "Pudralı ve taze kokulara küçük bir öncelik", swatch: "#F3D9C6" },
+      { value: "buğday", label: "Buğday Tenli", sub: "Sıcak amber ve vanilyaya küçük bir öncelik", swatch: "#DDB08A" },
+      { value: "esmer", label: "Esmer", sub: "Baharatlı ve odunsu kokulara küçük bir öncelik", swatch: "#A9744F" },
+      { value: "koyu", label: "Koyu Tenli", sub: "Meyveli ve odunsu kokulara küçük bir öncelik", swatch: "#6B4229" },
+      { value: "belirtmedi", label: "Belirtmek İstemiyorum", sub: "Öneriler yalnızca diğer cevaplarına göre hazırlanır" },
+    ],
+  },
+  {
     key: "budget",
+    max: 3,
+    exclusive: "fark_etmez",
     title: "Bütçen ne kadar?",
-    hint: "Sana ayrıca her zaman bütçe dostu bir muadil alternatifi de göstereceğiz.",
+    hint: "Birden fazla seçebilirsin. Sana ayrıca her zaman bütçe dostu bir muadil alternatifi de göstereceğiz.",
     options: [
       { value: "fark_etmez", label: "Fark Etmez", sub: "Tüm segmentlerden en yüksek uyumlu kokular" },
       { value: "ekonomik", label: "Ekonomik / Muadil Odaklı", sub: "Ulaşılabilir fiyatlı yüksek performans" },

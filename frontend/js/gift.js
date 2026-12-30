@@ -1,10 +1,10 @@
-import { requestRecommendation } from "./api.js?v=32";
-import { make, makeButton } from "./dom.js?v=32";
-import { applyImageFallback } from "./image-fallback.js?v=32";
-import { createKnownAs, createNoteList } from "./perfume-info.js?v=32";
-import { shareLink } from "./share.js?v=32";
-import { openReviewsModal } from "./reviews-modal.js?v=32";
-import { initShell, showToast } from "./ui-shell.js?v=32";
+import { requestRecommendation } from "./api.js?v=35";
+import { make, makeButton } from "./dom.js?v=35";
+import { applyImageFallback } from "./image-fallback.js?v=35";
+import { createKnownAs, createNoteList } from "./perfume-info.js?v=35";
+import { shareLink } from "./share.js?v=35";
+import { openReviewsModal } from "./reviews-modal.js?v=35";
+import { initShell, showToast } from "./ui-shell.js?v=35";
 
 const form = document.getElementById("giftForm");
 const results = document.getElementById("giftResults");

@@ -1,10 +1,10 @@
-import { fillBuyLinks } from "./buy-links.js?v=32";
-import { logToday } from "./diary-log.js?v=32";
-import { isFavorite, toggleFavorite } from "./favorites.js?v=32";
-import { openQrRecipeModal } from "./qr-modal.js?v=32";
-import { createReviewsSection } from "./reviews-section.js?v=32";
-import { shareLink } from "./share.js?v=32";
-import { initShell, showToast } from "./ui-shell.js?v=32";
+import { fillBuyLinks } from "./buy-links.js?v=35";
+import { logToday } from "./diary-log.js?v=35";
+import { isFavorite, toggleFavorite } from "./favorites.js?v=35";
+import { openQrRecipeModal } from "./qr-modal.js?v=35";
+import { createReviewsSection } from "./reviews-section.js?v=35";
+import { shareLink } from "./share.js?v=35";
+import { initShell, showToast } from "./ui-shell.js?v=35";
 
 const perfume = JSON.parse(document.body.dataset.perfume);
 const el = (id) => document.getElementById(id);

@@ -1,7 +1,8 @@
-import { fetchPerfumes } from "./api.js?v=32";
-import { refreshStoredFavorites, renderFavoritesDrawer, updateFavoriteBadges } from "./favorites.js?v=32";
-import { initSession } from "./session.js?v=32";
-import { initTelemetry } from "./telemetry.js?v=32";
+import { t } from "./i18n.js?v=35";
+import { fetchPerfumes } from "./api.js?v=35";
+import { refreshStoredFavorites, renderFavoritesDrawer, updateFavoriteBadges } from "./favorites.js?v=35";
+import { initSession } from "./session.js?v=35";
+import { initTelemetry } from "./telemetry.js?v=35";
 
 let toastTimer = null;
 let offlineBannerEl = null;
@@ -75,7 +76,8 @@ function initAccountLink() {
   window.addEventListener("kokunu:session", (event) => {
     const { user } = event.detail;
     document.querySelectorAll("[data-account-link]").forEach((link) => {
-      link.textContent = user ? user.name : "Giriş Yap";
+      link.translate = !user;
+      link.textContent = user ? user.name : t("Giriş Yap");
       if (user) link.setAttribute("aria-label", `Hesabım, ${user.name}`);
       else link.removeAttribute("aria-label");
     });

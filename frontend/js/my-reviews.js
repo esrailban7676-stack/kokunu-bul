@@ -1,7 +1,7 @@
-import { deleteMyReview, fetchMyReviews, updateMyReview } from "./api-member.js?v=32";
-import { formatDay, make, makeButton, makeConfirmButton } from "./dom.js?v=32";
-import { createStarPicker } from "./reviews-form.js?v=32";
-import { renderStarsText } from "./reviews-render.js?v=32";
+import { deleteMyReview, fetchMyReviews, updateMyReview } from "./api-member.js?v=35";
+import { formatDay, make, makeButton, makeConfirmButton } from "./dom.js?v=35";
+import { createStarPicker } from "./reviews-form.js?v=35";
+import { renderStarsText } from "./reviews-render.js?v=35";
 
 const PICKERS = [["Genel Puan", "rating"], ["Kalıcılık", "longevity_rating"], ["Yayılım", "sillage_rating"]];
 
@@ -46,7 +46,7 @@ function createItem(review, render, onNotify) {
     const text = make("div", "ac-item-main");
     text.append(title(), make("span", "", `${renderStarsText(review.rating)}  ${formatDay(review.created_at)}`));
     if (review.hidden) text.append(make("span", "ac-flag", "Yönetici tarafından yayından kaldırıldı"));
-    text.append(make("p", "", review.comment));
+    text.append(make("p", "", review.comment, { translate: false, dir: "auto" }));
     const actions = make("div", "ac-actions");
     const edit = makeButton("Düzenle", () => {
       item.replaceChildren(title(), createEditor(review, {

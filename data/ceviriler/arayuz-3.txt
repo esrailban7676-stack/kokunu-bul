@@ -1,0 +1,326 @@
+# tr | en | de | ar | ru   (bildirimler, hesap, yorumlar, mağazalar)
+az bulutlu|mostly clear|leicht bewölkt|غيوم خفيفة|малооблачно
+İşlem tamamlanamadı. Lütfen tekrar dene.|That didn't work. Please try again.|Das hat nicht geklappt. Bitte versuche es erneut.|لم تكتمل العملية. حاول مرة أخرى.|Не получилось. Попробуй ещё раз.
+Hoş geldin, {0}.|Welcome, {0}.|Willkommen, {0}.|أهلًا بك، {0}.|Добро пожаловать, {0}.
+Bu e-postayla bir hesap varsa bağlantıyı gönderdik.|If there's an account with this email, we've sent the link.|Falls es ein Konto mit dieser E-Mail gibt, haben wir den Link gesendet.|إن كان هناك حساب بهذا البريد فقد أرسلنا الرابط.|Если аккаунт с этой почтой есть, ссылка отправлена.
+Şifren yenilendi. Yeni şifrenle giriş yap.|Password reset. Log in with your new password.|Passwort zurückgesetzt. Melde dich mit dem neuen an.|تم تجديد كلمة المرور. سجّل الدخول بها.|Пароль сброшен. Войди с новым паролем.
+Hesabın açıldı. Favorilerin artık hesabında.|Account created. Your favorites are now in it.|Konto erstellt. Deine Favoriten sind jetzt darin.|أُنشئ حسابك وأصبحت مفضلتك فيه.|Аккаунт создан. Избранное теперь в нём.
+Şifren değişti. Diğer cihazlardaki oturumların kapatıldı.|Password changed. You've been logged out on other devices.|Passwort geändert. Auf anderen Geräten wurdest du abgemeldet.|تغيّرت كلمة المرور وأُغلقت جلساتك على الأجهزة الأخرى.|Пароль изменён. На других устройствах выполнен выход.
+Hesabın ve kayıtlı bilgilerin silindi.|Your account and stored data were deleted.|Dein Konto und deine Daten wurden gelöscht.|حُذف حسابك وبياناتك المحفوظة.|Аккаунт и данные удалены.
+Çıkış yaptın.|You're logged out.|Du bist abgemeldet.|تم تسجيل الخروج.|Ты вышел.
+Çıkış yapılamadı. Lütfen tekrar dene.|Couldn't log out. Please try again.|Abmelden fehlgeschlagen. Bitte versuche es erneut.|تعذّر تسجيل الخروج. حاول مرة أخرى.|Не удалось выйти. Попробуй ещё раз.
+Bağlantıyı gönderdik. Gelen kutunu ve gereksiz klasörünü kontrol et.|Link sent. Check your inbox and spam folder.|Link gesendet. Prüfe Posteingang und Spam-Ordner.|أرسلنا الرابط. تحقق من البريد الوارد والمزعج.|Ссылка отправлена. Проверь входящие и спам.
+Bağlantı gönderilemedi. Lütfen tekrar dene.|Couldn't send the link. Please try again.|Link konnte nicht gesendet werden. Bitte erneut versuchen.|تعذّر إرسال الرابط. حاول مرة أخرى.|Не удалось отправить ссылку. Попробуй ещё раз.
+E-posta adresin doğrulandı.|Your email is verified.|Deine E-Mail ist bestätigt.|تم تأكيد بريدك.|Почта подтверждена.
+E-posta doğrulanamadı.|Email couldn't be verified.|E-Mail konnte nicht bestätigt werden.|تعذّر تأكيد البريد.|Не удалось подтвердить почту.
+İnternet bağlantın kesilmiş görünüyor. Bağlantını kontrol edip tekrar dene.|You seem to be offline. Check your connection and try again.|Du scheinst offline zu sein. Prüfe deine Verbindung.|يبدو أنك غير متصل. تحقق من الاتصال وحاول مجددًا.|Похоже, нет интернета. Проверь соединение и попробуй снова.
+Sunucu yanıtı başarısız ({0}).|Server error ({0}).|Serverfehler ({0}).|خطأ في الخادم ({0}).|Ошибка сервера ({0}).
+İstek zaman aşımına uğradı. Lütfen bağlantını kontrol et.|The request timed out. Please check your connection.|Zeitüberschreitung. Bitte prüfe deine Verbindung.|انتهت مهلة الطلب. تحقق من اتصالك.|Время ожидания истекло. Проверь соединение.
+Sunucuya ulaşılamıyor. İnternet bağlantını kontrol edip tekrar dene.|Can't reach the server. Check your connection and try again.|Server nicht erreichbar. Prüfe deine Verbindung.|تعذّر الوصول إلى الخادم. تحقق من الاتصال وحاول مجددًا.|Сервер недоступен. Проверь интернет и попробуй снова.
+Google Alışveriş|Google Shopping|Google Shopping|Google Shopping|Google Покупки
+{0} için {1} sonuçlarını yeni sekmede aç|Open {1} results for {0} in a new tab|{1}-Ergebnisse für {0} in neuem Tab öffnen|افتح نتائج {1} لـ {0} في تبويب جديد|Открыть результаты {1} для {0} в новой вкладке
+{0} favorilerde|{0} in favorites|{0} in Favoriten|{0} في المفضلة|{0} в избранном
+{0} karşılaştırmada|{0} in comparison|{0} im Vergleich|{0} في المقارنة|{0} в сравнении
+Tümü|All|Alle|الكل|Все
+4.5★ ve üzeri|4.5★ and up|ab 4,5★|4.5★ فأكثر|от 4,5★
+4.0★ ve üzeri|4.0★ and up|ab 4,0★|4.0★ فأكثر|от 4,0★
+Favori|Favorite|Favorit|مفضلة|В избранное
+Kıyasta|Comparing|Im Vergleich|في المقارنة|В сравнении
+Kıyasla|Compare|Vergleichen|قارن|Сравнить
+{0} parfümden {1} tanesini gördün.|You've seen {1} of {0} perfumes.|{1} von {0} Parfums gesehen.|شاهدت {1} من {0} عطر.|Показано {1} из {0}.
+Parfümler aranıyor…|Searching perfumes…|Parfums werden gesucht…|جارٍ البحث عن العطور…|Ищем ароматы…
+Parfüm bulunamadı|No perfumes found|Keine Parfums gefunden|لم يُعثر على عطور|Ничего не найдено
+Parfüm bulunamadı.|Perfume not found.|Parfum nicht gefunden.|العطر غير موجود.|Аромат не найден.
+Bu aramaya uyan parfüm yok. Yazımı kontrol et ya da filtrelerden birini kaldır.|No perfume matches this search. Check the spelling or remove a filter.|Kein Treffer. Prüfe die Schreibweise oder entferne einen Filter.|لا عطر يطابق البحث. تحقق من الإملاء أو أزل أحد عوامل التصفية.|Ничего не подходит. Проверь написание или убери фильтр.
+Katalog yüklenemedi|Catalog couldn't load|Katalog nicht geladen|تعذّر تحميل الكتالوج|Каталог не загрузился
+Katalog yüklenemedi. Lütfen tekrar dene.|The catalog couldn't load. Please try again.|Der Katalog konnte nicht geladen werden. Bitte erneut versuchen.|تعذّر تحميل الكتالوج. حاول مرة أخرى.|Каталог не загрузился. Попробуй ещё раз.
+Tekrar Dene|Try again|Erneut versuchen|حاول مجددًا|Повторить
+Devamı yüklenemedi. Lütfen tekrar dene.|Couldn't load more. Please try again.|Weitere konnten nicht geladen werden. Bitte erneut versuchen.|تعذّر تحميل المزيد. حاول مرة أخرى.|Не удалось загрузить ещё. Попробуй снова.
+{0} karşılaştırmadan çıkar|Remove {0} from comparison|{0} aus dem Vergleich entfernen|أزل {0} من المقارنة|Убрать {0} из сравнения
+Kalıcılık ve yayılım (tahminî)|Longevity and sillage (estimated)|Haltbarkeit und Sillage (geschätzt)|الثبات والفوحان (تقديري)|Стойкость и шлейф (оценка)
+Çıkar|Remove|Entfernen|إزالة|Убрать
+Üst notalar|Top notes|Kopfnoten|النفحات العليا|Верхние ноты
+Kalp notaları|Heart notes|Herznoten|نفحات القلب|Ноты сердца
+Dip notalar|Base notes|Basisnoten|نفحات القاعدة|Базовые ноты
+Kalp Notalar|Heart notes|Herznoten|نفحات القلب|Ноты сердца
+Üst Nota|Top note|Kopfnote|النفحة العليا|Верх
+Kalp Nota|Heart note|Herznote|نفحة القلب|Сердце
+Dip Nota|Base note|Basisnote|نفحة القاعدة|База
+Cilt tipi|Skin type|Hauttyp|نوع البشرة|Тип кожи
+Karşılaştırmak için en az 2 parfüm seçmelisin.|Choose at least 2 perfumes to compare.|Wähle mindestens 2 Parfums zum Vergleichen.|اختر عطرين على الأقل للمقارنة.|Выбери хотя бы 2 аромата для сравнения.
+{0} karşılaştırmadan çıkarıldı.|{0} was removed from the comparison.|{0} wurde aus dem Vergleich entfernt.|أُزيل {0} من المقارنة.|{0} убран из сравнения.
+En fazla {0} parfümü yan yana karşılaştırabilirsin.|You can compare up to {0} perfumes.|Du kannst höchstens {0} Parfums vergleichen.|يمكنك مقارنة {0} عطور كحد أقصى.|Можно сравнить не больше {0} ароматов.
+{0} karşılaştırmaya eklendi ({1}/{2}).|{0} was added to the comparison ({1}/{2}).|{0} zum Vergleich hinzugefügt ({1}/{2}).|أُضيف {0} إلى المقارنة ({1}/{2}).|{0} добавлен к сравнению ({1}/{2}).
+Mesajın bize ulaştı. Cevabı yazdığın e-postaya göndereceğiz.|We got your message. We'll reply to the email you gave.|Nachricht erhalten. Wir antworten an deine E-Mail.|وصلتنا رسالتك. سنرد على بريدك.|Сообщение получено. Ответим на указанную почту.
+Mesaj gönderilemedi. Lütfen tekrar dene.|Message couldn't be sent. Please try again.|Nachricht konnte nicht gesendet werden. Bitte erneut versuchen.|تعذّر إرسال الرسالة. حاول مرة أخرى.|Сообщение не отправлено. Попробуй ещё раз.
+{0} bugün {1}°, {2}.|{0} today: {1}°, {2}.|{0} heute: {1}°, {2}.|{0} اليوم: {1}°، {2}.|{0} сегодня: {1}°, {2}.
+Önerimiz bu havaya göre.|Our pick follows this weather.|Unser Tipp passt zu diesem Wetter.|اقتراحنا حسب هذا الطقس.|Наш совет — под эту погоду.
+Hava durumu şu an alınamadı, {0} mevsimine göre öneriyoruz.|Weather isn't available right now, so we're picking by season: {0}.|Das Wetter ist gerade nicht verfügbar, Vorschlag nach Jahreszeit: {0}.|تعذّر جلب الطقس الآن، لذا نقترح حسب الموسم: {0}.|Погода сейчас недоступна, советуем по сезону: {0}.
+Şimdilik {0} mevsimine göre öneriyoruz.|For now we're picking by season: {0}.|Vorerst nach Jahreszeit: {0}.|نقترح حاليًا حسب الموسم: {0}.|Пока советуем по сезону: {0}.
+Şehrini seç, bugünkü havaya göre seçelim.|Choose your city and we'll go by today's weather.|Wähle deine Stadt, dann richten wir uns nach dem Wetter.|اختر مدينتك لنختار حسب طقس اليوم.|Выбери город, и подберём по сегодняшней погоде.
+{0} şişesi|{0} bottle|Flakon von {0}|زجاجة {0}|Флакон {0}
+{0} için temsilî görsel|Illustrative image for {0}|Symbolbild für {0}|صورة تمثيلية لـ {0}|Условное изображение для {0}
+Temsilî görsel, ürünün gerçek şişesi farklıdır.|Illustrative image; the actual bottle looks different.|Symbolbild; der echte Flakon sieht anders aus.|صورة تمثيلية؛ الزجاجة الحقيقية مختلفة.|Условное изображение; настоящий флакон выглядит иначе.
+Görsel temsilîdir, ürünün gerçek şişesini göstermez.|Illustrative image, not the actual bottle.|Symbolbild, nicht der echte Flakon.|الصورة تمثيلية ولا تُظهر الزجاجة الحقيقية.|Изображение условное, это не настоящий флакон.
+Senin kokularından|From your scents|Aus deinen Düften|من عطورك|Из твоих ароматов
+Katalogdan bir keşif|A find from the catalog|Ein Fund aus dem Katalog|اكتشاف من الكتالوج|Находка из каталога
+Bugünün önerisi yüklenemedi|Today's pick couldn't load|Tagestipp nicht geladen|تعذّر تحميل اقتراح اليوم|Совет дня не загрузился
+Sana uygun bir parfüm bulamadık. Koku geçmişindeki işaretleri gözden geçirebilirsin.|We couldn't find a match. You can review the marks in your scent history.|Kein passendes Parfum gefunden. Prüfe die Markierungen in deinem Verlauf.|لم نجد عطرًا يناسبك. يمكنك مراجعة العلامات في سجل عطورك.|Подходящего не нашлось. Проверь отметки в своей истории.
+Lütfen biraz sonra tekrar dene.|Please try again a little later.|Bitte versuche es später erneut.|حاول مرة أخرى بعد قليل.|Попробуй чуть позже.
+Tarayıcın konum özelliğini desteklemiyor. Listeden şehrini seçebilirsin.|Your browser doesn't support location. Choose your city from the list.|Dein Browser unterstützt keinen Standort. Wähle deine Stadt aus der Liste.|متصفحك لا يدعم تحديد الموقع. اختر مدينتك من القائمة.|Браузер не поддерживает геолокацию. Выбери город из списка.
+Bulunduğun yer|Your location|Dein Standort|موقعك|Твоё место
+Konumuna ulaşamadık. Listeden şehrini seçebilirsin.|We couldn't get your location. Choose your city from the list.|Standort nicht verfügbar. Wähle deine Stadt aus der Liste.|تعذّر الوصول إلى موقعك. اختر مدينتك من القائمة.|Не удалось определить место. Выбери город из списка.
+Koku günlüğü tutmak için önce giriş yap.|Log in first to keep a scent diary.|Melde dich an, um ein Dufttagebuch zu führen.|سجّل الدخول أولًا لتدوين يومياتك.|Войди, чтобы вести дневник ароматов.
+{0} bugünün günlüğüne eklendi.|{0} was added to today's diary.|{0} wurde ins heutige Tagebuch eingetragen.|أُضيف {0} إلى يوميات اليوم.|{0} добавлен в сегодняшний дневник.
+{0} bugünün günlüğünde zaten var.|{0} is already in today's diary.|{0} steht schon im heutigen Tagebuch.|{0} موجود بالفعل في يوميات اليوم.|{0} уже есть в сегодняшнем дневнике.
+Günlüğe eklenemedi. Lütfen tekrar dene.|Couldn't add to the diary. Please try again.|Eintrag nicht möglich. Bitte erneut versuchen.|تعذّرت الإضافة إلى اليوميات. حاول مجددًا.|Не удалось добавить в дневник. Попробуй ещё раз.
+Süre yazılmadı|No duration noted|Keine Dauer notiert|لم تُدوّن المدة|Время не указано
+1 saatten az kaldı|Lasted under 1 hour|Hielt unter 1 Stunde|دام أقل من ساعة|Держался меньше часа
+{0} saat kaldı|Lasted (hours): {0}|Hielt {0} Std.|دام {0} س|Держался {0} ч
+Kaç saat kaldı?|How many hours did it last?|Wie viele Stunden hielt er?|كم ساعة دام؟|Сколько часов держался?
+Yazma|Don't note|Nicht notieren|لا تدوّن|Не указывать
+{0} saat|{0} h|{0} Std.|{0} س|{0} ч
+Kısa not|Short note|Kurze Notiz|ملاحظة قصيرة|Короткая заметка
+Kaydet|Save|Speichern|حفظ|Сохранить
+Vazgeç|Cancel|Abbrechen|إلغاء|Отмена
+Kaydedilemedi.|Couldn't save.|Speichern fehlgeschlagen.|تعذّر الحفظ.|Не удалось сохранить.
+Düzenle|Edit|Bearbeiten|تعديل|Изменить
+{0} kaydını düzenle|Edit entry for {0}|Eintrag {0} bearbeiten|عدّل سجل {0}|Изменить запись {0}
+Sil|Delete|Löschen|حذف|Удалить
+Silinsin mi?|Delete it?|Wirklich löschen?|هل تريد الحذف؟|Удалить?
+Silinemedi.|Couldn't delete.|Löschen fehlgeschlagen.|تعذّر الحذف.|Не удалось удалить.
+Günlüğün boş. Bir parfümün detayını açıp “Bugün Bunu Sıktım” düğmesine bas.|Your diary is empty. Open a perfume and press “I wore this today”.|Dein Tagebuch ist leer. Öffne ein Parfum und tippe auf „Heute getragen“.|يومياتك فارغة. افتح عطرًا واضغط «وضعته اليوم».|Дневник пуст. Открой аромат и нажми «Сегодня ношу его».
+{0} gün|Days: {0}|Tage: {0}|الأيام: {0}|Дней: {0}
+{0} gün, ortalama {1} saat|Days: {0}, average {1} h|Tage: {0}, im Schnitt {1} Std.|الأيام: {0}، بمعدل {1} س|Дней: {0}, в среднем {1} ч
+En çok sıktıkların|Your most worn|Am häufigsten getragen|الأكثر استخدامًا لديك|Чаще всего носишь
+Son kayıtlar|Latest entries|Letzte Einträge|آخر السجلات|Последние записи
+Günlük yüklenemedi.|Diary couldn't load.|Tagebuch nicht geladen.|تعذّر تحميل اليوميات.|Дневник не загрузился.
+Günlük|Everyday|Alltag|يومي|Каждый день
+Gece|Evening|Abend|مساء|Вечер
+Henüz favorin yok. Beğendiğin parfümün sayfasında Favorilere Ekle düğmesine bas, burada dursun.|No favorites yet. Press Add to favorites on a perfume you like and it will stay here.|Noch keine Favoriten. Tippe bei einem Parfum auf Zu Favoriten.|لا مفضلة بعد. اضغط «أضف إلى المفضلة» في صفحة عطر يعجبك ليبقى هنا.|Избранного пока нет. Нажми «В избранное» на странице аромата.
+Favori rafları|Favorite shelves|Favoritenregale|رفوف المفضلة|Полки избранного
+{0} rafında henüz parfüm yok.|No perfumes on this shelf yet: {0}.|Noch keine Parfums im Regal: {0}.|لا عطور في هذا الرف بعد: {0}.|На полке пока пусто: {0}.
+{0} raf seçimi|Shelf for {0}|Regal für {0}|رف {0}|Полка для {0}
+{0} Rafı|Shelf: {0}|Regal: {0}|رف: {0}|Полка: {0}
+{0} parfümünü gardıroptan kaldır|Remove {0} from the wardrobe|{0} aus der Garderobe entfernen|أزل {0} من الخزانة|Убрать {0} из гардероба
+Kaldır|Remove|Entfernen|إزالة|Убрать
+Detay ve yorumlar|Details and reviews|Details und Bewertungen|التفاصيل والتعليقات|Подробности и отзывы
+Öneriler hazırlanamadı. Lütfen tekrar dene.|Couldn't prepare suggestions. Please try again.|Vorschläge nicht möglich. Bitte erneut versuchen.|تعذّر إعداد الاقتراحات. حاول مرة أخرى.|Не удалось подобрать. Попробуй ещё раз.
+Hediye parfüm önerileri|Gift perfume ideas|Parfum-Geschenkideen|اقتراحات عطور للهدايا|Идеи ароматов в подарок
+Dört sorunun hepsini cevapla.|Please answer all four questions.|Beantworte alle vier Fragen.|أجب عن الأسئلة الأربعة كلها.|Ответь на все четыре вопроса.
+Limon, bergamot, neroli|Lemon, bergamot, neroli|Zitrone, Bergamotte, Neroli|ليمون، برغموت، نيرولي|Лимон, бергамот, нероли
+Deniz tuzu, greyfurt, sedir|Sea salt, grapefruit, cedar|Meersalz, Grapefruit, Zeder|ملح البحر، غريب فروت، أرز|Морская соль, грейпфрут, кедр
+Lavanta, adaçayı, biberiye|Lavender, sage, rosemary|Lavendel, Salbei, Rosmarin|لافندر، مريمية، إكليل الجبل|Лаванда, шалфей, розмарин
+Tarçın, biber, amber|Cinnamon, pepper, amber|Zimt, Pfeffer, Amber|قرفة، فلفل، عنبر|Корица, перец, амбра
+Vanilya, fıstık, karamel|Vanilla, pistachio, caramel|Vanille, Pistazie, Karamell|فانيليا، فستق، كراميل|Ваниль, фисташка, карамель
+Her mevsimin kokuları|Scents for every season|Düfte für jede Jahreszeit|عطور كل المواسم|Ароматы на все сезоны
+Kışın kokuları|Winter scents|Winterdüfte|عطور الشتاء|Ароматы зимы
+İlkbaharın kokuları|Spring scents|Frühlingsdüfte|عطور الربيع|Ароматы весны
+Yazın kokuları|Summer scents|Sommerdüfte|عطور الصيف|Ароматы лета
+Sonbaharın kokuları|Autumn scents|Herbstdüfte|عطور الخريف|Ароматы осени
+5 üzerinden {0}|{0} out of 5|{0} von 5|{0} من 5|{0} из 5
+Kullandığın Parfümü Bul|Find a perfume you've worn|Dein Parfum finden|اعثر على عطر استخدمته|Найти свой аромат
+Sen de yaz: kullandığın bir parfümü bul, teninde kaç saat kaldığını anlat.|Write one too: find a perfume you've worn and tell us how long it lasted.|Schreib auch du: Finde ein Parfum und erzähl, wie lange es hielt.|اكتب أنت أيضًا: اعثر على عطر استخدمته وأخبرنا كم دام على بشرتك.|Напиши и ты: найди аромат, который носил, и расскажи, сколько он держался.
+Henüz yorum yok. İlk yorumu sen yaz: kullandığın bir parfümü bul, teninde kaç saat kaldığını anlat.|No reviews yet. Write the first: find a perfume you've worn and tell us how long it lasted.|Noch keine Bewertungen. Schreib die erste: Finde ein Parfum und erzähl, wie lange es hielt.|لا تعليقات بعد. كن الأول: اعثر على عطر استخدمته وأخبرنا كم دام.|Отзывов пока нет. Напиши первый: найди свой аромат и расскажи, сколько он держался.
+{0} görseli|Image of {0}|Bild von {0}|صورة {0}|Изображение {0}
+{0} kokuları anlatan parfüm şişesi|Perfume bottle representing this family: {0}|Flakon für die Duftfamilie {0}|زجاجة عطر تمثل عائلة: {0}|Флакон, представляющий семейство: {0}
+{0} detaylarını ve yorumlarını aç|Open details and reviews of {0}|Details und Bewertungen zu {0} öffnen|افتح تفاصيل {0} وتعليقاته|Открыть подробности и отзывы: {0}
+Bu seçime uyan parfüm bulunamadı.|No perfume matches this selection.|Kein Parfum passt zu dieser Auswahl.|لا عطر يطابق هذا الاختيار.|Под этот выбор ничего не нашлось.
+{0} parfümden {1} tanesi gösteriliyor.|Showing {1} of {0} perfumes.|{1} von {0} Parfums werden angezeigt.|يُعرض {1} من {0} عطر.|Показано {1} из {0} ароматов.
+Bazı görseller temsilîdir.|Some images are illustrative.|Einige Bilder sind Symbolbilder.|بعض الصور تمثيلية.|Часть изображений условная.
+Parfümler şu anda yüklenemedi.|Perfumes couldn't load right now.|Parfums konnten gerade nicht geladen werden.|تعذّر تحميل العطور الآن.|Ароматы сейчас не загрузились.
+Lütfen tekrar dene.|Please try again.|Bitte versuche es erneut.|حاول مرة أخرى.|Попробуй ещё раз.
+Sayfayı yenileyip tekrar dene.|Refresh the page and try again.|Lade die Seite neu und versuche es erneut.|حدّث الصفحة وحاول مجددًا.|Обнови страницу и попробуй снова.
+© OpenStreetMap katkıcıları|© OpenStreetMap contributors|© OpenStreetMap-Mitwirkende|© مساهمو OpenStreetMap|© участники OpenStreetMap
+{0} • {1} m|{0} • {1} m|{0} • {1} m|{0} • {1} م|{0} • {1} м
+{0} • {1} km|{0} • {1} km|{0} • {1} km|{0} • {1} كم|{0} • {1} км
+Google Haritalar'da Yol Tarifi Al|Get directions in Google Maps|Route in Google Maps|الاتجاهات في خرائط Google|Маршрут в Google Картах
+Harita kütüphanesi yüklenemedi; mağazaları listeden inceleyebilirsin.|The map couldn't load; you can use the shop list.|Karte nicht geladen; nutze die Ladenliste.|تعذّر تحميل الخريطة؛ يمكنك استخدام القائمة.|Карта не загрузилась; смотри магазины в списке.
+Seçilen Konum|Selected location|Gewählter Ort|الموقع المختار|Выбранное место
+Genel Puan|Overall rating|Gesamtbewertung|التقييم العام|Общая оценка
+Yorumun|Your review|Deine Bewertung|تعليقك|Твой отзыв
+Yorumun en az 10 karakter olmalı.|Your review must be at least 10 characters.|Mindestens 10 Zeichen.|يجب ألا يقل تعليقك عن 10 أحرف.|Отзыв — не короче 10 символов.
+Yorum kaydedilemedi.|Review couldn't be saved.|Bewertung nicht gespeichert.|تعذّر حفظ التعليق.|Отзыв не сохранён.
+Yönetici tarafından yayından kaldırıldı|Removed by the admin|Vom Admin entfernt|أزالته الإدارة|Снят администратором
+Yorumun güncellendi.|Your review was updated.|Bewertung aktualisiert.|تم تحديث تعليقك.|Отзыв обновлён.
+{0} yorumunu düzenle|Edit review of {0}|Bewertung zu {0} bearbeiten|عدّل تعليق {0}|Изменить отзыв о {0}
+Yorumun silindi.|Your review was deleted.|Bewertung gelöscht.|حُذف تعليقك.|Отзыв удалён.
+Yorum silinemedi.|Review couldn't be deleted.|Bewertung nicht gelöscht.|تعذّر حذف التعليق.|Отзыв не удалён.
+Yorum bulunamadı.|Review not found.|Bewertung nicht gefunden.|التعليق غير موجود.|Отзыв не найден.
+Henüz yorumun yok. Giriş yapmışken yazdığın yorumlar burada görünür.|No reviews yet. Reviews you write while logged in appear here.|Noch keine Bewertungen. Angemeldet geschriebene erscheinen hier.|لا تعليقات لك بعد. تظهر هنا التعليقات التي تكتبها بعد تسجيل الدخول.|Отзывов пока нет. Здесь появятся те, что ты напишешь после входа.
+Yorumların yüklenemedi.|Your reviews couldn't load.|Deine Bewertungen wurden nicht geladen.|تعذّر تحميل تعليقاتك.|Твои отзывы не загрузились.
+Öneri|Suggestion|Vorschlag|اقتراح|Совет
+Detayı Gör|See details|Details|التفاصيل|Подробнее
+Katmanlama ve benzer koku önerileri|Layering and similar scents|Layering und ähnliche Düfte|اقتراحات المزج والعطور المشابهة|Сочетания и похожие ароматы
+Katmanlama ve benzer koku önerileri hazırlanıyor...|Preparing layering and similar scents...|Layering-Tipps werden vorbereitet...|جارٍ إعداد اقتراحات المزج...|Готовим сочетания и похожие ароматы...
+Katmanlama önerileri şu an yüklenemedi.|Layering suggestions couldn't load right now.|Layering-Tipps gerade nicht verfügbar.|تعذّر تحميل اقتراحات المزج الآن.|Советы по сочетанию сейчас не загрузились.
+Hepsini gör ({0})|See all ({0})|Alle ansehen ({0})|شاهد الكل ({0})|Смотреть все ({0})
+{0} parfümlerinin hepsini katalogda gör|See all {0} perfumes in the catalog|Alle Parfums von {0} im Katalog|شاهد كل عطور {0} في الكتالوج|Все ароматы {0} в каталоге
+Kadın: {0}|Women: {0}|Damen: {0}|نسائي: {0}|Женский: {0}
+Erkek: {0}|Men: {0}|Herren: {0}|رجالي: {0}|Мужской: {0}
+Unisex: {0}|Unisex: {0}|Unisex: {0}|للجنسين: {0}|Унисекс: {0}
+QR reçete penceresini kapat|Close QR recipe|QR-Rezept schließen|إغلاق وصفة QR|Закрыть QR-рецепт
+Üst ({0})|Top ({0})|Kopf ({0})|العليا ({0})|Верх ({0})
+Kalp ({0})|Heart ({0})|Herz ({0})|القلب ({0})|Сердце ({0})
+Dip ({0})|Base ({0})|Basis ({0})|القاعدة ({0})|База ({0})
+Üst Nota ({0})|Top note ({0})|Kopfnote ({0})|العليا ({0})|Верх ({0})
+Kalp Nota ({0})|Heart note ({0})|Herznote ({0})|القلب ({0})|Сердце ({0})
+Dip Nota ({0})|Base note ({0})|Basisnote ({0})|القاعدة ({0})|База ({0})
+KOKUNU BUL • PARFÜMCÜ REÇETESİ|KOKUNU BUL • PERFUMER RECIPE|KOKUNU BUL • PARFÜMERIE-REZEPT|KOKUNU BUL • وصفة البائع|KOKUNU BUL • РЕЦЕПТ ДЛЯ ПАРФЮМЕРА
+Yoğunluk türü: {0}, tahmini kalıcılık {1}|Concentration: {0}, estimated longevity {1}|Konzentration: {0}, geschätzte Haltbarkeit {1}|التركيز: {0}، الثبات التقديري {1}|Концентрация: {0}, примерная стойкость {1}
+Tahmini nota dengesi|Estimated note balance|Geschätzte Notenbalance|توازن النفحات التقديري|Примерный баланс нот
+Tahminî nota dengesi|Estimated note balance|Geschätzte Notenbalance|توازن النفحات التقديري|Примерный баланс нот
+Üst (%{0}): {1}|Top ({0}%): {1}|Kopf ({0} %): {1}|العليا ({0}%): {1}|Верх ({0}%): {1}
+Kalp (%{0}): {1}|Heart ({0}%): {1}|Herz ({0} %): {1}|القلب ({0}%): {1}|Сердце ({0}%): {1}
+Dip (%{0}): {1}|Base ({0}%): {1}|Basis ({0} %): {1}|القاعدة ({0}%): {1}|База ({0}%): {1}
+Cilt Tercihi: {0}|Skin type: {0}|Hauttyp: {0}|نوع البشرة: {0}|Тип кожи: {0}
+Bu kokuyu veya benzerini bulmak için QR kodu okut.|Scan the QR code to find this scent or a similar one.|QR-Code scannen, um diesen oder einen ähnlichen Duft zu finden.|امسح رمز QR للعثور على هذا العطر أو ما يشبهه.|Отсканируй QR-код, чтобы найти этот или похожий аромат.
+Reçete kartı PNG olarak indirildi.|Recipe card downloaded as PNG.|Rezeptkarte als PNG gespeichert.|تم تنزيل بطاقة الوصفة بصيغة PNG.|Карточка рецепта скачана в PNG.
+Mağazada bu kodu okut, parfümün özeti açılsın. İnternet zayıfsa aşağıdaki özeti göster.|Have the shop scan this code to open the summary. If the connection is weak, show the summary below.|Lass den Code im Laden scannen. Bei schwachem Netz zeig die Zusammenfassung unten.|دع البائع يمسح الرمز لفتح ملخص العطر. وإن كان الإنترنت ضعيفًا فاعرض الملخص أدناه.|Дай отсканировать код в магазине. Если интернет слабый, покажи описание ниже.
+Reçete Kartını PNG İndir|Download recipe card (PNG)|Rezeptkarte laden (PNG)|نزّل بطاقة الوصفة (PNG)|Скачать карточку рецепта (PNG)
+Bağlantıyı Kopyala|Copy link|Link kopieren|انسخ الرابط|Скопировать ссылку
+Reçete bağlantısı kopyalandı.|Recipe link copied.|Rezeptlink kopiert.|تم نسخ رابط الوصفة.|Ссылка на рецепт скопирована.
+Bağlantı kopyalanamadı, adresi tarayıcının üst çubuğundan kopyala.|Couldn't copy; copy the address from the browser bar.|Kopieren fehlgeschlagen; nutze die Adresszeile.|تعذّر النسخ، انسخ العنوان من شريط المتصفح.|Не удалось скопировать — возьми адрес из строки браузера.
+Reçete Sayfasını Aç|Open recipe page|Rezeptseite öffnen|افتح صفحة الوصفة|Открыть страницу рецепта
+Kataloğa Dön|Back to catalog|Zum Katalog|العودة إلى الكتالوج|Назад в каталог
+Nasıl sıkılır?|How to apply|Wie auftragen?|كيف يُرش؟|Как наносить?
+Mağazada yoksa bunları sor|If it's not in stock, ask for these|Falls nicht vorrätig, frag nach diesen|إن لم يتوفر فاسأل عن هذه|Если нет в наличии, спроси эти
+Bu kokuyu mağazada denedin mi?|Did you try this scent in the shop?|Hast du diesen Duft im Laden getestet?|هل جرّبت هذا العطر في المتجر؟|Ты попробовал этот аромат в магазине?
+Yorum Yaz|Write a review|Bewertung schreiben|اكتب تعليقًا|Написать отзыв
+Bu bağlantı bir parfüme gitmiyor. Katalogdan bir parfüm seçip Parfümcüye Göster düğmesine bas.|This link doesn't lead to a perfume. Pick one from the catalog and press Show the perfumer.|Dieser Link führt zu keinem Parfum. Wähle eines im Katalog und tippe auf In der Parfümerie zeigen.|لا يؤدي هذا الرابط إلى عطر. اختر عطرًا من الكتالوج واضغط «اعرضه على البائع».|Ссылка не ведёт к аромату. Выбери его в каталоге и нажми «Показать парфюмеру».
+Parfüm bilgisi hazırlanıyor…|Preparing perfume details…|Parfumdaten werden vorbereitet…|جارٍ إعداد معلومات العطر…|Готовим данные об аромате…
+Parfüm bilgisi yüklenemedi. Sayfayı yenile.|Perfume details couldn't load. Refresh the page.|Parfumdaten nicht geladen. Seite neu laden.|تعذّر تحميل معلومات العطر. حدّث الصفحة.|Данные не загрузились. Обнови страницу.
+Zayıf|Poor|Schwach|ضعيف|Слабо
+Orta Altı|Below average|Unterdurchschnittlich|دون المتوسط|Ниже среднего
+Dengeli|Balanced|Ausgewogen|متوازن|Нормально
+Çok İyi|Very good|Sehr gut|جيد جدًا|Очень хорошо
+Mükemmel|Excellent|Ausgezeichnet|ممتاز|Отлично
+{0}/5 • {1}|{0}/5 • {1}|{0}/5 • {1}|{0}/5 • {1}|{0}/5 • {1}
+{0}: {1} yıldız|{0}: {1} stars|{0}: {1} Sterne|{0}: {1} نجوم|{0}: {1} зв.
+Deneyimini Paylaş|Share your experience|Teile deine Erfahrung|شارك تجربتك|Поделись опытом
+Örn. Selin K.|e.g. Selin K.|z. B. Selin K.|مثلًا Selin K.|Напр., Selin K.
+Kuru Cilt|Dry skin|Trockene Haut|بشرة جافة|Сухая кожа
+Karma Cilt|Combination skin|Mischhaut|بشرة مختلطة|Комбинированная кожа
+Yağlı Cilt|Oily skin|Fettige Haut|بشرة دهنية|Жирная кожа
+Adın veya Rumuzun|Name or nickname|Name oder Spitzname|اسمك أو لقبك|Имя или ник
+Cilt Tipin|Your skin type|Dein Hauttyp|نوع بشرتك|Твой тип кожи
+Yorumun (en az 10 karakter)|Your review (at least 10 characters)|Deine Bewertung (mind. 10 Zeichen)|تعليقك (10 أحرف على الأقل)|Отзыв (не менее 10 символов)
+Kalıcılığı, yayılımı ve tenindeki hissini kısaca anlat...|Briefly describe its longevity, sillage and feel on your skin...|Beschreibe kurz Haltbarkeit, Sillage und Hautgefühl...|صف باختصار ثباته وفوحانه وإحساسه على بشرتك...|Кратко опиши стойкость, шлейф и ощущение на коже...
+Yorumu Gönder|Submit review|Bewertung senden|أرسل التعليق|Отправить отзыв
+Ad veya rumuz 2 ile 40 karakter arasında olmalıdır.|Name must be 2 to 40 characters.|Name: 2 bis 40 Zeichen.|يجب أن يكون الاسم بين 2 و40 حرفًا.|Имя — от 2 до 40 символов.
+Yorum metni 10 ile 500 karakter arasında olmalıdır.|Review must be 10 to 500 characters.|Bewertung: 10 bis 500 Zeichen.|يجب أن يكون التعليق بين 10 و500 حرف.|Отзыв — от 10 до 500 символов.
+Gönderiliyor...|Sending...|Wird gesendet...|جارٍ الإرسال...|Отправляем...
+Yorumun başarıyla eklendi. Katkın için teşekkürler!|Your review was added. Thanks for contributing!|Bewertung hinzugefügt. Danke für deinen Beitrag!|أُضيف تعليقك. شكرًا لمساهمتك!|Отзыв добавлен. Спасибо!
+Yorumun yayınlandı.|Your review is live.|Deine Bewertung ist online.|نُشر تعليقك.|Отзыв опубликован.
+Yorum gönderilirken bir hata oluştu.|Something went wrong sending your review.|Fehler beim Senden der Bewertung.|حدث خطأ أثناء إرسال التعليق.|Ошибка при отправке отзыва.
+Yorum penceresini kapat|Close reviews|Bewertungen schließen|إغلاق التعليقات|Закрыть отзывы
+Parfüm notaları ve özellikleri|Perfume notes and features|Noten und Eigenschaften|نفحات العطر وخصائصه|Ноты и свойства
+Kalıcılık: {0} • Yayılım: {1} • {2}|Longevity: {0} • Sillage: {1} • {2}|Haltbarkeit: {0} • Sillage: {1} • {2}|الثبات: {0} • الفوحان: {1} • {2}|Стойкость: {0} • Шлейф: {1} • {2}
+Parfümün Sayfasını Aç|Open perfume page|Parfumseite öffnen|افتح صفحة العطر|Открыть страницу аромата
+Kalıcılık ve yayılım tahminîdir.|Longevity and sillage are estimates.|Haltbarkeit und Sillage sind geschätzt.|الثبات والفوحان تقديريان.|Стойкость и шлейф — оценочные.
+Bağlantılar mağazalarda arama yapar.|The links search in shops.|Die Links suchen in Shops.|الروابط تبحث في المتاجر.|Ссылки ищут в магазинах.
+Tüm Cilt Tipleri|All skin types|Alle Hauttypen|كل أنواع البشرة|Все типы кожи
+Henüz yorum yok|No reviews yet|Noch keine Bewertungen|لا تعليقات بعد|Отзывов пока нет
+★ {0} ({1} yorum)|★ {0} (reviews: {1})|★ {0} (Bewertungen: {1})|★ {0} (التعليقات: {1})|★ {0} (отзывов: {1})
+{0} kullanıcı değerlendirmesi|User ratings: {0}|Nutzerbewertungen: {0}|تقييمات المستخدمين: {0}|Оценок пользователей: {0}
+Henüz değerlendirme yok|No ratings yet|Noch keine Bewertung|لا تقييمات بعد|Оценок пока нет
+Cilt tipine göre filtrele|Filter by skin type|Nach Hauttyp filtern|صفِّ حسب نوع البشرة|Фильтр по типу кожи
+Yorumları sırala|Sort reviews|Bewertungen sortieren|رتّب التعليقات|Сортировать отзывы
+En Yeni|Newest|Neueste|الأحدث|Новые
+En Yüksek Puan|Highest rated|Beste Bewertung|الأعلى تقييمًا|Высокая оценка
+← Önceki|← Previous|← Zurück|→ السابق|← Назад
+Sayfa {0} / {1}|Page {0} / {1}|Seite {0} / {1}|الصفحة {0} / {1}|Страница {0} / {1}
+Sonraki →|Next →|Weiter →|التالي ←|Вперёд →
+Puan özeti|Rating summary|Bewertungsübersicht|ملخص التقييم|Сводка оценок
+{0} için henüz yorum eklenmemiş. İlk yorumu sen paylaş!|No reviews yet for: {0}. Share the first one!|Noch keine Bewertungen für: {0}. Schreib die erste!|لا تعليقات بعد لـ: {0}. كن الأول!|Пока нет отзывов: {0}. Напиши первый!
+Bu parfüm için henüz yorum yok. İlk deneyimini aşağıdan paylaş!|No reviews for this perfume yet. Share yours below!|Noch keine Bewertungen. Teile deine Erfahrung unten!|لا تعليقات على هذا العطر بعد. شارك تجربتك أدناه!|Об этом аромате пока нет отзывов. Поделись своим ниже!
+Yorumlar yüklenemedi.|Reviews couldn't load.|Bewertungen nicht geladen.|تعذّر تحميل التعليقات.|Отзывы не загрузились.
+Bağlantı kopyalandı.|Link copied.|Link kopiert.|تم نسخ الرابط.|Ссылка скопирована.
+Bağlantı kopyalanamadı. Adres çubuğundan kopyalayabilirsin.|Couldn't copy the link. You can copy it from the address bar.|Kopieren fehlgeschlagen. Nutze die Adresszeile.|تعذّر نسخ الرابط. انسخه من شريط العنوان.|Не удалось скопировать. Возьми ссылку из адресной строки.
+{0} mağazasını ara: {1}|Call {0}: {1}|{0} anrufen: {1}|اتصل بـ {0}: {1}|Позвонить в {0}: {1}
+Haritada Aç|Open in map|In Karte öffnen|افتح في الخريطة|Открыть на карте
+{0} mağazasını haritada aç|Open {0} in the map|{0} in der Karte öffnen|افتح {0} في الخريطة|Открыть {0} на карте
+{0} ilinde Sephora veya Boyner kaydı bulamadık.|We found no Sephora or Boyner in {0}.|Kein Sephora oder Boyner in {0} gefunden.|لم نجد Sephora أو Boyner في {0}.|В провинции {0} нет Sephora или Boyner.
+En yakını {0}, yaklaşık {1} km (kuş uçuşu).|The nearest is {0}, about {1} km in a straight line.|Am nächsten: {0}, etwa {1} km Luftlinie.|الأقرب {0}، نحو {1} كم بخط مستقيم.|Ближайший — {0}, около {1} км по прямой.
+Aradığın parfümü gitmeden sor.|Ask about the perfume before you go.|Frag vorher nach deinem Parfum.|اسأل عن العطر قبل الذهاب.|Уточни наличие до поездки.
+Birçok parfüm markasını bir arada satan mağazalar.|Shops that sell many perfume brands together.|Läden mit vielen Parfummarken.|متاجر تبيع علامات عطور كثيرة معًا.|Магазины, где продаётся много брендов.
+Çeşit şubeye göre değişir, aradığın parfümü gitmeden sor.|Stock varies by branch, so ask before you go.|Das Sortiment variiert, frag vorher nach.|يختلف المتوفر بين الفروع، اسأل قبل الذهاب.|Ассортимент зависит от филиала — уточни заранее.
+{0} ilinde parfüm dene|Try perfumes in {0}|Parfums testen in {0}|جرّب العطور في {0}|Попробовать ароматы: {0}
+Parfümeri|Perfumery|Parfümerie|متجر عطور|Парфюмерия
+Haritada Göster|Show on map|Auf Karte zeigen|أظهر على الخريطة|Показать на карте
+{0} mağazasını haritada göster|Show {0} on the map|{0} auf der Karte zeigen|أظهر {0} على الخريطة|Показать {0} на карте
+Yol Tarifi Al|Get directions|Route|الاتجاهات|Маршрут
+{0} için yol tarifi al|Get directions to {0}|Route zu {0}|الاتجاهات إلى {0}|Маршрут до {0}
+Google Haritalar'da Ara|Search in Google Maps|In Google Maps suchen|ابحث في خرائط Google|Искать в Google Картах
+Harita servisi şu an yanıt vermiyor. Biraz sonra tekrar dene ya da aramayı Google Haritalar'da aç.|The map service isn't responding. Try again soon or open the search in Google Maps.|Der Kartendienst antwortet nicht. Versuche es später oder suche in Google Maps.|خدمة الخرائط لا تستجيب. حاول لاحقًا أو ابحث في خرائط Google.|Сервис карт не отвечает. Попробуй позже или ищи в Google Картах.
+{0} km içinde açık haritada kayıtlı başka mağaza yok.|No other shops on the open map within {0} km.|Keine weiteren Läden im Umkreis von {0} km.|لا متاجر أخرى مسجلة ضمن {0} كم.|В радиусе {0} км других магазинов нет.
+Yukarıdaki il listesine bakabilirsin.|You can check the province list above.|Sieh dir oben die Provinzliste an.|يمكنك مراجعة قائمة المحافظات أعلاه.|Посмотри список провинций выше.
+Arama Yarıçapını {0} km'ye Çıkar|Extend radius to {0} km|Radius auf {0} km erweitern|وسّع النطاق إلى {0} كم|Увеличить радиус до {0} км
+Yakındaki mağazalar alınırken bir sorun oluştu. Lütfen tekrar dene.|Something went wrong loading nearby shops. Please try again.|Fehler beim Laden der Läden. Bitte erneut versuchen.|حدثت مشكلة أثناء جلب المتاجر. حاول مجددًا.|Ошибка загрузки магазинов. Попробуй ещё раз.
+Arama yarıçapı {0} km olarak güncellendi.|Search radius set to {0} km.|Suchradius: {0} km.|تم ضبط النطاق على {0} كم.|Радиус поиска: {0} км.
+{0} çevresi aranıyor…|Searching around {0}…|Suche rund um {0}…|جارٍ البحث حول {0}…|Ищем рядом: {0}…
+Mağaza listesi şu an alınamadı.|Shop list isn't available right now.|Ladenliste gerade nicht verfügbar.|قائمة المتاجر غير متاحة الآن.|Список магазинов сейчас недоступен.
+En yakın parfümeriler üstte.|Nearest perfumeries first.|Nächste Parfümerien zuerst.|الأقرب أولًا.|Ближайшие — сверху.
+Tarayıcın konum servisini desteklemiyor. Bulunduğun yeri yazabilirsin.|Your browser doesn't support location. You can type where you are.|Dein Browser unterstützt keinen Standort. Gib deinen Ort ein.|متصفحك لا يدعم الموقع. اكتب مكانك.|Браузер не поддерживает геолокацию. Напиши, где ты.
+Konum alınıyor...|Getting location...|Standort wird ermittelt...|جارٍ تحديد الموقع...|Определяем место...
+Konum izni bekleniyor. Verin yalnızca anlık sorgu için kullanılacak, kaydedilmeyecek.|Waiting for permission. Your data is used only for this query and not stored.|Warte auf Freigabe. Daten werden nur für diese Abfrage genutzt, nicht gespeichert.|بانتظار الإذن. تُستخدم بياناتك لهذا الاستعلام فقط ولا تُحفظ.|Ждём разрешения. Данные нужны только для запроса и не сохраняются.
+Anlık konumun alındı (kaydedilmedi). En yakın parfümcüler listeleniyor.|Got your location (not stored). Listing the nearest shops.|Standort erhalten (nicht gespeichert). Nächste Parfümerien werden gelistet.|تم تحديد موقعك (دون حفظ). جارٍ عرض أقرب المتاجر.|Место получено (не сохранено). Показываем ближайшие магазины.
+Konum izni verilmedi. Bulunduğun yeri yazarak da yakındaki parfümcüleri görebilirsin.|Location denied. You can also type where you are.|Standort abgelehnt. Du kannst deinen Ort auch eingeben.|لم يُمنح الإذن. يمكنك كتابة مكانك بدلًا من ذلك.|Доступ не дан. Можно просто написать, где ты.
+Cihazından konum alınamadı. Bulunduğun yeri yazarak devam edebilirsin.|Couldn't get your location. Type where you are to continue.|Standort nicht verfügbar. Gib deinen Ort ein.|تعذّر تحديد الموقع من جهازك. اكتب مكانك للمتابعة.|Не удалось определить место. Напиши, где ты.
+Konum isteği zaman aşımına uğradı. Tekrar dene ya da bulunduğun yeri yaz.|Location timed out. Try again or type where you are.|Zeitüberschreitung. Erneut versuchen oder Ort eingeben.|انتهت مهلة تحديد الموقع. حاول مجددًا أو اكتب مكانك.|Время вышло. Попробуй снова или напиши, где ты.
+{0} çevresindeki parfümcüler listeleniyor.|Listing shops around {0}.|Parfümerien rund um {0}.|عرض المتاجر حول {0}.|Магазины рядом: {0}.
+Yazdığın yer aranıyor…|Looking up your place…|Ort wird gesucht…|جارٍ البحث عن المكان…|Ищем место…
+Bu yeri bulamadık. İlçe veya şehir adını da ekleyip tekrar dene.|We couldn't find this place. Add the district or city and try again.|Ort nicht gefunden. Ergänze Bezirk oder Stadt.|لم نجد هذا المكان. أضف اسم الحي أو المدينة وحاول مجددًا.|Место не найдено. Добавь район или город и попробуй снова.
+{0} için listeliyoruz.|Listing for {0}.|Liste für {0}.|نعرض النتائج لـ {0}.|Показываем для: {0}.
+Başka bir yeri kastettiysen aşağıdan seç.|If you meant another place, choose below.|Anderer Ort gemeint? Wähle unten.|إن قصدت مكانًا آخر فاختر من الأسفل.|Если имелось в виду другое место, выбери ниже.
+Adres aranamadı. Lütfen tekrar dene.|Address search failed. Please try again.|Adresssuche fehlgeschlagen. Bitte erneut versuchen.|تعذّر البحث عن العنوان. حاول مجددًا.|Не удалось найти адрес. Попробуй ещё раз.
+Teninde denemek istediğin koku: {0}|Scent you want to try: {0}|Duft, den du testen möchtest: {0}|العطر الذي تريد تجربته: {0}|Аромат, который хочешь попробовать: {0}
+Kullanmadım|Haven't worn it|Nicht getragen|لم أستخدمه|Не носил
+Bayıldım|Loved it|Geliebt|أحببته جدًا|Обожаю
+Beğendim|Liked it|Gemocht|أعجبني|Нравится
+Bana uymadı|Not for me|Nichts für mich|لم يناسبني|Не моё
+{0} parfüm işaretledin.|Perfumes marked: {0}.|Markierte Parfums: {0}.|العطور المعلّمة: {0}.|Отмечено ароматов: {0}.
+Önerilerin buna göre şekilleniyor.|Your suggestions follow this.|Deine Vorschläge richten sich danach.|تتشكل اقتراحاتك حسب ذلك.|Советы учитывают это.
+Henüz parfüm işaretlemedin.|You haven't marked any perfumes yet.|Noch keine Parfums markiert.|لم تعلّم أي عطر بعد.|Пока ничего не отмечено.
+Parfümü Gör|View perfume|Parfum ansehen|شاهد العطر|Смотреть аромат
+{0} sayfasını aç|Open {0} page|Seite {0} öffnen|افتح صفحة {0}|Открыть страницу {0}
+Bu işaret kaydedilemedi. Bir grupta en fazla 20 parfüm tutabilirsin.|Couldn't save. You can keep up to 20 perfumes per group.|Nicht gespeichert. Höchstens 20 Parfums pro Gruppe.|تعذّر الحفظ. الحد 20 عطرًا لكل مجموعة.|Не сохранено. В группе — до 20 ароматов.
+Aramana uyan parfüm bulunamadı.|No perfume matches your search.|Kein Parfum gefunden.|لا عطر يطابق بحثك.|Ничего не найдено.
+İnternet bağlantısı yok. Bağlantın geri geldiğinde tekrar deneyebilirsin.|No internet connection. Try again when you're back online.|Keine Internetverbindung. Versuche es später erneut.|لا اتصال بالإنترنت. حاول عند عودة الاتصال.|Нет интернета. Попробуй, когда связь вернётся.
+İnternet bağlantısı hâlâ algılanamıyor.|Still no internet connection.|Immer noch keine Verbindung.|لا يزال الاتصال مقطوعًا.|Интернета всё ещё нет.
+İnternet bağlantısı yeniden kuruldu.|You're back online.|Wieder online.|عاد الاتصال بالإنترنت.|Интернет снова есть.
+Hesabım, {0}|My account, {0}|Mein Konto, {0}|حسابي، {0}|Мой аккаунт, {0}
+Şu anki şifren yanlış.|Your current password is wrong.|Aktuelles Passwort ist falsch.|كلمة المرور الحالية خاطئة.|Текущий пароль неверный.
+Şifren yanlış.|Wrong password.|Falsches Passwort.|كلمة المرور خاطئة.|Неверный пароль.
+Bu istek kabul edilmedi. Sayfayı yenileyip tekrar dene.|Request rejected. Refresh the page and try again.|Anfrage abgelehnt. Seite neu laden und erneut versuchen.|رُفض الطلب. حدّث الصفحة وحاول مجددًا.|Запрос отклонён. Обнови страницу и попробуй снова.
+Bu işlem için giriş yapmalısın.|You need to log in for this.|Dafür musst du angemeldet sein.|يجب تسجيل الدخول لهذا.|Для этого нужно войти.
+Adın 2 ile 40 karakter arasında olmalı.|Your name must be 2 to 40 characters.|Dein Name: 2 bis 40 Zeichen.|يجب أن يكون اسمك بين 2 و40 حرفًا.|Имя — от 2 до 40 символов.
+Üye olmak için bilgilerinin saklanmasını onaylamalısın.|To sign up you must agree to your data being stored.|Zur Registrierung musst du der Speicherung zustimmen.|للتسجيل يجب الموافقة على حفظ بياناتك.|Для регистрации нужно согласие на хранение данных.
+E-posta gönderimi şu an kullanılamıyor.|Email isn't available right now.|E-Mail-Versand derzeit nicht verfügbar.|إرسال البريد غير متاح الآن.|Отправка почты сейчас недоступна.
+Bağlantının süresi dolmuş veya kullanılmış. Yeni bir bağlantı iste.|The link has expired or been used. Request a new one.|Link abgelaufen oder benutzt. Fordere einen neuen an.|انتهت صلاحية الرابط أو استُخدم. اطلب رابطًا جديدًا.|Ссылка устарела или использована. Запроси новую.
+E-posta veya şifre yanlış.|Wrong email or password.|E-Mail oder Passwort falsch.|البريد أو كلمة المرور خاطئة.|Неверная почта или пароль.
+Bu e-posta ile bir hesap var. Giriş yapmayı dene.|There's already an account with this email. Try logging in.|Mit dieser E-Mail gibt es schon ein Konto. Melde dich an.|يوجد حساب بهذا البريد. جرّب تسجيل الدخول.|Аккаунт с этой почтой уже есть. Попробуй войти.
+Geçerli bir e-posta adresi yaz.|Enter a valid email address.|Gib eine gültige E-Mail ein.|اكتب بريدًا إلكترونيًا صالحًا.|Введи корректный адрес почты.
+Şifre yenileme şu an kullanılamıyor.|Password reset isn't available right now.|Zurücksetzen derzeit nicht verfügbar.|تجديد كلمة المرور غير متاح الآن.|Сброс пароля сейчас недоступен.
+Şifren en az {0} karakter olmalı.|Your password must be at least {0} characters.|Mindestens {0} Zeichen.|يجب ألا تقل كلمة المرور عن {0} أحرف.|Пароль — не короче {0} символов.
+Bu şifre çok kolay tahmin edilir. Birkaç kelimeyi yan yana yazmayı dene.|This password is too easy to guess. Try a few words together.|Zu leicht zu erraten. Versuche mehrere Wörter hintereinander.|كلمة المرور سهلة التخمين. جرّب بضع كلمات متتالية.|Пароль слишком простой. Попробуй несколько слов подряд.
+Şifren adınla veya e-postanla aynı olmasın.|Your password can't match your name or email.|Passwort darf nicht Name oder E-Mail sein.|يجب ألا تطابق كلمة المرور اسمك أو بريدك.|Пароль не должен совпадать с именем или почтой.
+Günlük kaydı bulunamadı.|Diary entry not found.|Tagebucheintrag nicht gefunden.|سجل اليوميات غير موجود.|Запись не найдена.
+Adını tek satırda yaz.|Write your name on one line.|Schreib deinen Namen in eine Zeile.|اكتب اسمك في سطر واحد.|Напиши имя в одну строку.
+İstek işlenemedi.|The request couldn't be processed.|Anfrage nicht verarbeitet.|تعذّرت معالجة الطلب.|Запрос не обработан.
+İstenen kaynak bulunamadı.|Not found.|Nicht gefunden.|غير موجود.|Не найдено.
+Gönderilen bilgiler geçersiz veya eksik. Alanları kontrol edip tekrar dene.|Some information is missing or invalid. Check the fields and try again.|Angaben fehlen oder sind ungültig. Prüfe die Felder.|بيانات ناقصة أو غير صالحة. تحقق من الحقول وحاول مجددًا.|Данные неполные или неверные. Проверь поля и попробуй снова.
+Beklenmeyen bir sunucu hatası oluştu. Kısa süre sonra tekrar dene.|Unexpected server error. Try again shortly.|Unerwarteter Serverfehler. Versuche es gleich erneut.|خطأ غير متوقع في الخادم. حاول بعد قليل.|Неожиданная ошибка сервера. Попробуй чуть позже.
+Çok fazla istek gönderdin. Kısa süre sonra tekrar dene.|Too many requests. Try again shortly.|Zu viele Anfragen. Versuche es gleich erneut.|طلبات كثيرة جدًا. حاول بعد قليل.|Слишком много запросов. Попробуй чуть позже.
+Adres araması şu an yanıt vermiyor. Listeden şehir seçebilirsin.|Address search isn't responding. Choose a city from the list.|Adresssuche antwortet nicht. Wähle eine Stadt aus der Liste.|البحث عن العناوين لا يستجيب. اختر مدينة من القائمة.|Поиск адресов не отвечает. Выбери город из списка.
+Konumun yalnızca anlık sorgu için kullanıldı, kaydedilmedi.|Your location was used only for this query and not stored.|Dein Standort wurde nur für diese Abfrage genutzt.|استُخدم موقعك لهذا الاستعلام فقط ولم يُحفظ.|Место использовано только для запроса и не сохранено.
+Adresi haritada görebilirsin|See the address on the map|Adresse siehe Karte|يمكنك رؤية العنوان على الخريطة|Адрес смотри на карте
+{0}, {1} km içinde {2} parfümeri.|{0}, within {1} km. Perfumeries: {2}.|{0}, im Umkreis von {1} km. Parfümerien: {2}.|{0}، ضمن {1} كم. متاجر العطور: {2}.|{0}, в радиусе {1} км парфюмерных: {2}.
+{0}, {1} km içinde {2} parfümeri ve {3} kozmetik mağazası.|{0}, within {1} km. Perfumeries: {2}, cosmetics shops: {3}.|{0}, im Umkreis von {1} km. Parfümerien: {2}, Kosmetikläden: {3}.|{0}، ضمن {1} كم. متاجر العطور: {2}، متاجر التجميل: {3}.|{0}, в радиусе {1} км парфюмерных: {2}, косметических: {3}.
+Bu yasal metin yalnızca Türkçe olarak yayımlanır.|This legal text is available only in Turkish.|Dieser Rechtstext ist nur auf Türkisch verfügbar.|هذا النص القانوني متاح بالتركية فقط.|Этот юридический текст доступен только на турецком.
+Üst Nota: {0}|Top note: {0}|Kopfnote: {0}|العليا: {0}|Верх: {0}
+Kalp Nota: {0}|Heart note: {0}|Herznote: {0}|القلب: {0}|Сердце: {0}
+Dip Nota: {0}|Base note: {0}|Basisnote: {0}|القاعدة: {0}|База: {0}
+Kozmetik|Cosmetics|Kosmetik|مستحضرات تجميل|Косметика
+Telefon Et|Call|Anrufen|اتصل|Позвонить
+1 saatten az|Less than 1 hour|Unter 1 Stunde|أقل من ساعة|Меньше часа

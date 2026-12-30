@@ -1,3 +1,5 @@
+import { getLocale } from "./i18n.js?v=35";
+
 /** Kısa öğe oluşturucu. Metin her zaman textContent ile yazılır, HTML olarak yorumlanmaz. */
 export function make(tag, className = "", text = "", props = {}) {
   const node = document.createElement(tag);
@@ -40,5 +42,5 @@ export function formatDay(value) {
   const date = new Date(value.length === 10 ? `${value}T12:00:00` : value);
   return Number.isNaN(date.getTime())
     ? ""
-    : date.toLocaleDateString("tr-TR", { day: "numeric", month: "long", year: "numeric" });
+    : date.toLocaleDateString(getLocale(), { day: "numeric", month: "long", year: "numeric" });
 }

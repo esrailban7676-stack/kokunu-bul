@@ -37,7 +37,7 @@
 
 .search-clear-btn {
   position: absolute;
-  right: 0.55rem;
+  inset-inline-end: 0.55rem;
   width: 30px;
   height: 30px;
   border: 0;

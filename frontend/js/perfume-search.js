@@ -1,3 +1,5 @@
+import { toTurkish } from "./i18n.js?v=35";
+
 /** Büyük/küçük harf, Türkçe karakter ve aksan farklarını aramada eşitler. */
 export function normalizeText(text) {
   return String(text || "")
@@ -10,6 +12,13 @@ export function normalizeText(text) {
 
 /** Ada göre eşleşenler önce, notaya göre eşleşenler sonra gelir. */
 export function searchPerfumes(catalog, rawQuery, limit) {
+  const found = searchTurkish(catalog, rawQuery, limit);
+  const turkish = toTurkish(rawQuery.trim());
+  if (found.length >= limit || turkish === rawQuery.trim()) return found;
+  return [...new Set([...found, ...searchTurkish(catalog, turkish, limit)])].slice(0, limit);
+}
+
+function searchTurkish(catalog, rawQuery, limit) {
   const query = normalizeText(rawQuery.trim());
   if (!query) return [];
   return catalog

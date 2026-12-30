@@ -113,7 +113,7 @@ class Phase2Tests(unittest.IsolatedAsyncioTestCase):
         async with httpx.AsyncClient(transport=transport, base_url="http://test") as client:
             page = await client.get("/quiz.html")
             self.assertEqual(page.status_code, 200)
-            self.assertIn("Adım 1 / 8", page.text)
+            self.assertIn("Adım 1 / 9", page.text)
             self.assertEqual(page.headers.get("X-Frame-Options"), "DENY")
 
             script = await client.get("/js/quiz.js")

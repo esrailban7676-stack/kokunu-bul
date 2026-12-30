@@ -192,7 +192,7 @@
 .form-feedback.is-error { display: block; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
 .form-feedback.is-success { display: block; background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; }
 
-.hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.hp-field { position: absolute; inset-inline-start: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 
 @media (min-width: 640px) {
   .review-modal-backdrop { align-items: center; padding: 1.25rem; }

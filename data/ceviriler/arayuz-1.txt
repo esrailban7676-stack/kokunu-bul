@@ -1,0 +1,278 @@
+# tr | en | de | ar | ru   ({0}, {1}: sayfada değişen parçalar)
+Kokunu Bul — Sana En Çok Yakışan Parfümü Keşfet|Kokunu Bul — Discover the perfume that suits you best|Kokunu Bul — Entdecke das Parfum, das zu dir passt|Kokunu Bul — اكتشف العطر الأنسب لك|Kokunu Bul — найди свой идеальный аромат
+İçeriğe geç|Skip to content|Zum Inhalt springen|انتقل إلى المحتوى|Перейти к содержанию
+Kokunu Bul ana sayfa|Kokunu Bul home page|Kokunu Bul Startseite|الصفحة الرئيسية لموقع Kokunu Bul|Главная страница Kokunu Bul
+Ana gezinme|Main navigation|Hauptnavigation|التنقل الرئيسي|Основная навигация
+Dil|Language|Sprache|اللغة|Язык
+Ana Sayfa|Home|Start|الرئيسية|Главная
+Test|Quiz|Test|الاختبار|Тест
+Katalog|Catalog|Katalog|الكتالوج|Каталог
+Hediye Seç|Gift finder|Geschenk|اختر هدية|Подарок
+Parfümcüler|Shops|Parfümerien|المتاجر|Магазины
+Favorilerim|Favorites|Favoriten|مفضلتي|Избранное
+Tüm Özellikler|All features|Alle Funktionen|كل الميزات|Все функции
+Günün Kokusu|Scent of the day|Duft des Tages|عطر اليوم|Аромат дня
+Bugünkü havaya göre bir öneri al.|Get a pick based on today's weather.|Hol dir einen Tipp passend zum heutigen Wetter.|احصل على اقتراح حسب طقس اليوم.|Получи совет по сегодняшней погоде.
+Nota Kaşifi|Note explorer|Noten-Finder|مستكشف النفحات|Поиск по нотам
+Sevdiğin notayı yaz, içinde geçen parfümleri gör.|Type a note you love and see the perfumes that contain it.|Gib deine Lieblingsnote ein und sieh passende Parfums.|اكتب نفحة تحبها لترى العطور التي تحتويها.|Введи любимую ноту и смотри ароматы с ней.
+Nota Ansiklopedisi|Note encyclopedia|Notenlexikon|موسوعة النفحات|Энциклопедия нот
+Hangi nota nasıl kokar, nerede geçer, öğren.|Learn how each note smells and where it appears.|Erfahre, wie jede Note riecht und wo sie vorkommt.|تعرّف كيف تفوح كل نفحة وأين توجد.|Узнай, как пахнет каждая нота и где она встречается.
+Karşılaştır|Compare|Vergleichen|قارن|Сравнить
+Katalogda Kıyasla düğmesine bas, üç parfümü yan yana koy.|Press Compare in the catalog and put three perfumes side by side.|Tippe im Katalog auf Vergleichen und stelle drei Parfums nebeneinander.|اضغط «قارن» في الكتالوج وضع ثلاثة عطور جنبًا إلى جنب.|Нажми «Сравнить» в каталоге и поставь рядом три аромата.
+Koku Kimliğin|Your scent identity|Deine Duftidentität|هويتك العطرية|Твой ароматный портрет
+Testi çöz, sonucunu kart yapıp paylaş.|Take the quiz and share your result as a card.|Mach den Test und teile dein Ergebnis als Karte.|أجرِ الاختبار وشارك نتيجتك كبطاقة.|Пройди тест и поделись результатом в виде карточки.
+Kullandığın Kokular|Scents you have used|Deine bisherigen Düfte|العطور التي استخدمتها|Ароматы, которые ты носил
+Şişeleri işaretle, sana göre yeni keşifler çıksın.|Mark the bottles to get new discoveries made for you.|Markiere die Flakons und entdecke Neues für dich.|علّم الزجاجات لتظهر لك اكتشافات تناسبك.|Отметь флаконы и получи новые находки для себя.
+Koku Günlüğü|Scent diary|Dufttagebuch|يوميات العطور|Дневник ароматов
+Üye ol, hangi gün ne sıktığını not et.|Sign up and note what you wore each day.|Melde dich an und notiere, was du wann trägst.|سجّل ودوّن ما وضعته كل يوم.|Зарегистрируйся и записывай, что носишь каждый день.
+Parfümcüye Göster|Show the perfumer|In der Parfümerie zeigen|اعرضه على البائع|Показать парфюмеру
+Parfümün sayfasındaki bağlantıdan QR reçetesini aç.|Open the QR recipe from the link on the perfume's page.|Öffne das QR-Rezept über den Link auf der Parfumseite.|افتح وصفة QR من الرابط في صفحة العطر.|Открой QR-рецепт по ссылке на странице аромата.
+Yorumlar|Reviews|Bewertungen|التعليقات|Отзывы
+Kullananların ne dediğini oku.|Read what people who wear it say.|Lies, was andere sagen.|اقرأ ما يقوله من جرّبوه.|Читай, что говорят те, кто его носит.
+Sorular ve İletişim|Questions and contact|Fragen und Kontakt|الأسئلة والتواصل|Вопросы и контакты
+Merak ettiğini oku ya da bize yaz.|Read the answers or write to us.|Lies die Antworten oder schreib uns.|اقرأ الإجابات أو راسلنا.|Прочитай ответы или напиши нам.
+Giriş Yap|Log in|Anmelden|دخول|Войти
+Her kokunun bir rengi var.|Every scent has a color.|Jeder Duft hat eine Farbe.|لكل عطر لون.|У каждого аромата есть цвет.
+Seninki hangisi?|Which one is yours?|Welche ist deine?|ما لونك؟|А какой твой?
+Cildine, mevsime ve sevdiğin notalara göre imza parfümünü 1 dakikada bul.|Find your signature perfume in 1 minute, based on your skin, the season and the notes you love.|Finde deinen Signaturduft in 1 Minute, passend zu Haut, Jahreszeit und Lieblingsnoten.|اعثر على عطرك المميز في دقيقة حسب بشرتك والموسم ونفحاتك المفضلة.|Найди свой аромат за 1 минуту — по типу кожи, сезону и любимым нотам.
+Kokumu Bul|Find my scent|Meinen Duft finden|اعثر على عطري|Найти мой аромат
+Kataloğu Gez|Browse the catalog|Katalog ansehen|تصفّح الكتالوج|Смотреть каталог
+Pembe güllerin yanında cam parfüm şişesi|Glass perfume bottle next to pink roses|Glasflakon neben rosa Rosen|زجاجة عطر بجانب ورود وردية|Стеклянный флакон рядом с розовыми розами
+Çiçeksi|Floral|Blumig|زهري|Цветочный
+Gül, şakayık, yasemin|Rose, peony, jasmine|Rose, Pfingstrose, Jasmin|ورد، فاوانيا، ياسمين|Роза, пион, жасмин
+Örneğin {0}|For example {0}|Zum Beispiel {0}|مثلًا {0}|Например, {0}
+Koku ailesi seç|Choose a scent family|Duftfamilie wählen|اختر عائلة عطرية|Выбери семейство ароматов
+Narenciye|Citrus|Zitrus|حمضيات|Цитрусовые
+Deniz|Marine|Meer|بحري|Морской
+Aromatik|Aromatic|Aromatisch|عطري عشبي|Ароматический
+Baharatlı|Spicy|Würzig|حار بالتوابل|Пряный
+Gurme|Gourmand|Gourmand|حلويات|Гурманский
+Ferah kokular sıcakta, yoğun kokular soğukta daha iyi durur. O yüzden bulunduğun yerin havasına bakıp her gün bir parfüm seçiyoruz.|Fresh scents work better in the heat and rich ones in the cold. So we check your local weather and pick a perfume every day.|Frische Düfte passen besser zu Hitze, schwere zu Kälte. Deshalb wählen wir täglich ein Parfum nach deinem Wetter.|العطور المنعشة أنسب للحر والكثيفة للبرد، لذا ننظر إلى طقس مكانك ونختار عطرًا كل يوم.|Свежие ароматы лучше в жару, плотные — в холод. Поэтому каждый день мы выбираем аромат по твоей погоде.
+Bugüne uygun kokuyu seçiyoruz…|Choosing the right scent for today…|Wir wählen den Duft für heute…|نختار العطر المناسب لليوم…|Подбираем аромат на сегодня…
+Detayları Gör|See details|Details ansehen|عرض التفاصيل|Подробнее
+Bugün Bunu Sıktım|I wore this today|Heute getragen|وضعته اليوم|Сегодня ношу его
+Başka Öner|Suggest another|Anderer Vorschlag|اقترح غيره|Предложить другой
+Şehrin|Your city|Deine Stadt|مدينتك|Твой город
+Seç|Choose|Wählen|اختر|Выбери
+Konumumu kullan|Use my location|Meinen Standort nutzen|استخدم موقعي|Использовать моё местоположение
+Konumun yalnızca hava durumuna bakmak için kullanılır, kaydedilmez. Hava bilgisi:|Your location is used only to check the weather and is not stored. Weather data:|Dein Standort dient nur der Wetterabfrage und wird nicht gespeichert. Wetterdaten:|يُستخدم موقعك لمعرفة الطقس فقط ولا يُحفظ. بيانات الطقس:|Местоположение нужно только для погоды и не сохраняется. Данные о погоде:
+Bugün nasıl kokmak istersin?|How do you want to smell today?|Wie möchtest du heute duften?|كيف تريد أن تفوح اليوم؟|Как ты хочешь пахнуть сегодня?
+Ferah|Fresh|Frisch|منعش|Свежий
+Limon, neroli, deniz tuzu|Lemon, neroli, sea salt|Zitrone, Neroli, Meersalz|ليمون، نيرولي، ملح البحر|Лимон, нероли, морская соль
+Romantik|Romantic|Romantisch|رومانسي|Романтичный
+Şakayık, gül, şeftali|Peony, rose, peach|Pfingstrose, Rose, Pfirsich|فاوانيا، ورد، خوخ|Пион, роза, персик
+Gizemli|Mysterious|Geheimnisvoll|غامض|Загадочный
+Tütsü, abanoz, paçuli|Incense, ebony, patchouli|Weihrauch, Ebenholz, Patschuli|بخور، أبنوس، باتشولي|Благовония, эбен, пачули
+Tatlı|Sweet|Süß|حلو|Сладкий
+Vanilya, kahve, tonka|Vanilla, coffee, tonka|Vanille, Kaffee, Tonka|فانيليا، قهوة، تونكا|Ваниль, кофе, тонка
+Mevsimin kokuları|Scents of the season|Düfte der Saison|عطور الموسم|Ароматы сезона
+Mevsim seç|Choose a season|Jahreszeit wählen|اختر الموسم|Выбери сезон
+Her mevsim|All seasons|Alle Jahreszeiten|كل المواسم|Все сезоны
+Her Mevsim|All seasons|Alle Jahreszeiten|كل المواسم|Все сезоны
+Kış|Winter|Winter|شتاء|Зима
+İlkbahar|Spring|Frühling|ربيع|Весна
+Yaz|Summer|Sommer|صيف|Лето
+Sonbahar|Autumn|Herbst|خريف|Осень
+Kimin için|For whom|Für wen|لمن|Для кого
+Herkes|Everyone|Alle|الجميع|Для всех
+Kadın|Women|Damen|نسائي|Женский
+Erkek|Men|Herren|رجالي|Мужской
+Unisex|Unisex|Unisex|للجنسين|Унисекс
+Hepsini katalogda gör|See all in the catalog|Alle im Katalog ansehen|شاهد الكل في الكتالوج|Смотреть все в каталоге
+Kokunla neler yapabilirsin?|What can you do here?|Was kannst du hier machen?|ماذا يمكنك أن تفعل هنا؟|Что здесь можно делать?
+Sevdiğin notayı seç, içinde geçen bütün parfümleri gör.|Pick a note you love and see every perfume that has it.|Wähle eine Lieblingsnote und sieh alle Parfums damit.|اختر نفحة تحبها وشاهد كل العطور التي تحتويها.|Выбери любимую ноту и смотри все ароматы с ней.
+Kararsız kaldığın iki üç parfümü yan yana koy.|Put the two or three you can't decide between side by side.|Stelle zwei, drei Favoriten nebeneinander.|ضع العطرين أو الثلاثة التي تحتار بينها جنبًا إلى جنب.|Поставь рядом два-три аромата, между которыми сомневаешься.
+Test sonucunu şık bir karta dönüştür, arkadaşlarınla paylaş.|Turn your quiz result into a stylish card and share it.|Mach aus deinem Ergebnis eine schicke Karte zum Teilen.|حوّل نتيجتك إلى بطاقة أنيقة وشاركها مع أصدقائك.|Преврати результат в стильную карточку и поделись.
+Dingin Lavanta|Calm Lavender|Ruhiger Lavendel|لافندر هادئ|Спокойная лаванда
+Aromatik, temiz, sakin|Aromatic, clean, calm|Aromatisch, sauber, ruhig|عطري، نظيف، هادئ|Ароматный, чистый, спокойный
+Yakındaki Parfümcüler|Nearby shops|Parfümerien in der Nähe|المتاجر القريبة|Магазины рядом
+Sana en yakın mağazayı bul, QR reçeteni göster, teninde dene.|Find the nearest shop, show your QR recipe and try it on your skin.|Finde den nächsten Laden, zeig dein QR-Rezept und teste auf der Haut.|اعثر على أقرب متجر واعرض وصفة QR وجرّبه على بشرتك.|Найди ближайший магазин, покажи QR-рецепт и попробуй на коже.
+Dört soruda ona yakışan parfümü bul, bağlantıyı paylaşıp fikir al.|Find their perfume in four questions, then share the link for opinions.|Finde in vier Fragen das passende Parfum und hol dir per Link Meinungen.|اعثر على العطر المناسب له في أربعة أسئلة وشارك الرابط لأخذ الآراء.|Подбери аромат за четыре вопроса и поделись ссылкой, чтобы узнать мнение.
+Hangilerini kullandın?|Which ones have you worn?|Welche hast du schon getragen?|أيها استخدمت؟|Какие ты уже носил?
+Şişeye dokun: bir kez bayıldım, iki kez beğendim, üç kez bana uymadı.|Tap a bottle: once for loved it, twice for liked it, three times for not for me.|Tippe auf den Flakon: einmal geliebt, zweimal gemocht, dreimal nichts für mich.|المس الزجاجة: مرة «أحببته جدًا»، مرتين «أعجبني»، ثلاثًا «لم يناسبني».|Нажми на флакон: раз — обожаю, два — нравится, три — не моё.
+İşaretleri Sıfırla|Reset marks|Markierungen löschen|امسح العلامات|Сбросить отметки
+Başka bir parfüm veya nota ara|Search another perfume or note|Anderes Parfum oder Note suchen|ابحث عن عطر أو نفحة أخرى|Найти другой аромат или ноту
+Kullandığın parfümü ara|Search a perfume you've worn|Getragenes Parfum suchen|ابحث عن عطر استخدمته|Найди аромат, который носил
+Beğendiklerine göre üç yeni keşif|Three new finds based on what you like|Drei neue Entdeckungen nach deinem Geschmack|ثلاثة اكتشافات جديدة حسب ذوقك|Три новинки по твоему вкусу
+Kullananlar ne diyor?|What do people say?|Was sagen andere?|ماذا يقول المستخدمون؟|Что говорят другие?
+Birkaç soru sonra imza kokun belli.|A few questions and you'll know your signature scent.|Nach ein paar Fragen kennst du deinen Signaturduft.|بضعة أسئلة وتعرف عطرك المميز.|Несколько вопросов — и твой аромат найден.
+Favori parfümlerim|My favorite perfumes|Meine Lieblingsparfums|عطوري المفضلة|Мои любимые ароматы
+Favoriler penceresini kapat|Close favorites|Favoriten schließen|إغلاق المفضلة|Закрыть избранное
+Kapat|Close|Schließen|إغلاق|Закрыть
+Alt gezinme|Footer navigation|Fußnavigation|تنقل أسفل الصفحة|Нижняя навигация
+Koku Testi|Scent quiz|Dufttest|اختبار العطر|Тест на аромат
+İletişim|Contact|Kontakt|تواصل معنا|Контакты
+Gizlilik|Privacy|Datenschutz|الخصوصية|Конфиденциальность
+Kullanım Koşulları|Terms of use|Nutzungsbedingungen|شروط الاستخدام|Условия использования
+© 2026 Kokunu Bul. Bağımsız bir keşif sitesidir; adı geçen markalarla bağlantısı yoktur.|© 2026 Kokunu Bul. An independent discovery site, not affiliated with the brands mentioned.|© 2026 Kokunu Bul. Unabhängige Entdeckungsseite ohne Verbindung zu den genannten Marken.|© 2026 Kokunu Bul. موقع اكتشاف مستقل لا صلة له بالعلامات المذكورة.|© 2026 Kokunu Bul. Независимый сайт, не связанный с упомянутыми брендами.
+Test ilerleme durumu|Quiz progress|Testfortschritt|تقدم الاختبار|Прогресс теста
+Adım {0} / {1}|Step {0} / {1}|Schritt {0} / {1}|الخطوة {0} / {1}|Шаг {0} / {1}
+Yükleniyor...|Loading...|Wird geladen...|جارٍ التحميل...|Загрузка...
+Geri|Back|Zurück|رجوع|Назад
+İleri|Next|Weiter|التالي|Далее
+Sana en çok yakışan parfümler|The perfumes that suit you best|Die Parfums, die am besten zu dir passen|العطور الأنسب لك|Ароматы, которые подходят тебе больше всего
+Testi Tekrar Çöz|Retake the quiz|Test wiederholen|أعد الاختبار|Пройти ещё раз
+Uyum yüzdesi, cevaplarını parfümün nota, mevsim ve kalıcılık bilgileriyle karşılaştıran tahminimizdir. Bazı görseller temsilîdir.|The match percentage is our estimate, comparing your answers with the perfume's notes, season and longevity. Some images are illustrative.|Der Prozentwert ist unsere Schätzung aus deinen Antworten und Noten, Saison und Haltbarkeit. Einige Bilder sind Symbolbilder.|نسبة التوافق تقدير منا يقارن إجاباتك بنفحات العطر وموسمه وثباته. بعض الصور تمثيلية.|Процент совпадения — наша оценка по твоим ответам, нотам, сезону и стойкости. Часть изображений условная.
+Parfüm Kataloğu|Perfume catalog|Parfumkatalog|كتالوج العطور|Каталог ароматов
+Parfümün adını, markasını ya da sevdiğin bir notayı yaz.|Type a perfume, a brand or a note you love.|Gib ein Parfum, eine Marke oder eine Lieblingsnote ein.|اكتب اسم عطر أو علامة أو نفحة تحبها.|Введи название, бренд или любимую ноту.
+Örneğin Sauvage, Chanel, vanilya|For example Sauvage, Chanel, vanilla|Zum Beispiel Sauvage, Chanel, Vanille|مثلًا Sauvage أو Chanel أو فانيليا|Например, Sauvage, Chanel, ваниль
+Parfüm, marka veya nota ara|Search perfume, brand or note|Parfum, Marke oder Note suchen|ابحث عن عطر أو علامة أو نفحة|Поиск аромата, бренда или ноты
+Aramayı temizle|Clear search|Suche leeren|امسح البحث|Очистить поиск
+Filtrele|Filter|Filtern|تصفية|Фильтр
+Koku karakteri|Scent character|Duftcharakter|طابع العطر|Характер аромата
+Koku karakteri filtresi|Scent character filter|Filter Duftcharakter|تصفية طابع العطر|Фильтр по характеру
+Mevsim|Season|Jahreszeit|الموسم|Сезон
+Mevsim filtresi|Season filter|Filter Jahreszeit|تصفية الموسم|Фильтр по сезону
+Kimin için filtresi|For whom filter|Filter Zielgruppe|تصفية الفئة|Фильтр: для кого
+Fiyat düzeyi|Price level|Preisklasse|مستوى السعر|Уровень цены
+Fiyat düzeyi filtresi|Price level filter|Filter Preisklasse|تصفية السعر|Фильтр по цене
+Kullanıcı puanı|User rating|Nutzerbewertung|تقييم المستخدمين|Оценка пользователей
+En düşük puan filtresi|Minimum rating filter|Filter Mindestbewertung|تصفية الحد الأدنى للتقييم|Фильтр по минимальной оценке
+Katalog yükleniyor…|Loading catalog…|Katalog wird geladen…|جارٍ تحميل الكتالوج…|Каталог загружается…
+Filtreleri Temizle|Clear filters|Filter löschen|امسح عوامل التصفية|Сбросить фильтры
+Parfümleri sırala|Sort perfumes|Parfums sortieren|رتّب العطور|Сортировать ароматы
+Önerilen sıra|Recommended|Empfohlen|المقترح|Рекомендуемые
+En çok yorumlanan|Most reviewed|Meistbewertet|الأكثر تعليقًا|Больше всего отзывов
+En yüksek puan|Highest rated|Beste Bewertung|الأعلى تقييمًا|Самая высокая оценка
+En yeni eklenen|Newest|Neueste|الأحدث|Новинки
+Parfüm listesi|Perfume list|Parfumliste|قائمة العطور|Список ароматов
+Daha Fazla Göster|Show more|Mehr anzeigen|عرض المزيد|Показать ещё
+Bazı görseller temsilîdir. Kalıcılık ve yayılım tahminîdir.|Some images are illustrative. Longevity and sillage are estimates.|Einige Bilder sind Symbolbilder. Haltbarkeit und Sillage sind geschätzt.|بعض الصور تمثيلية. الثبات والفوحان تقديريان.|Часть изображений условная. Стойкость и шлейф — оценочные.
+Karşılaştırma çubuğu|Comparison bar|Vergleichsleiste|شريط المقارنة|Панель сравнения
+Karşılaştırma listesini temizle|Clear comparison list|Vergleichsliste leeren|امسح قائمة المقارنة|Очистить список сравнения
+Temizle|Clear|Leeren|مسح|Очистить
+Seçili parfümleri yan yana karşılaştır|Compare selected perfumes side by side|Ausgewählte Parfums vergleichen|قارن العطور المختارة|Сравнить выбранные ароматы
+Karşılaştır ({0}/{1})|Compare ({0}/{1})|Vergleichen ({0}/{1})|قارن ({0}/{1})|Сравнить ({0}/{1})
+Yan yana karşılaştır|Side by side|Im Vergleich|مقارنة جنبًا إلى جنب|Сравнение
+Karşılaştırma penceresini kapat|Close comparison|Vergleich schließen|إغلاق المقارنة|Закрыть сравнение
+Hediye Parfüm Seç|Find a gift perfume|Parfum als Geschenk finden|اختر عطرًا هدية|Подобрать аромат в подарок
+Hediye edeceğin kişiyi düşün, dört soruyu cevapla. Sonucu bağlantıyla paylaşıp fikir alabilirsin.|Think of the person and answer four questions. You can share the result by link and ask for opinions.|Denk an die Person und beantworte vier Fragen. Das Ergebnis kannst du per Link teilen.|فكّر في الشخص وأجب عن أربعة أسئلة. يمكنك مشاركة النتيجة برابط لأخذ الآراء.|Подумай о человеке и ответь на четыре вопроса. Результатом можно поделиться по ссылке.
+Kimin için?|Who is it for?|Für wen?|لمن؟|Для кого?
+Fark etmez|Doesn't matter|Egal|لا يهم|Не важно
+Fark Etmez|Doesn't matter|Egal|لا يهم|Не важно
+Nasıl kokular sever?|What scents do they like?|Welche Düfte mag die Person?|أي العطور يحب؟|Какие ароматы ему нравятся?
+Vanilya, tatlı|Vanilla, sweet|Vanille, süß|فانيليا، حلو|Ваниль, сладкие
+Narenciye, taze|Citrus, fresh|Zitrus, frisch|حمضيات، منعش|Цитрус, свежие
+Odunsu, baharatlı|Woody, spicy|Holzig, würzig|خشبي، توابل|Древесные, пряные
+Emin değilim|Not sure|Nicht sicher|لست متأكدًا|Не уверен
+En çok nerede sıkar?|Where do they wear it most?|Wo wird es meist getragen?|أين يضعه أكثر؟|Где носит чаще всего?
+Her gün|Every day|Jeden Tag|كل يوم|Каждый день
+İşte|At work|Bei der Arbeit|في العمل|На работе
+Gece, davette|Evenings, parties|Abends, auf Feiern|مساءً وفي المناسبات|Вечером, на праздниках
+Sporda|Sports|Beim Sport|في الرياضة|В спорте
+Bütçen ne kadar?|What's your budget?|Wie hoch ist dein Budget?|ما ميزانيتك؟|Какой у тебя бюджет?
+Ekonomik|Budget|Günstig|اقتصادي|Бюджетный
+Orta|Mid-range|Mittel|متوسط|Средний
+Lüks|Luxury|Luxus|فاخر|Люкс
+Hediyeyi Bul|Find the gift|Geschenk finden|اعثر على الهدية|Найти подарок
+Hediye önerilerin|Your gift ideas|Deine Geschenkideen|اقتراحات هديتك|Идеи для подарка
+Sonucu Paylaş|Share result|Ergebnis teilen|شارك النتيجة|Поделиться результатом
+Bağlantıda yalnızca dört cevap yer alır. Bazı görseller temsilîdir.|The link holds only the four answers. Some images are illustrative.|Der Link enthält nur die vier Antworten. Einige Bilder sind Symbolbilder.|لا يحتوي الرابط إلا على الإجابات الأربع. بعض الصور تمثيلية.|В ссылке только четыре ответа. Часть изображений условная.
+Beğendiğin kokuyu almadan önce teninde dene. Sana en yakın parfümeri ve kozmetik mağazalarını gösterelim.|Try a scent on your skin before you buy. We'll show you the nearest perfume and cosmetics shops.|Teste den Duft vor dem Kauf auf der Haut. Wir zeigen dir die nächsten Parfümerien.|جرّب العطر على بشرتك قبل الشراء. سنعرض لك أقرب متاجر العطور والتجميل.|Попробуй аромат на коже до покупки. Покажем ближайшие магазины парфюмерии и косметики.
+Yakınımdaki Parfümcüleri Bul|Find shops near me|Parfümerien in meiner Nähe|اعثر على المتاجر القريبة|Найти магазины рядом
+Ya da bulunduğun yeri yaz|Or type where you are|Oder gib deinen Ort ein|أو اكتب مكانك|Или напиши, где ты
+Örneğin Moda Kadıköy, Kızılay, Forum Bornova|For example Moda Kadıköy, Kızılay, Forum Bornova|Zum Beispiel Moda Kadıköy, Kızılay, Forum Bornova|مثلًا Moda Kadıköy، Kızılay، Forum Bornova|Например, Moda Kadıköy, Kızılay, Forum Bornova
+Ara|Search|Suchen|بحث|Искать
+Ya da ilini seç|Or choose your province|Oder wähle deine Provinz|أو اختر محافظتك|Или выбери провинцию
+81 ilden birini seç|Choose one of 81 provinces|Eine von 81 Provinzen wählen|اختر واحدة من 81 محافظة|Выбери одну из 81 провинции
+Konumun yalnızca en yakın parfümcüleri listelemek için anlık kullanılır, asla kaydedilmez.|Your location is used only at that moment to list the nearest shops and is never stored.|Dein Standort wird nur kurz für die Liste genutzt und nie gespeichert.|يُستخدم موقعك لحظيًا لعرض أقرب المتاجر ولا يُحفظ أبدًا.|Местоположение используется только в моменте для списка магазинов и не сохраняется.
+Hızlı şehir ve ilçe seçimi|Quick city and district selection|Schnellauswahl Stadt und Bezirk|اختيار سريع للمدينة والحي|Быстрый выбор города и района
+Orijinal marka parfümler|Original brand perfumes|Original-Markenparfums|عطور العلامات الأصلية|Оригинальные брендовые ароматы
+Uygun fiyatlı parfüm markaları|Affordable perfume brands|Günstige Parfummarken|علامات عطور بأسعار مناسبة|Доступные парфюмерные бренды
+Bu markalar kendi parfümlerini satar.|These brands sell their own perfumes.|Diese Marken verkaufen eigene Parfums.|تبيع هذه العلامات عطورها الخاصة.|Эти бренды продают собственные ароматы.
+Bu mağazalarda deneyebileceğin parfümler|Perfumes you can try in these shops|Parfums, die du hier testen kannst|عطور يمكنك تجربتها في هذه المتاجر|Ароматы, которые можно попробовать здесь
+Notalar markaların kendi sitelerinden alındı, görseller temsilîdir. Çeşit şubeye göre değişir, gitmeden sor.|Notes come from the brands' own sites; images are illustrative. Stock varies by branch, so ask before you go.|Noten stammen von den Markenseiten, Bilder sind Symbolbilder. Das Sortiment variiert, frag vorher nach.|النفحات من مواقع العلامات والصور تمثيلية. يختلف المتوفر بين الفروع، اسأل قبل الذهاب.|Ноты взяты с сайтов брендов, изображения условные. Ассортимент зависит от филиала — уточни заранее.
+Adresler Aralık 2026 tarihlidir.|Addresses are from December 2026.|Adressen: Stand Dezember 2026.|العناوين بتاريخ ديسمبر 2026.|Адреса актуальны на декабрь 2026.
+İldeki diğer parfümcüleri haritada ara|Search other shops in this province on the map|Weitere Parfümerien der Provinz auf der Karte suchen|ابحث على الخريطة عن متاجر أخرى في المحافظة|Искать другие магазины провинции на карте
+Arama yarıçapı|Search radius|Suchradius|نطاق البحث|Радиус поиска
+{0} km|{0} km|{0} km|{0} كم|{0} км
+{0} m|{0} m|{0} m|{0} م|{0} м
+Harita ve mağaza listesi|Map and shop list|Karte und Ladenliste|الخريطة وقائمة المتاجر|Карта и список магазинов
+Yakındaki parfümcüler haritası|Map of nearby shops|Karte der Parfümerien|خريطة المتاجر القريبة|Карта ближайших магазинов
+Yakınındaki parfümcüleri görmek için konumunu paylaş, bulunduğun yeri yaz ya da yukarıdan bir ilçe seç.|To see nearby shops, share your location, type where you are or pick a district above.|Teile deinen Standort, gib deinen Ort ein oder wähle oben einen Bezirk.|لرؤية المتاجر القريبة شارك موقعك أو اكتب مكانك أو اختر حيًا من الأعلى.|Чтобы увидеть магазины рядом, поделись местоположением, напиши адрес или выбери район выше.
+Mağaza bilgileri © OpenStreetMap katkıcıları. Gitmeden önce çalışma saatini ve ürünün bulunup bulunmadığını sor.|Shop data © OpenStreetMap contributors. Check opening hours and stock before you go.|Ladendaten © OpenStreetMap-Mitwirkende. Prüfe vorher Öffnungszeiten und Verfügbarkeit.|بيانات المتاجر © مساهمو OpenStreetMap. تأكد من ساعات العمل وتوفر المنتج قبل الذهاب.|Данные о магазинах © участники OpenStreetMap. Заранее уточни часы работы и наличие.
+Hesabım|My account|Mein Konto|حسابي|Мой аккаунт
+Kokuların seninle gelsin.|Take your scents with you.|Deine Düfte, immer dabei.|عطورك ترافقك.|Твои ароматы всегда с тобой.
+Üye ol, favorilerin ve koku geçmişin her cihazında hazır olsun. Buradayken seçtiklerin hesabına eklenir.|Sign up to have your favorites and scent history on every device. What you've chosen here is added to your account.|Melde dich an, und Favoriten und Duftverlauf sind auf jedem Gerät da. Deine Auswahl hier wird übernommen.|سجّل لتجد مفضلتك وسجل عطورك على كل أجهزتك. ويُضاف ما اخترته هنا إلى حسابك.|Зарегистрируйся, и избранное с историей будут на всех устройствах. Выбранное здесь добавится в аккаунт.
+Hesap işlemi seç|Choose account action|Kontoaktion wählen|اختر إجراء الحساب|Выбери действие
+Kayıt Ol|Sign up|Registrieren|إنشاء حساب|Регистрация
+Adın|Your name|Dein Name|اسمك|Имя
+E-posta|Email|E-Mail|البريد الإلكتروني|Эл. почта
+Şifre|Password|Passwort|كلمة المرور|Пароль
+En az 8 karakter. Unutmayacağın birkaç kelime iyi çalışır.|At least 8 characters. A few words you'll remember work well.|Mindestens 8 Zeichen. Ein paar merkbare Wörter eignen sich gut.|8 أحرف على الأقل. بضع كلمات لن تنساها خيار جيد.|Не менее 8 символов. Подойдут несколько запоминающихся слов.
+Adımın, e-postamın, favorilerimin, koku geçmişimin, günlüğümün ve yorumlarımın hesabım için saklanmasını kabul ediyorum.|I agree to my name, email, favorites, scent history, diary and reviews being stored for my account.|Ich stimme zu, dass Name, E-Mail, Favoriten, Duftverlauf, Tagebuch und Bewertungen für mein Konto gespeichert werden.|أوافق على حفظ اسمي وبريدي ومفضلتي وسجل عطوري ويومياتي وتعليقاتي من أجل حسابي.|Я согласен на хранение имени, почты, избранного, истории, дневника и отзывов для моего аккаунта.
+Gizlilik metnini|I have read the privacy notice (in Turkish).|Ich habe die Datenschutzhinweise (Türkisch) gelesen.|قرأت نص الخصوصية (بالتركية).|Я прочитал политику конфиденциальности (на турецком).
+okudum. Hesabımı istediğim zaman silebilirim.|I can delete my account at any time.|Ich kann mein Konto jederzeit löschen.|يمكنني حذف حسابي في أي وقت.|Я могу удалить аккаунт в любое время.
+Hesabımı Aç|Create my account|Konto erstellen|أنشئ حسابي|Создать аккаунт
+Şifremi unuttum|Forgot my password|Passwort vergessen|نسيت كلمة المرور|Забыл пароль
+E-postanı yaz, şifreni yenilemen için bir bağlantı gönderelim. Bağlantı 30 dakika geçerli.|Enter your email and we'll send a reset link. It is valid for 30 minutes.|Gib deine E-Mail ein, wir senden dir einen Link. Er gilt 30 Minuten.|اكتب بريدك لنرسل رابطًا لتجديد كلمة المرور. الرابط صالح 30 دقيقة.|Укажи почту, и мы пришлём ссылку для сброса. Она действует 30 минут.
+Bağlantı Gönder|Send link|Link senden|أرسل الرابط|Отправить ссылку
+Yeni şifren|New password|Neues Passwort|كلمة المرور الجديدة|Новый пароль
+Şifremi Yenile|Reset my password|Passwort zurücksetzen|جدّد كلمة المرور|Сбросить пароль
+Merhaba|Hello|Hallo|مرحبًا|Привет
+Merhaba, {0}|Hello, {0}|Hallo, {0}|مرحبًا، {0}|Привет, {0}
+Favorilerin, koku günlüğün ve yorumların hesabında. Test sonuçların koku geçmişine göre şekilleniyor.|Your favorites, scent diary and reviews are in your account. Quiz results follow your scent history.|Favoriten, Dufttagebuch und Bewertungen sind in deinem Konto. Testergebnisse berücksichtigen deinen Duftverlauf.|مفضلتك ويومياتك وتعليقاتك في حسابك. وتتشكل نتائج الاختبار حسب سجل عطورك.|Избранное, дневник и отзывы — в аккаунте. Результаты теста учитывают твою историю.
+Hesabın|Your account|Dein Konto|حسابك|Твой аккаунт
+E-posta adresin henüz doğrulanmadı. Şifreni unutursan hesabına ulaşabilmen için doğrula.|Your email isn't verified yet. Verify it so you can get back in if you forget your password.|Deine E-Mail ist noch nicht bestätigt. Bestätige sie, falls du dein Passwort vergisst.|لم يتم تأكيد بريدك بعد. أكّده لتستعيد حسابك إذا نسيت كلمة المرور.|Почта ещё не подтверждена. Подтверди её, чтобы восстановить доступ, если забудешь пароль.
+Doğrulama Bağlantısı Gönder|Send verification link|Bestätigungslink senden|أرسل رابط التأكيد|Отправить ссылку для подтверждения
+favori parfüm|favorite perfumes|Lieblingsparfums|عطور مفضلة|в избранном
+işaretlenen koku|marked scents|markierte Düfte|عطور معلّمة|отмечено ароматов
+Yönetici Paneli|Admin panel|Adminbereich|لوحة الإدارة|Панель администратора
+Çıkış Yap|Log out|Abmelden|تسجيل الخروج|Выйти
+Şifremi değiştir|Change my password|Passwort ändern|غيّر كلمة المرور|Сменить пароль
+Şu anki şifren|Current password|Aktuelles Passwort|كلمة المرور الحالية|Текущий пароль
+Hesabımı sil|Delete my account|Konto löschen|احذف حسابي|Удалить аккаунт
+Hesabın, favorilerin, koku geçmişin, günlüğün ve hesabınla yazdığın yorumlar kalıcı olarak silinir. Bu işlem geri alınamaz.|Your account, favorites, scent history, diary and reviews will be permanently deleted. This cannot be undone.|Konto, Favoriten, Duftverlauf, Tagebuch und Bewertungen werden endgültig gelöscht. Das lässt sich nicht rückgängig machen.|سيُحذف حسابك ومفضلتك وسجلك ويومياتك وتعليقاتك نهائيًا. لا يمكن التراجع.|Аккаунт, избранное, история, дневник и отзывы будут удалены навсегда. Отменить это нельзя.
+Şifren|Your password|Dein Passwort|كلمة مرورك|Твой пароль
+Hesabımı Kalıcı Olarak Sil|Permanently delete my account|Konto endgültig löschen|احذف حسابي نهائيًا|Удалить аккаунт навсегда
+Koku günlüğüm|My scent diary|Mein Dufttagebuch|يوميات عطوري|Мой дневник ароматов
+Yorumlarım|My reviews|Meine Bewertungen|تعليقاتي|Мои отзывы
+Parfümcü Reçetesi|Perfumer recipe|Parfümerie-Rezept|وصفة البائع|Рецепт для парфюмера
+Bu sayfayı tezgâhta aç, aradığın kokuyu tek bakışta anlat.|Open this page at the counter to explain the scent you want at a glance.|Öffne diese Seite an der Theke und erkläre deinen Wunschduft auf einen Blick.|افتح هذه الصفحة عند البائع لتشرح العطر الذي تريده بنظرة.|Открой эту страницу у прилавка и покажи, какой аромат ищешь.
+Sayfa Bulunamadı (404)|Page not found (404)|Seite nicht gefunden (404)|الصفحة غير موجودة (404)|Страница не найдена (404)
+Aradığın sayfa bulunamadı|We couldn't find that page|Diese Seite wurde nicht gefunden|لم نعثر على الصفحة|Такой страницы нет
+Bağlantı taşınmış veya silinmiş olabilir. Kokunu aramaya buradan devam edebilirsin.|The link may have moved or been removed. You can keep looking for your scent from here.|Der Link wurde evtl. verschoben oder gelöscht. Hier kannst du weitersuchen.|ربما نُقل الرابط أو حُذف. يمكنك متابعة البحث عن عطرك من هنا.|Ссылка могла измениться или исчезнуть. Продолжи поиск аромата отсюда.
+Ana Sayfaya Dön|Back to home|Zur Startseite|العودة إلى الرئيسية|На главную
+Bize yaz|Write to us|Schreib uns|راسلنا|Напиши нам
+Hatalı bir nota mı gördün, listede olmayan bir parfüm mü var? Söyle, düzeltelim.|Spotted a wrong note or a missing perfume? Tell us and we'll fix it.|Falsche Note entdeckt oder fehlt ein Parfum? Sag es uns.|رأيت نفحة خاطئة أو عطرًا ناقصًا؟ أخبرنا لنصلحه.|Заметил ошибку в нотах или нет нужного аромата? Скажи — исправим.
+Mesajın|Your message|Deine Nachricht|رسالتك|Сообщение
+Bilgilerini yalnızca sana cevap vermek için kullanırız. Ayrıntısı|We use your details only to reply to you. More|Wir nutzen deine Angaben nur für die Antwort. Mehr dazu|نستخدم بياناتك للرد عليك فقط. التفاصيل|Мы используем данные только для ответа. Подробнее —
+gizlilik sayfasında|on the privacy page|auf der Datenschutzseite|في صفحة الخصوصية|на странице конфиденциальности
+Gönder|Send|Senden|إرسال|Отправить
+Sık sorulanlar|FAQ|Häufige Fragen|الأسئلة الشائعة|Частые вопросы
+Buradaki parfümler gerçek mi?|Are the perfumes here real?|Sind die Parfums hier echt?|هل العطور هنا حقيقية؟|Ароматы здесь настоящие?
+Evet, katalogdaki her parfüm gerçek bir markanın gerçek ürünüdür. Bazı görseller temsilîdir, bunu parfümün sayfasında yazarız.|Yes, every perfume in the catalog is a real product of a real brand. Some images are illustrative, and we say so on the perfume's page.|Ja, jedes Parfum im Katalog ist ein echtes Produkt einer echten Marke. Symbolbilder kennzeichnen wir auf der Parfumseite.|نعم، كل عطر في الكتالوج منتج حقيقي لعلامة حقيقية. بعض الصور تمثيلية ونذكر ذلك في صفحة العطر.|Да, каждый аромат в каталоге — реальный продукт реального бренда. Если изображение условное, мы пишем это на странице.
+Siteden parfüm satın alabilir miyim?|Can I buy perfume here?|Kann ich hier Parfum kaufen?|هل يمكنني شراء العطور من الموقع؟|Можно ли купить здесь аромат?
+Hayır, satış yapmıyoruz. Parfümün sayfasındaki bağlantılar mağazalarda arama yapar,|No, we don't sell. The links on a perfume's page search in shops, and the|Nein, wir verkaufen nichts. Die Links auf der Parfumseite suchen in Shops, und die Seite|لا، نحن لا نبيع. الروابط في صفحة العطر تبحث في المتاجر، وصفحة|Нет, мы не продаём. Ссылки на странице аромата ищут его в магазинах, а страница
+sayfası da ilindeki mağazaları gösterir.|page shows shops in your province.|zeigt Läden in deiner Provinz.|تعرض المتاجر في محافظتك.|показывает магазины в твоей провинции.
+Uyum yüzdesi nasıl hesaplanıyor?|How is the match percentage calculated?|Wie wird der Prozentwert berechnet?|كيف تُحسب نسبة التوافق؟|Как считается процент совпадения?
+Testte verdiğin cevapları parfümün notaları, mevsimi, kalıcılığı ve fiyat düzeyiyle karşılaştırıyoruz. Bu bir tahmindir, son kararı teninde deneyerek ver.|We compare your answers with the perfume's notes, season, longevity and price level. It's an estimate; make the final decision by trying it on your skin.|Wir vergleichen deine Antworten mit Noten, Saison, Haltbarkeit und Preisklasse. Es ist eine Schätzung; entscheide nach dem Test auf der Haut.|نقارن إجاباتك بنفحات العطر وموسمه وثباته وسعره. هذا تقدير، فاتخذ القرار بعد تجربته على بشرتك.|Мы сравниваем твои ответы с нотами, сезоном, стойкостью и ценой. Это оценка — решай, попробовав на коже.
+Üye olmak zorunda mıyım?|Do I have to sign up?|Muss ich mich registrieren?|هل يجب أن أسجّل؟|Нужно ли регистрироваться?
+Hayır. Test, katalog ve mağazalar üyeliksiz çalışır. Üye olursan favorilerin ve koku geçmişin her cihazında görünür.|No. The quiz, catalog and shops work without an account. If you sign up, your favorites and history appear on all your devices.|Nein. Test, Katalog und Läden gehen ohne Konto. Mit Konto siehst du Favoriten und Verlauf auf allen Geräten.|لا. الاختبار والكتالوج والمتاجر تعمل بلا حساب. وإذا سجّلت تظهر مفضلتك وسجلك على كل أجهزتك.|Нет. Тест, каталог и магазины работают без аккаунта. С аккаунтом избранное и история есть на всех устройствах.
+Hesabımı nasıl silerim?|How do I delete my account?|Wie lösche ich mein Konto?|كيف أحذف حسابي؟|Как удалить аккаунт?
+Hesap sayfanda|On your account page, open|Öffne auf deiner Kontoseite|في صفحة حسابك افتح|На странице аккаунта открой
+şifreni yazıp hesabını silebilirsin. Verilerin de onunla birlikte silinir.|and enter your password to delete it. Your data is deleted with it.|und gib dein Passwort ein. Deine Daten werden mitgelöscht.|واكتب كلمة المرور لحذف الحساب. تُحذف بياناتك معه.|и введи пароль. Данные удалятся вместе с аккаунтом.
+{0} notaları ve benzerleri|{0}: notes and similar scents|{0}: Noten und ähnliche Düfte|{0}: النفحات والعطور المشابهة|{0}: ноты и похожие ароматы
+{0} fiyat düzeyi|Price level: {0}|Preisklasse: {0}|مستوى السعر: {0}|Цена: {0}
+Favorilere Ekle|Add to favorites|Zu Favoriten|أضف إلى المفضلة|В избранное
+Paylaş|Share|Teilen|مشاركة|Поделиться
+Yakınımda dene|Try it near me|In der Nähe testen|جرّبه بالقرب مني|Попробовать рядом
+Notaları|Notes|Noten|النفحات|Ноты
+Üst|Top|Kopf|العليا|Верх
+İlk dakikalar|The first minutes|Die ersten Minuten|الدقائق الأولى|Первые минуты
+Kalp|Heart|Herz|القلب|Сердце
+Asıl karakteri|Its true character|Der eigentliche Charakter|طابعه الحقيقي|Настоящий характер
+Dip|Base|Basis|القاعدة|База
+Tende kalan|What stays on skin|Was auf der Haut bleibt|ما يبقى على البشرة|Что остаётся на коже
+Nasıl kullanılır?|How to wear it|Wie trägt man es?|كيف يُستخدم؟|Как носить?
+Bizim tahminimizdir, tenine göre değişir.|This is our estimate and varies with your skin.|Unsere Schätzung; je nach Haut verschieden.|هذا تقديرنا ويختلف حسب بشرتك.|Это наша оценка, на разной коже по-разному.
+Nerede|Where|Wo|أين|Где
+Fiyatına bak|Check the price|Preis ansehen|اطّلع على السعر|Узнать цену
+Fiyatlar her gün değiştiği için burada yazmıyoruz. Bağlantılar bu parfümü mağazalarda arar; bunlardan gelir elde etmiyoruz.|Prices change daily, so we don't list them. The links search for this perfume in shops; we earn nothing from them.|Preise ändern sich täglich, daher nennen wir keine. Die Links suchen das Parfum in Shops; wir verdienen daran nichts.|تتغير الأسعار يوميًا لذا لا نكتبها. الروابط تبحث عن العطر في المتاجر ولا نربح منها.|Цены меняются каждый день, поэтому мы их не пишем. Ссылки ищут аромат в магазинах; дохода с них мы не получаем.
+Bunu sevdiysen|If you like this|Wenn dir das gefällt|إذا أعجبك هذا|Если это понравилось
+Üstüne ne sıkılır?|What to layer it with|Womit kombinieren?|بماذا يُمزج؟|С чем сочетать?
+Türkçe|Turkish|Türkisch|التركية|Турецкий
+İngilizce|English|Englisch|الإنجليزية|Английский
+Almanca|German|Deutsch|الألمانية|Немецкий
+Arapça|Arabic|Arabisch|العربية|Арабский
+Rusça|Russian|Russisch|الروسية|Русский

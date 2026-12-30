@@ -27,6 +27,7 @@ try:
     from backend.diary import router as diary_router
     from backend.errors import register_error_handlers
     from backend.my_reviews import router as my_reviews_router
+    from backend.notes import router as notes_router
     from backend.osm_search import find_place
     from backend.pages import _base_url, router as pages_router
     from backend.pairings import get_perfume_pairings
@@ -65,6 +66,7 @@ except ImportError:
     from diary import router as diary_router
     from errors import register_error_handlers
     from my_reviews import router as my_reviews_router
+    from notes import router as notes_router
     from osm_search import find_place
     from pages import _base_url, router as pages_router
     from pairings import get_perfume_pairings
@@ -312,7 +314,7 @@ def get_latest_reviews(response: Response, limit: int = Query(default=6, ge=1, l
 
 for api_router in (
     auth_router, password_reset_router, my_reviews_router, diary_router, daily_router, admin_router,
-    contact_router, telemetry_router, pages_router,
+    contact_router, telemetry_router, notes_router, pages_router,
 ):
     app.include_router(api_router)
 

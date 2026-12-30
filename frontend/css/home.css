@@ -226,3 +226,40 @@
 @media (prefers-reduced-motion: reduce) {
   .home *, .home *::before, .home *::after { animation: none !important; transition: none !important; }
 }
+
+/* Dil seçici ve uzun çevirilerde taşmayan üst menü */
+.hm-lang {
+  min-height: 44px;
+  max-width: 7.6rem;
+  text-overflow: ellipsis;
+  padding: 0 0.6rem;
+  border: 1.5px solid var(--scent-ink);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+.hm-lang option { background: #FFFFFF; color: var(--text-primary); }
+html:not([lang="tr"]) .hm-header-inner { flex-wrap: wrap; }
+@media (max-width: 480px) {
+  .hm-header-inner { column-gap: 0.4rem; }
+  .hm-logo { font-size: 1.3rem; }
+  .hm-lang { max-width: 6rem; margin-inline-start: auto; padding: 0 0.7rem; appearance: none; font-size: 0.76rem; text-align: center; }
+  .hm-account { display: inline-flex; align-items: center; min-height: 44px; max-width: 6.4rem; padding: 0.6rem 0.75rem; font-size: 0.82rem; }
+}
+[dir="rtl"] .hm-nav { margin-right: auto; margin-left: 0; }
+/* Rakamla başlayan Latin adlar ve adresler ("709 Oriental") Arapça sayfada ters dizilmesin */
+[dir="rtl"] :is(h1, h2, h3, h4, strong, .shop-address, .hm-hero-name) { unicode-bidi: plaintext; }
+[dir="rtl"] :is(h1, h2, h3, h4, strong, .shop-address) { text-align: right; }
+[dir="rtl"] .hm-more-panel { right: auto; left: max(1.5rem, calc((100% - 1180px) / 2)); }
+[dir="rtl"] .hm-hero h1, [dir="rtl"] .pg-hero h1, [dir="rtl"] .quiz-question { line-height: 1.25; letter-spacing: 0; }
+[dir="rtl"] .option-card, [dir="rtl"] .qz-result { text-align: right; }
+/* Uzun menülü dillerde dar masaüstü */
+@media (min-width: 1000px) and (max-width: 1099px) {
+  html:not([lang="tr"]) .hm-header-inner { flex-wrap: nowrap; gap: 0.6rem; }
+  html:not([lang="tr"]) .hm-nav { gap: 0.55rem; font-size: 0.8rem; }
+  html:not([lang="tr"]) :is(.hm-lang, .hm-account) { font-size: 0.8rem; }
+}
+.review-sort-select { min-height: 44px; }

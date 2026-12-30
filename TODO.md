@@ -171,7 +171,18 @@ Detay: `fazlar/faz-9-ciceksi-tasarim-ve-koku-gecmisi.md`
 
 ---
 
+## Yayın Sonrası Eklenenler
+
+- [x] Testte birden fazla koku ailesi, mevsim, kullanım yeri ve bütçe seçimi
+- [x] İsteğe bağlı ten rengi sorusu (öneriye etkisi küçüktür, kaydedilmez)
+- [x] Nota ansiklopedisi: 90 nota sayfası (`backend/notes.py`, `data/ceviriler/nota-ansiklopedisi.txt`)
+- [x] İngilizce, Almanca, Arapça ve Rusça (`frontend/js/i18n-boot.js`, metinler `data/ceviriler/`, sözlükleri `python backend/build_i18n.py` üretir)
+
+---
+
 ## Kalan İşler
+
+- [ ] Çevirilerin o dilleri bilen birine okutulması
 
 - [x] Canlı yayın: https://kokunu-bul.onrender.com
 - [x] Kullanım kılavuzu (`KULLANIM_KILAVUZU.md`)

@@ -1,6 +1,6 @@
-import { fetchPerfumeReviews } from "./api.js?v=32";
-import { createReviewForm } from "./reviews-form.js?v=32";
-import { SKIN_LABELS, createReviewCard, renderSummaryPanel, syncPerfumeCardBadges } from "./reviews-render.js?v=32";
+import { fetchPerfumeReviews } from "./api.js?v=35";
+import { createReviewForm } from "./reviews-form.js?v=35";
+import { SKIN_LABELS, createReviewCard, renderSummaryPanel, syncPerfumeCardBadges } from "./reviews-render.js?v=35";
 
 function buildFilterControls(onFilterChange, onSortChange) {
   const controls = document.createElement("div");

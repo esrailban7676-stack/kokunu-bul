@@ -33,6 +33,17 @@ html {
   font-size: 16px;
 }
 
+/* Sözlük yüklenirken yarım çevrilmiş sayfa görünmez */
+.is-translating body {
+  visibility: hidden;
+}
+
+/* Yazı tiplerimizde Arapça harf yok */
+:root:lang(ar) {
+  --font-serif: "Noto Naskh Arabic", "Geeza Pro", "Traditional Arabic", Georgia, serif;
+  --font-sans: "Noto Sans Arabic", "Segoe UI", Tahoma, "Geeza Pro", sans-serif;
+}
+
 body {
   margin: 0;
   font-family: var(--font-sans);
@@ -66,7 +77,7 @@ button {
 
 .skip-link {
   position: absolute;
-  left: -999px;
+  inset-inline-start: -999px;
   top: 0;
   background: var(--text-primary);
   color: var(--bg-surface);
@@ -75,7 +86,7 @@ button {
 }
 
 .skip-link:focus {
-  left: 1rem;
+  inset-inline-start: 1rem;
   top: 1rem;
   border-radius: var(--radius-sm);
 }

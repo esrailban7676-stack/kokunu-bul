@@ -1,13 +1,13 @@
-import { requestRecommendation } from "./api.js?v=32";
-import { QUIZ_STEPS } from "./quiz-data.js?v=32";
-import { countLovedPerfumes, renderHistoryStep } from "./quiz-history.js?v=32";
-import { readSharedAnswers } from "./quiz-share.js?v=32";
-import { renderRecommendations } from "./results.js?v=32";
-import { openReviewsModal } from "./reviews-modal.js?v=32";
-import { renderScentIdentityCard } from "./scent-card.js?v=32";
-import { getHistoryPayload } from "./scent-history.js?v=32";
-import { track } from "./telemetry.js?v=32";
-import { initShell, showToast } from "./ui-shell.js?v=32";
+import { requestRecommendation } from "./api.js?v=35";
+import { QUIZ_STEPS } from "./quiz-data.js?v=35";
+import { countLovedPerfumes, renderHistoryStep } from "./quiz-history.js?v=35";
+import { readSharedAnswers } from "./quiz-share.js?v=35";
+import { renderRecommendations } from "./results.js?v=35";
+import { openReviewsModal } from "./reviews-modal.js?v=35";
+import { renderScentIdentityCard } from "./scent-card.js?v=35";
+import { getHistoryPayload } from "./scent-history.js?v=35";
+import { track } from "./telemetry.js?v=35";
+import { initShell, showToast } from "./ui-shell.js?v=35";
 
 const LAST_QUIZ_KEY = "kokunu_bul_last_quiz_v1";
 
@@ -28,6 +28,35 @@ let currentStep = 0;
 let answers = {};
 let startTracked = false;
 
+function hasAnswer(step) {
+  return Boolean(step.max ? answers[step.key]?.length : answers[step.key]);
+}
+
+function isChosen(step, value) {
+  return step.max ? Boolean(answers[step.key]?.includes(value)) : answers[step.key] === value;
+}
+
+/** Seçimi değiştirir. Üst sınır dolduysa false döner. */
+function choose(step, value) {
+  if (!step.max) {
+    answers[step.key] = value;
+    return true;
+  }
+  const current = answers[step.key] || [];
+  if (current.includes(value)) {
+    answers[step.key] = current.filter((item) => item !== value);
+    return true;
+  }
+  if (value === step.exclusive) {
+    answers[step.key] = [value];
+    return true;
+  }
+  const others = current.filter((item) => item !== step.exclusive);
+  if (others.length >= step.max) return false;
+  answers[step.key] = [...others, value];
+  return true;
+}
+
 function updateNextButton() {
   const step = QUIZ_STEPS[currentStep];
   const isLast = currentStep === QUIZ_STEPS.length - 1;
@@ -36,18 +65,15 @@ function updateNextButton() {
     nextBtn.textContent = countLovedPerfumes() ? "İleri" : "Yok, geç";
     return;
   }
-  nextBtn.disabled = !answers[step.key];
+  nextBtn.disabled = !hasAnswer(step);
   nextBtn.textContent = isLast ? "Kokumu Bul" : "İleri";
 }
 
 function renderOptions(step) {
-  const selectedVal = answers[step.key];
   const buttons = step.options.map((opt) => {
     const btn = document.createElement("button");
     btn.type = "button";
-    const isSelected = selectedVal === opt.value;
-    btn.className = isSelected ? "option-card is-selected" : "option-card";
-    btn.setAttribute("aria-pressed", String(isSelected));
+    btn.className = "option-card";
 
     const title = document.createElement("span");
     title.className = "option-title";
@@ -57,17 +83,32 @@ function renderOptions(step) {
     sub.className = "option-sub";
     sub.textContent = opt.sub;
 
+    if (opt.swatch) {
+      const swatch = document.createElement("span");
+      swatch.className = "option-swatch";
+      swatch.style.backgroundColor = opt.swatch;
+      swatch.setAttribute("aria-hidden", "true");
+      btn.appendChild(swatch);
+    }
     btn.append(title, sub);
     btn.addEventListener("click", () => {
-      answers[step.key] = opt.value;
-      buttons.forEach((other) => {
-        other.classList.toggle("is-selected", other === btn);
-        other.setAttribute("aria-pressed", String(other === btn));
-      });
+      if (!choose(step, opt.value)) {
+        showToast(`En fazla ${step.max} seçenek işaretleyebilirsin.`);
+        return;
+      }
+      paint();
       updateNextButton();
     });
     return btn;
   });
+  function paint() {
+    buttons.forEach((btn, index) => {
+      const selected = isChosen(step, step.options[index].value);
+      btn.classList.toggle("is-selected", selected);
+      btn.setAttribute("aria-pressed", String(selected));
+    });
+  }
+  paint();
   optionsGrid.replaceChildren(...buttons);
 }
 
@@ -81,6 +122,7 @@ function renderStep() {
   questionTitle.textContent = step.title;
   questionHint.textContent = step.hint;
   optionsGrid.classList.toggle("is-history", isHistory);
+  optionsGrid.classList.toggle("is-multi", Boolean(step.max));
   if (isHistory) renderHistoryStep(optionsGrid, updateNextButton);
   else renderOptions(step);
 
@@ -197,7 +239,7 @@ function setupControls() {
 
   nextBtn?.addEventListener("click", () => {
     const step = QUIZ_STEPS[currentStep];
-    if (step.type !== "history" && !answers[step.key]) return;
+    if (step.type !== "history" && !hasAnswer(step)) return;
     if (currentStep < QUIZ_STEPS.length - 1) {
       if (!startTracked) {
         startTracked = true;
@@ -249,7 +291,7 @@ function applyPresetFamily() {
   const preset = new URLSearchParams(window.location.search).get("koku");
   const [firstStep] = QUIZ_STEPS;
   if (!firstStep.options.some((opt) => opt.value === preset)) return;
-  answers[firstStep.key] = preset;
+  answers[firstStep.key] = [preset];
   currentStep = 1;
 }
 

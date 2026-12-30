@@ -48,7 +48,7 @@
       <p>Isparta gülü, yasemin ve lavanta dokulu zarif parfümeri vitrini. Kullanıcı girişte daha önce kullandığı parfümleri <em>Bayıldım / Beğendim / Bana Uymadı</em> şeklinde işaretleyerek öneri motorunu kişiselleştirir.</p>
     </td>
     <td width="50%" valign="top">
-      <h3>🧪 8 Adımlı Test & Öneri Motoru</h3>
+      <h3>🧪 9 Adımlı Test & Öneri Motoru</h3>
       <p>Nota ailesi, kimin için olduğu, sevilen parfüm, mevsim, ortam, yoğunluk, cilt tipi ve bütçe tercihlerine göre ağırlıklı uyum skoru (<code>%92 Uyum</code>) hesaplar; <strong>Ana Öneri, 2 Alternatif ve Ekonomik Muadil</strong> sunar.</p>
     </td>
   </tr>
@@ -86,6 +86,10 @@
 
 ---
 
+**Yayın sonrası eklenenler:** testte birden fazla cevap seçme, isteğe bağlı ten rengi sorusu, 90 sayfalık **Nota Ansiklopedisi** ve beş dil (Türkçe, İngilizce, Almanca, Arapça, Rusça).
+
+---
+
 ## ✦ Ekran Görüntüleri
 
 <table>
@@ -114,7 +118,7 @@
 
 ```mermaid
 flowchart LR
-    A["🌸 Çiçeksi Giriş &<br/>Koku Geçmişi"] --> B["🧪 8 Adımlı<br/>Koku Testi"]
+    A["🌸 Çiçeksi Giriş &<br/>Koku Geçmişi"] --> B["🧪 9 Adımlı<br/>Koku Testi"]
     B --> C["✨ Ağırlıklı<br/>Eşleştirme Motoru"]
     C --> D["🪪 Koku Kimliği<br/>Kartı (PNG)"]
     C --> E["📱 QR Koku Reçetesi<br/>(Parfümcü Ekranı)"]
@@ -131,7 +135,7 @@ Tüm detaylar ve işaretleme kutuları [TODO.md](TODO.md) dosyasında takip edil
 | # | Durum | Takvim | Faz | Kapsam | Plan |
 | :---: | :---: | :--- | :--- | :--- | :---: |
 | **01** | ✅ | Hafta 1 • Gün 1–3 | **Mimari ve Güvenlik Temeli** | Klasör iskeleti, tasarım sistemi, `.env`, güvenlik başlıkları ve ilk katalog; **+** ortak tasarım, yasal sayfalar | [Detay](fazlar/faz-1-mimari-ve-guvenlik.md) |
-| **02** | ✅ | Hafta 1 • Gün 4–6 | **Koku Testi ve Eşleştirme** | 8 adımlı stepper test, ağırlıklı uyum algoritması, nota piramidi, favoriler; **+** Günün Kokusu, Hediye Seç | [Detay](fazlar/faz-2-koku-testi-ve-eslestirme.md) |
+| **02** | ✅ | Hafta 1 • Gün 4–6 | **Koku Testi ve Eşleştirme** | 9 adımlı stepper test, ağırlıklı uyum algoritması, nota piramidi, favoriler; **+** Günün Kokusu, Hediye Seç | [Detay](fazlar/faz-2-koku-testi-ve-eslestirme.md) |
 | **03** | ✅ | Hafta 2 • Gün 7–10 | **Konum ve Parfümcüler** | KVKK konum onayı, Leaflet/OSM haritası, mesafe sıralaması, şehir yedeği; **+** 81 ilin mağazaları | [Detay](fazlar/faz-3-konum-ve-parfumculer.md) |
 | **04** | ✅ | Hafta 2 • Gün 11–13 | **Yorumlar ve Topluluk** | Yıldız, kalıcılık/yayılım barları, cilt tipi filtresi, XSS/SQLi/spam koruması; **+** üyelik, Koku Günlüğü, Yönetici Paneli | [Detay](fazlar/faz-4-yorumlar-ve-topluluk.md) |
 | **05** | ✅ | Hafta 2–3 • Gün 14–15 | **Performans, Denetim ve Yayın** | Önbellek/GZip optimizasyonu, güvenlik kontrolü, 404/hata sayfaları, SEO ve yayın; **+** 112 otomatik test, hata kaydı | [Detay](fazlar/faz-5-performans-test-ve-yayin.md) |

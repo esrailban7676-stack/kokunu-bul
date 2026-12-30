@@ -42,6 +42,8 @@ Tarayıcında **https://kokunu-bul.onrender.com** adresini aç. Üye olman gerek
 - **Kataloğu Gez** bütün parfümleri gösterir.
 - Alttaki renkli düğmelere basınca sayfa o koku ailesinin rengine döner ve örnek bir parfüm gösterir.
 
+**Dil değiştirmek:** Sağ üstteki listeden Türkçe, İngilizce, Almanca, Arapça veya Rusça seç. Seçimin tarayıcında hatırlanır.
+
 Aradığın özelliği bulamazsan üst menüdeki **Tüm Özellikler**'e bas.
 
 ![Tüm Özellikler menüsü](docs/gorseller/menu.webp)
@@ -51,9 +53,10 @@ Aradığın özelliği bulamazsan üst menüdeki **Tüm Özellikler**'e bas.
 ## 2. Koku testini çöz
 
 1. Menüden **Test**'e bas.
-2. Sekiz soruyu cevapla. Her soruda bir seçenek işaretle ve **İleri**'ye bas.
+2. Dokuz soruyu cevapla ve **İleri**'ye bas. Köşesinde kutucuk olan sorularda birden fazla cevap seçebilirsin.
 3. Üçüncü soruda daha önce sevdiğin bir parfümü yazabilirsin. Yoksa **Yok, geç**'e bas.
-4. Son sorudan sonra önerilerin gelir.
+4. Ten rengi sorusunu istersen **Belirtmek İstemiyorum** diyerek geçebilirsin. Bu cevap öneriyi çok az etkiler, kaydedilmez ve paylaşılmaz.
+5. Son sorudan sonra önerilerin gelir.
 
 ![Koku testi](docs/gorseller/koku-testi.webp)
 
@@ -81,6 +84,8 @@ Menüden **Katalog**'a bas. 159 gerçek parfüm burada.
 - **Filtrele** bölümünden koku karakteri, mevsim, kimin için, fiyat düzeyi ve puan seç.
 - Sağdaki listeden sıralamayı değiştir.
 - **Favori**'ye basınca parfüm **Favorilerim** listene eklenir. Orada parfümlerini raflara ayırabilirsin.
+
+**Nota ansiklopedisi:** **Tüm Özellikler → Nota Ansiklopedisi** sayfasında her notanın nasıl koktuğunu, parfümün neresinde duyulduğunu ve hangi parfümlerde geçtiğini görürsün. Parfüm sayfasındaki notalara basınca da açılır.
 
 **Notalar ne demek?**
 

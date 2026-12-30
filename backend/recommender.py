@@ -1,9 +1,10 @@
 """Koku testi puanlaması: her ölçüt açık bir ağırlıkla toplanır, toplam 100'dür."""
 
 import hashlib
+from types import SimpleNamespace
 from typing import Any, Dict, List, Literal, Optional, Tuple
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, ValidationInfo, field_validator
 
 try:
     from backend.recommend_reason import build_reason
@@ -17,6 +18,7 @@ SeasonChoice = Literal["ilkbahar", "yaz", "sonbahar", "kış", "her_mevsim"]
 GenderChoice = Literal["fark_etmez", "kadın", "erkek", "unisex"]
 OccasionChoice = Literal["günlük", "ofis", "gece", "spor"]
 IntensityChoice = Literal["hafif", "dengeli", "yoğun"]
+SkinToneChoice = Literal["açık", "buğday", "esmer", "koyu", "belirtmedi"]
 SkinTypeChoice = Literal["kuru", "karma", "yağlı", "bilmiyorum"]
 BudgetChoice = Literal["fark_etmez", "ekonomik", "orta", "lüks"]
 
@@ -46,24 +48,48 @@ UNISEX_PENALTY = 6.0
 TWIN_SHARE = 0.6
 FAMILY_PENALTY = 8.0
 TIE_SPREAD = 5.0
+# Ten renginin kokuyu değiştirdiği kanıtlı değildir; yalnızca birbirine çok yakın adaylar arasında küçük bir tercih yapar
+SKIN_TONE_TAGS: Dict[str, Tuple[str, ...]] = {
+    "açık": ("pudralı", "gül", "narenciye"),
+    "buğday": ("amber", "vanilya", "yasemin"),
+    "esmer": ("baharatlı", "odunsu", "amber"),
+    "koyu": ("meyveli", "odunsu", "vanilya"),
+}
+SKIN_TONE_BONUS = 1.5
+# Birden fazla seçilebilen sorular; tek başına anlam taşıyan cevap diğerlerini geçersiz kılar
+MULTI_FIELDS = {"scent_family": None, "season": "her_mevsim", "occasion": None, "budget": "fark_etmez"}
+SECOND_FAMILY_BONUS = 0.08
 FRESH_TAGS = ("deniz", "narenciye", "lavanta")
 
 
 class QuizAnswers(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    scent_family: ScentFamily
-    season: SeasonChoice
-    occasion: OccasionChoice
+    scent_family: List[ScentFamily] = Field(min_length=1, max_length=3)
+    season: List[SeasonChoice] = Field(min_length=1, max_length=4)
+    occasion: List[OccasionChoice] = Field(min_length=1, max_length=4)
     intensity: IntensityChoice
     skin_type: SkinTypeChoice
-    budget: BudgetChoice
+    budget: List[BudgetChoice] = Field(min_length=1, max_length=3)
+    skin_tone: SkinToneChoice = "belirtmedi"
     gender: GenderChoice = "fark_etmez"
     loved_perfume_ids: List[int] = Field(default_factory=list, max_length=MAX_HISTORY_IDS)
     liked_perfume_ids: List[int] = Field(default_factory=list, max_length=MAX_HISTORY_IDS)
     disliked_perfume_ids: List[int] = Field(default_factory=list, max_length=MAX_HISTORY_IDS)
     # Paylaşılan sonuçta gösterilecek parfümler: ana öneri ve iki alternatif
     pinned_ids: List[int] = Field(default_factory=list, max_length=3)
+
+    @field_validator(*MULTI_FIELDS, mode="before")
+    @classmethod
+    def _accept_single_choice(cls, value: Any) -> Any:
+        """Eski paylaşım bağlantıları ve hediye testi tek cevap gönderir."""
+        return [value] if isinstance(value, str) else value
+
+    @field_validator(*MULTI_FIELDS)
+    @classmethod
+    def _clean_choices(cls, values: List[str], info: ValidationInfo) -> List[str]:
+        exclusive = MULTI_FIELDS[info.field_name]
+        return [exclusive] if exclusive in values else list(dict.fromkeys(values))
 
     @field_validator("loved_perfume_ids", "liked_perfume_ids", "disliked_perfume_ids", "pinned_ids")
     @classmethod
@@ -73,6 +99,16 @@ class QuizAnswers(BaseModel):
 
 def _power(perfume: Dict[str, Any]) -> float:
     return (perfume["longevity_score"] + perfume["sillage_score"]) / 2.0
+
+
+def _mean(values: List[float]) -> float:
+    return sum(values) / len(values)
+
+
+def _families_fit(tags: List[str], families: List[str]) -> float:
+    """En çok uyan aile esastır; seçilen ikinci bir aileyi de taşıyan koku biraz öne geçer."""
+    also = sum(1 for family in families if family in tags) - 1
+    return min(1.0, max(_scent_fit(tags, family) for family in families) + SECOND_FAMILY_BONUS * max(0, also))
 
 
 def _scent_fit(tags: List[str], family: str) -> float:
@@ -112,31 +148,50 @@ def _budget_fit(tier: str, budget: str) -> float:
 def _raw_score(perfume: Dict[str, Any], answers: QuizAnswers, tag_weights: Dict[str, float]) -> float:
     intensity_gap = abs(_power(perfume) - INTENSITY_TARGETS[answers.intensity])
     fits = {
-        "scent": _scent_fit(perfume["floral_tags"], answers.scent_family),
-        "season": _season_fit(perfume["seasons"], answers.season),
-        "occasion": _occasion_fit(perfume, answers.occasion),
+        "scent": _families_fit(perfume["floral_tags"], answers.scent_family),
+        "season": _mean([_season_fit(perfume["seasons"], season) for season in answers.season]),
+        "occasion": _mean([_occasion_fit(perfume, occasion) for occasion in answers.occasion]),
         "intensity": max(0.0, 1.0 - 0.45 * intensity_gap),
         "skin": 1.0 if answers.skin_type in ("bilmiyorum", *perfume["skin_types"]) else 0.3,
-        "budget": _budget_fit(perfume["price_tier"], answers.budget),
+        "budget": max(_budget_fit(perfume["price_tier"], budget) for budget in answers.budget),
     }
     history = sum(tag_weights.get(tag, 0.0) for tag in perfume["floral_tags"]) * 1.6
     return sum(WEIGHTS[key] * fit for key, fit in fits.items()) + max(-14.0, min(8.0, history))
 
 
+def _focus(perfume: Dict[str, Any], answers: QuizAnswers) -> SimpleNamespace:
+    """Açıklama metni için seçilen cevaplardan bu parfüme en çok uyanı alır."""
+    return SimpleNamespace(
+        scent_family=max(answers.scent_family, key=lambda item: _scent_fit(perfume["floral_tags"], item)),
+        season=max(answers.season, key=lambda item: _season_fit(perfume["seasons"], item)),
+        occasion=max(answers.occasion, key=lambda item: _occasion_fit(perfume, item)),
+        budget=max(answers.budget, key=lambda item: _budget_fit(perfume["price_tier"], item)),
+        intensity=answers.intensity,
+    )
+
+
+def _choice_key(values: List[str]) -> Any:
+    return values[0] if len(values) == 1 else tuple(sorted(values))
+
+
 def _tie_breaker(answers: QuizAnswers, perfume_id: int) -> float:
     """Eşit puanlılarda hep aynı parfüm kazanmasın; aynı cevaplar yine aynı sonucu verir."""
-    choices = (answers.scent_family, answers.season, answers.occasion, answers.intensity,
-               answers.skin_type, answers.budget, answers.gender)
+    choices = (_choice_key(answers.scent_family), _choice_key(answers.season), _choice_key(answers.occasion),
+               answers.intensity, answers.skin_type, _choice_key(answers.budget), answers.gender)
     return hashlib.sha256(f"{choices}:{perfume_id}".encode()).digest()[0] / 255.0
+
+
+def _has_family(perfume: Dict[str, Any], answers: QuizAnswers) -> bool:
+    return any(family in perfume["floral_tags"] for family in answers.scent_family)
 
 
 def _best_pool(ranked: List[Dict[str, Any]], answers: QuizAnswers) -> List[Dict[str, Any]]:
     """Önce bütçe, sonra mevsim korunur; istenen koku ailesi kayboluyorsa mevsim gevşetilir."""
-    in_budget = [item for item in ranked if answers.budget in ("fark_etmez", item["price_tier"])]
+    in_budget = [item for item in ranked if {"fark_etmez", item["price_tier"]} & set(answers.budget)]
     pool = in_budget if len(in_budget) >= 3 else ranked
-    in_season = [item for item in pool if answers.season in ("her_mevsim", *item["seasons"])]
-    has_family = any(answers.scent_family in item["floral_tags"] for item in pool)
-    keeps_family = any(answers.scent_family in item["floral_tags"] for item in in_season)
+    in_season = [item for item in pool if {"her_mevsim", *item["seasons"]} & set(answers.season)]
+    has_family = any(_has_family(item, answers) for item in pool)
+    keeps_family = any(_has_family(item, answers) for item in in_season)
     return in_season if len(in_season) >= 3 and (keeps_family or not has_family) else pool
 
 
@@ -153,8 +208,8 @@ def _pick_varied(ordered: List[Dict[str, Any]], pinned_count: int, answers: Quiz
             break
         notes = _notes(item)
         is_twin = any(len(notes & _notes(other)) / min(len(notes), len(_notes(other))) >= TWIN_SHARE for other in chosen)
-        reason = build_reason(item, answers, chosen[0])
-        is_twin = is_twin or any(reason == build_reason(other, answers, chosen[0]) for other in chosen[1:])
+        reason = build_reason(item, _focus(item, answers), chosen[0])
+        is_twin = is_twin or any(reason == build_reason(other, _focus(other, answers), chosen[0]) for other in chosen[1:])
         (twins if is_twin else chosen).append(item)
     return (chosen + twins)[:3]
 
@@ -175,8 +230,10 @@ def recommend_perfumes(perfumes: List[Dict[str, Any]], answers: QuizAnswers) -> 
         order = raw + TIE_SPREAD * _tie_breaker(answers, item["id"])
         if answers.gender in ("kadın", "erkek") and item["gender_style"] == "unisex":
             order -= UNISEX_PENALTY
-        if answers.scent_family not in item["floral_tags"]:
+        if not _has_family(item, answers):
             order -= FAMILY_PENALTY
+        if any(tag in item["floral_tags"] for tag in SKIN_TONE_TAGS.get(answers.skin_tone, ())):
+            order += SKIN_TONE_BONUS
         scored.append((order, {**item, "match_score": int(max(5, min(99, round(raw))))}))
     scored.sort(key=lambda pair: pair[0], reverse=True)
     ranked = [item for _score, item in scored]
@@ -192,11 +249,11 @@ def recommend_perfumes(perfumes: List[Dict[str, Any]], answers: QuizAnswers) -> 
     dupe = dupe or (affordable[0] if affordable else None)
 
     def explain(item: Dict[str, Any], reference: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
-        return {**item, "why_it_fits": build_reason(item, answers, reference)}
+        return {**item, "why_it_fits": build_reason(item, _focus(item, answers), reference)}
 
     return {
         "primary": explain(primary),
         "alternatives": [explain(item, primary) for item in alternatives],
         "dupe_option": explain(dupe, primary) if dupe else None,
-        "criteria": answers.model_dump(exclude={"pinned_ids"}),
+        "criteria": answers.model_dump(exclude={"pinned_ids", "skin_tone"}),
     }

@@ -1,3 +1,5 @@
+import { getLocale } from "./i18n.js?v=35";
+
 export const SKIN_LABELS = {
   "": "Tüm Cilt Tipleri",
   kuru: "Kuru Cilt",
@@ -24,7 +26,7 @@ export function syncPerfumeCardBadges(perfumeId, summary) {
 function formatDate(isoString) {
   const date = new Date(isoString);
   if (Number.isNaN(date.getTime())) return "";
-  return date.toLocaleDateString("tr-TR", { day: "numeric", month: "short", year: "numeric" });
+  return date.toLocaleDateString(getLocale(), { day: "numeric", month: "short", year: "numeric" });
 }
 
 function buildMeterRow(label, value) {
@@ -86,6 +88,7 @@ export function createReviewCard(review) {
   const authorWrap = document.createElement("div");
   const author = document.createElement("span");
   author.className = "review-author";
+  author.translate = false;
   author.textContent = review.author_name;
   const skinPill = document.createElement("span");
   skinPill.className = "tag-pill";
@@ -111,6 +114,8 @@ export function createReviewCard(review) {
 
   const comment = document.createElement("p");
   comment.className = "review-comment";
+  comment.translate = false;
+  comment.dir = "auto";
   comment.textContent = review.comment;
 
   item.append(head, starsLine, comment);

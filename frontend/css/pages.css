@@ -8,7 +8,7 @@
 .lg-form { max-width: 620px; }
 .lg-form textarea { width: 100%; padding: 0.9rem 1.1rem; border: 2px solid color-mix(in srgb, var(--scent-ink) 50%, #FFFFFF); border-radius: 18px; background: #FFFFFF; color: var(--text-primary); font: inherit; resize: vertical; }
 .lg-direct { margin-top: 1.5rem; }
-.hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.hp-field { position: absolute; inset-inline-start: -9999px; width: 1px; height: 1px; opacity: 0; }
 .ac-error.is-ok { color: #1F6B4F; }
 
 /* İletişim: form ve sık sorulanlar */

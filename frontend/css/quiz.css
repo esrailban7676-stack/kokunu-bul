@@ -1,14 +1,14 @@
 .qz-stage { min-height: calc(100vh - 150px); padding: 1rem 0 4rem; background: var(--scent-bg); color: var(--scent-ink); }
 .quiz-shell { width: min(100% - 3rem, 860px); margin-inline: auto; }
 
-/* Sekiz parçalı ilerleme çubuğu */
+/* Dokuz parçalı ilerleme çubuğu */
 .progress-track {
   height: 8px;
   overflow: hidden;
   background: #FFFFFF;
-  mask: repeating-linear-gradient(90deg, #000 0 calc(12.5% - 6px), transparent calc(12.5% - 6px) 12.5%);
+  mask: repeating-linear-gradient(90deg, #000 0 calc(100% / 9 - 6px), transparent calc(100% / 9 - 6px) calc(100% / 9));
 }
-.progress-fill { width: 12.5%; height: 100%; background: var(--scent-ink); transition: width 0.28s ease; }
+.progress-fill { width: calc(100% / 9); height: 100%; background: var(--scent-ink); transition: width 0.28s ease; }
 .qz-step { margin: 0.6rem 0 0; font-size: 0.94rem; font-weight: 700; }
 
 .quiz-question {
@@ -40,6 +40,25 @@
 }
 .option-card:hover { transform: translateY(-2px); }
 .option-card.is-selected { border-color: var(--scent-ink); }
+.option-card { position: relative; }
+.options-grid.is-multi .option-card { padding-inline-end: 3.6rem; }
+.options-grid.is-multi .option-card::after {
+  position: absolute;
+  inset-block-start: 1.25rem;
+  inset-inline-end: 1.25rem;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 2px solid var(--scent-ink);
+  border-radius: 8px;
+  content: "";
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.options-grid.is-multi .option-card.is-selected::after { background: var(--scent-ink); color: #FFFFFF; content: "✓"; }
+.option-swatch { width: 44px; height: 44px; border: 2px solid rgba(30, 30, 36, 0.15); border-radius: 50%; }
 .option-title { font-family: var(--font-serif); font-size: 1.7rem; font-weight: 700; line-height: 1.05; }
 .option-sub { color: #4F4660; font-size: 0.92rem; }
 
@@ -70,7 +89,7 @@
 .qz-chip { min-height: 46px; padding: 0 1.15rem; border: 0; border-radius: 999px; background: var(--scent-ink); color: #FFFFFF; font-size: 0.94rem; font-weight: 700; }
 
 .quiz-nav { display: flex; justify-content: space-between; gap: 0.75rem; margin-top: 2.5rem; }
-.quiz-nav .hm-btn:last-child { margin-left: auto; }
+.quiz-nav .hm-btn:last-child { margin-inline-start: auto; }
 .quiz-nav .hm-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
 
 .result-banner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1.75rem; }

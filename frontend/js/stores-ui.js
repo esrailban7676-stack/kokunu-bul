@@ -1,5 +1,5 @@
-import { formatDistance } from "./map.js?v=32";
-import { originalShopsFor } from "./original-shops.js?v=32";
+import { formatDistance } from "./map.js?v=35";
+import { originalShopsFor } from "./original-shops.js?v=35";
 
 function createShopCards(province, shops) {
   return shops.map(([brand, branch, address, phone]) => {
@@ -15,7 +15,7 @@ function createShopCards(province, shops) {
     actions.className = "shop-actions";
     if (phone) {
       const call = document.createElement("a");
-      Object.assign(call, { className: "btn btn-secondary btn-sm", href: `tel:${phone.replace(/\s/g, "")}`, textContent: "Ara" });
+      Object.assign(call, { className: "btn btn-secondary btn-sm", href: `tel:${phone.replace(/\s/g, "")}`, textContent: "Telefon Et" });
       call.setAttribute("aria-label", `${brand} ${branch} mağazasını ara: ${phone}`);
       actions.append(call);
     }

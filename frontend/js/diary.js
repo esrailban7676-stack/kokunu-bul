@@ -1,5 +1,6 @@
-import { deleteDiaryEntry, fetchDiary, updateDiaryEntry } from "./api-member.js?v=32";
-import { formatDay, make, makeButton, makeConfirmButton } from "./dom.js?v=32";
+import { deleteDiaryEntry, fetchDiary, updateDiaryEntry } from "./api-member.js?v=35";
+import { t } from "./i18n.js?v=35";
+import { formatDay, make, makeButton, makeConfirmButton } from "./dom.js?v=35";
 
 function hoursText(hours) {
   if (hours === null) return "Süre yazılmadı";
@@ -42,8 +43,8 @@ function createEntry(entry, render, onNotify) {
   const item = make("li", "ac-item");
   const show = () => {
     const text = make("div", "ac-item-main");
-    text.append(make("strong", "", entry.name), make("span", "", `${formatDay(entry.day)}, ${hoursText(entry.hours)}`));
-    if (entry.note) text.append(make("p", "", entry.note));
+    text.append(make("strong", "", entry.name), make("span", "", `${formatDay(entry.day)}, ${t(hoursText(entry.hours))}`));
+    if (entry.note) text.append(make("p", "", entry.note, { translate: false, dir: "auto" }));
     const actions = make("div", "ac-actions");
     const edit = makeButton("Düzenle", () => {
       item.replaceChildren(make("strong", "", entry.name), createEditor(entry, { onSaved: render, onCancel: show, onNotify }));
