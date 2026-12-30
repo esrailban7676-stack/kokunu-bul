@@ -1,13 +1,13 @@
-import { fetchPerfumes } from "./api.js?v=39";
-import { initDailyScent, loadDailyScent } from "./daily-scent.js?v=39";
-import { getCurrentSeason, pickMixed, SCENT_FAMILIES, SEASON_TITLES } from "./home-data.js?v=39";
-import { loadHomeReviews } from "./home-reviews.js?v=39";
-import { applyImageFallback } from "./image-fallback.js?v=39";
-import { keepHashTarget } from "./hash-scroll.js?v=39";
-import { createKnownAs, createNoteList } from "./perfume-info.js?v=39";
-import { openReviewsModal } from "./reviews-modal.js?v=39";
-import { initTasteOnboarding } from "./taste-onboarding.js?v=39";
-import { initShell, showToast } from "./ui-shell.js?v=39";
+import { fetchPerfumes } from "./api.js?v=40";
+import { initDailyScent, loadDailyScent } from "./daily-scent.js?v=40";
+import { getCurrentSeason, pickMixed, SCENT_FAMILIES, SEASON_TITLES } from "./home-data.js?v=40";
+import { loadHomeReviews } from "./home-reviews.js?v=40";
+import { applyImageFallback } from "./image-fallback.js?v=40";
+import { keepHashTarget } from "./hash-scroll.js?v=40";
+import { createKnownAs, createNoteList } from "./perfume-info.js?v=40";
+import { openReviewsModal } from "./reviews-modal.js?v=40";
+import { initTasteOnboarding } from "./taste-onboarding.js?v=40";
+import { initShell, showToast } from "./ui-shell.js?v=40";
 
 const SHELF_SIZE = 8;
 const GENDER_LABELS = { kadın: "Kadın", erkek: "Erkek", unisex: "Unisex" };

@@ -1,7 +1,7 @@
-import { t } from "./i18n.js?v=39";
-import { fetchLatestReviews } from "./api.js?v=39";
-import { formatDay, make } from "./dom.js?v=39";
-import { SKIN_LABELS, renderStarsText } from "./reviews-render.js?v=39";
+import { t } from "./i18n.js?v=40";
+import { fetchLatestReviews } from "./api.js?v=40";
+import { formatDay, make } from "./dom.js?v=40";
+import { SKIN_LABELS, renderStarsText } from "./reviews-render.js?v=40";
 
 function createReviewTile(review) {
   const { perfume } = review;

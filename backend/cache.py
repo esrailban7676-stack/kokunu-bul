@@ -1,7 +1,6 @@
 """Lightweight in-memory perfume catalog cache and static asset Cache-Control headers."""
 
 import copy
-import mimetypes
 import time
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
@@ -14,7 +13,6 @@ from starlette.responses import Response
 IMMUTABLE_EXTS = {".webp", ".png", ".jpg", ".jpeg", ".svg", ".ico", ".woff2"}
 STATIC_CODE_EXTS = {".css", ".js"}
 HTML_EXTS = {".html", ".htm"}
-mimetypes.add_type("application/vnd.android.package-archive", ".apk")  # Android telefonda doğrudan inip açılır
 
 
 def get_static_cache_control(path: str) -> str:

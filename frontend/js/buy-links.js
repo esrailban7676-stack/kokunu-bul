@@ -1,4 +1,4 @@
-import { track } from "./telemetry.js?v=39";
+import { track } from "./telemetry.js?v=40";
 
 /** Canlı fiyat tutulmaz; mağazalarda bu parfümü arayan bağlantılar verilir. */
 const SHOPS = [

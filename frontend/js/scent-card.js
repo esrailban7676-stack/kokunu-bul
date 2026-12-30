@@ -1,7 +1,7 @@
-import { mirrorForRtl, t } from "./i18n.js?v=39";
-import { buildShareUrl } from "./quiz-share.js?v=39";
-import { savePng, shareLink } from "./share.js?v=39";
-import { track } from "./telemetry.js?v=39";
+import { mirrorForRtl, t } from "./i18n.js?v=40";
+import { buildShareUrl } from "./quiz-share.js?v=40";
+import { shareLink } from "./share.js?v=40";
+import { track } from "./telemetry.js?v=40";
 
 const ARCHETYPE_MAP = {
   gül: {
@@ -181,7 +181,10 @@ export function exportScentCardPng(identity, data, format = "square") {
   ctx.font = "500 24px sans-serif";
   ctx.fillText(t("kokunubul • Sana en çok yakışan kokuyu keşfet"), padX, height - 88);
 
-  savePng(canvas, `kokunu-bul-kimlik-${format}.png`);
+  const link = document.createElement("a");
+  link.download = `kokunu-bul-kimlik-${format}.png`;
+  link.href = canvas.toDataURL("image/png");
+  link.click();
   return true;
 }
 

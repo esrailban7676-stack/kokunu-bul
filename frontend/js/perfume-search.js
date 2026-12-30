@@ -1,4 +1,4 @@
-import { toTurkish } from "./i18n.js?v=39";
+import { toTurkish } from "./i18n.js?v=40";
 
 /** Büyük/küçük harf, Türkçe karakter ve aksan farklarını aramada eşitler. */
 export function normalizeText(text) {

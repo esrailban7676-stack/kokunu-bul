@@ -1,4 +1,4 @@
-import { getLocale } from "./i18n.js?v=39";
+import { getLocale } from "./i18n.js?v=40";
 
 export const SKIN_LABELS = {
   "": "Tüm Cilt Tipleri",

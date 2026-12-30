@@ -1,13 +1,13 @@
-import { requestRecommendation } from "./api.js?v=39";
-import { QUIZ_STEPS } from "./quiz-data.js?v=39";
-import { countLovedPerfumes, renderHistoryStep } from "./quiz-history.js?v=39";
-import { readSharedAnswers } from "./quiz-share.js?v=39";
-import { renderRecommendations } from "./results.js?v=39";
-import { openReviewsModal } from "./reviews-modal.js?v=39";
-import { renderScentIdentityCard } from "./scent-card.js?v=39";
-import { getHistoryPayload } from "./scent-history.js?v=39";
-import { track } from "./telemetry.js?v=39";
-import { initShell, showToast } from "./ui-shell.js?v=39";
+import { requestRecommendation } from "./api.js?v=40";
+import { QUIZ_STEPS } from "./quiz-data.js?v=40";
+import { countLovedPerfumes, renderHistoryStep } from "./quiz-history.js?v=40";
+import { readSharedAnswers } from "./quiz-share.js?v=40";
+import { renderRecommendations } from "./results.js?v=40";
+import { openReviewsModal } from "./reviews-modal.js?v=40";
+import { renderScentIdentityCard } from "./scent-card.js?v=40";
+import { getHistoryPayload } from "./scent-history.js?v=40";
+import { track } from "./telemetry.js?v=40";
+import { initShell, showToast } from "./ui-shell.js?v=40";
 
 const LAST_QUIZ_KEY = "kokunu_bul_last_quiz_v1";
 

@@ -1,15 +1,13 @@
-import { initShell } from "./ui-shell.js?v=39";
+import { initShell } from "./ui-shell.js?v=40";
 
-const APK = "/kokunu-bul.apk";
 const button = document.getElementById("installBtn");
 const status = document.getElementById("installStatus");
 const isIos = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 const isAndroid = /Android/.test(navigator.userAgent);
-const isInstalled = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true || Boolean(window.KokunuBulApp);
+const isInstalled = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
 const steps = document.getElementById(isIos ? "iosSteps" : "androidSteps");
 const openedInChrome = new URLSearchParams(window.location.search).has("chrome");
 let installPrompt = null;
-let hasApk = false;
 
 function markInstalled() {
   button.hidden = true;
@@ -42,10 +40,6 @@ function openInChrome() {
 }
 
 button.addEventListener("click", async (event) => {
-  if (hasApk) {
-    status.textContent = "İndirme başladı. Bitince dosyayı aç ve Yükle'ye bas.";
-    return;
-  }
   event.preventDefault();
   const prompt = isIos ? null : await waitForPrompt();
   if (prompt) {
@@ -60,29 +54,9 @@ button.addEventListener("click", async (event) => {
   }
 });
 
-/** Android dosyası siteye eklendiyse düğme doğrudan onu indirir. */
-async function useApkIfReady() {
-  try {
-    const { ok } = await fetch(APK, { method: "HEAD", cache: "no-store" });
-    if (!ok) return;
-    hasApk = true;
-    button.href = APK;
-    button.setAttribute("download", "kokunu-bul.apk");
-    const lines = [
-      "Uygulamayı İndir düğmesine bas. Chrome uyarırsa Yine de indir'i seç.",
-      "İnen kokunu-bul.apk dosyasını aç.",
-      "Telefonun sorarsa bu kaynağa izin ver, sonra Yükle'ye bas.",
-    ];
-    steps.querySelectorAll("li").forEach((item, index) => { item.textContent = lines[index]; });
-  } catch (_err) {
-    // Dosya denetlenemezse tarayıcının kendi yüklemesi kullanılır
-  }
-}
-
 if (isIos || isAndroid) {
   steps.classList.add("is-mine");
   steps.parentElement.prepend(steps);
 }
 if (isInstalled) markInstalled();
-else if (isAndroid) useApkIfReady();
 initShell();

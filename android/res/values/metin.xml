@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-  <string name="aciliyor">Kokunu Bul açılıyor…</string>
-  <string name="baglanti_yok">Bağlantı kurulamadı. İnternetini kontrol et, sonra ekrana dokun.</string>
-  <string name="kaydedildi">Resim galerine kaydedildi.</string>
-  <string name="kaydedilemedi">Resim kaydedilemedi. İzin verdikten sonra yeniden dene.</string>
-</resources>

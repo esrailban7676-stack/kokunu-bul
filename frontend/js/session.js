@@ -7,9 +7,9 @@ import {
   logoutAccount,
   registerAccount,
   saveAccountData,
-} from "./api.js?v=39";
-import { getFavorites, replaceFavorites } from "./favorites.js?v=39";
-import { getHistoryPayload, getScentHistory, replaceScentHistory } from "./scent-history.js?v=39";
+} from "./api.js?v=40";
+import { getFavorites, replaceFavorites } from "./favorites.js?v=40";
+import { getHistoryPayload, getScentHistory, replaceScentHistory } from "./scent-history.js?v=40";
 
 /**
  * Oturum ve koku verisi eşitlemesi.
