@@ -1,12 +1,12 @@
 import {
   deleteAdminMessage, fetchAdminImages, fetchAdminMessages, fetchAdminPerfumes, fetchAdminReviews, fetchAdminStats,
   savePerfume, setReviewHidden, uploadPerfumePhoto,
-} from "./api-member.js?v=37";
-import { formatDay, make, makeButton, makeConfirmButton } from "./dom.js?v=37";
-import { preparePhoto } from "./photo-upload.js?v=37";
-import { renderStarsText } from "./reviews-render.js?v=37";
-import { getUser } from "./session.js?v=37";
-import { initShell, showToast } from "./ui-shell.js?v=37";
+} from "./api-member.js?v=38";
+import { formatDay, make, makeButton, makeConfirmButton } from "./dom.js?v=38";
+import { preparePhoto } from "./photo-upload.js?v=38";
+import { renderStarsText } from "./reviews-render.js?v=38";
+import { getUser } from "./session.js?v=38";
+import { initShell, showToast } from "./ui-shell.js?v=38";
 
 const statusEl = document.getElementById("adminStatus");
 const panels = document.getElementById("adminPanels");

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="aciliyor">Открываем Kokunu Bul…</string>
+  <string name="baglanti_yok">Нет соединения. Проверь интернет и коснись экрана.</string>
+  <string name="kaydedildi">Картинка сохранена в галерею.</string>
+  <string name="kaydedilemedi">Картинка не сохранена. Разреши доступ и попробуй снова.</string>
+</resources>

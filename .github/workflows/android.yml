@@ -1,0 +1,88 @@
+name: Android uygulaması
+
+# android/ değişince APK'yı derler, sanal telefonda açar, sonra frontend/kokunu-bul.apk olarak siteye koyar.
+# İmza anahtarı her derlemede yenidir: yeni sürüm kurulmadan önce eskisi kaldırılmalıdır.
+on:
+  push:
+    branches: [main]
+    paths: ["android/**", ".github/workflows/android.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  derle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash android/derle.sh 2>&1 | tee kayit-derle.txt
+        shell: bash
+        env:
+          SURUM: ${{ github.run_number }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apk
+          path: android/cikti/kokunu-bul.apk
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kayit-derle
+          path: kayit-derle.txt
+
+  dene:
+    needs: derle
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: apk
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          script: bash android/dene.sh > kayit-dene.txt 2>&1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ekran
+          path: ekran.png
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kayit-dene
+          path: kayit-dene.txt
+
+  yayinla:
+    needs: [derle, dene]
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: indirilen
+      - env:
+          SONUC: ${{ needs.derle.result }}-${{ needs.dene.result }}
+        run: |
+          echo "$SONUC" > android/sonuc.txt
+          cat indirilen/kayit*/*.txt >> android/sonuc.txt || true
+          cp indirilen/ekran/ekran.png docs/android-ekran.png || true
+          if [ "$SONUC" = "success-success" ]; then cp indirilen/apk/kokunu-bul.apk frontend/kokunu-bul.apk; fi
+          rm -rf indirilen
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "build: Android uygulamasi derlendi"
+          git pull --rebase origin main
+          git push origin HEAD:main

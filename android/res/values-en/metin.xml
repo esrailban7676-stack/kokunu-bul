@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="aciliyor">Opening Kokunu Bul…</string>
+  <string name="baglanti_yok">No connection. Check your internet, then tap the screen.</string>
+  <string name="kaydedildi">Picture saved to your gallery.</string>
+  <string name="kaydedilemedi">Picture not saved. Allow access and try again.</string>
+</resources>

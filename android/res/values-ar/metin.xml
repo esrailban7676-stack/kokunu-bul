@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="aciliyor">جارٍ فتح Kokunu Bul…</string>
+  <string name="baglanti_yok">لا يوجد اتصال. تحقق من الإنترنت ثم المس الشاشة.</string>
+  <string name="kaydedildi">حُفظت الصورة في المعرض.</string>
+  <string name="kaydedilemedi">لم تُحفظ الصورة. اسمح بالوصول ثم حاول مجددًا.</string>
+</resources>

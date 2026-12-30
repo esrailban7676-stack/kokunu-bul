@@ -1,10 +1,10 @@
-import { initShell } from "./ui-shell.js?v=37";
+import { initShell } from "./ui-shell.js?v=38";
 
 const button = document.getElementById("installBtn");
 const status = document.getElementById("installStatus");
 const isIos = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 const isAndroid = /Android/.test(navigator.userAgent);
-const isInstalled = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+const isInstalled = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true || Boolean(window.KokunuBulApp);
 const steps = document.getElementById(isIos ? "iosSteps" : "androidSteps");
 let installPrompt = null;
 
@@ -14,13 +14,19 @@ function markInstalled() {
 }
 
 window.addEventListener("beforeinstallprompt", (event) => {
+  if (isAndroid) return;
   event.preventDefault();
   installPrompt = event;
 });
 window.addEventListener("appinstalled", markInstalled);
 
-/** Tarayıcı kendi yükleme penceresini sunuyorsa onu açar; sunmuyorsa ilgili adımları gösterir. */
-button.addEventListener("click", async () => {
+/** Android'de APK iner. Diğer cihazlarda yükleme penceresi, o da yoksa ilgili adımlar açılır. */
+button.addEventListener("click", async (event) => {
+  if (isAndroid) {
+    status.textContent = "İndirme başladı. Bitince dosyayı aç ve Yükle'ye bas.";
+    return;
+  }
+  event.preventDefault();
   if (installPrompt) {
     const prompt = installPrompt;
     installPrompt = null;

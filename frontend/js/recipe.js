@@ -1,8 +1,8 @@
-import { createKnownAs } from "./perfume-info.js?v=37";
-import { fetchPerfumeRecipe } from "./api.js?v=37";
-import { applyImageFallback } from "./image-fallback.js?v=37";
-import { openReviewsModal } from "./reviews-modal.js?v=37";
-import { initShell, showToast } from "./ui-shell.js?v=37";
+import { createKnownAs } from "./perfume-info.js?v=38";
+import { fetchPerfumeRecipe } from "./api.js?v=38";
+import { applyImageFallback } from "./image-fallback.js?v=38";
+import { openReviewsModal } from "./reviews-modal.js?v=38";
+import { initShell, showToast } from "./ui-shell.js?v=38";
 
 const VALID_SKINS = new Set(["kuru", "karma", "yağlı"]);
 const VALID_INTENSITIES = new Set(["hafif", "dengeli", "yoğun"]);

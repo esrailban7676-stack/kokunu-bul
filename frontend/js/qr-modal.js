@@ -1,5 +1,6 @@
-import { mirrorForRtl, t } from "./i18n.js?v=37";
-import { buildRecipeUrl, createQrSvgElement } from "./qr.js?v=37";
+import { mirrorForRtl, t } from "./i18n.js?v=38";
+import { savePng } from "./share.js?v=38";
+import { buildRecipeUrl, createQrSvgElement } from "./qr.js?v=38";
 
 let qrBackdropEl = null;
 let qrBodyEl = null;
@@ -150,10 +151,7 @@ async function downloadRecipePng(perfume, svgEl, prefs, onNotify) {
   ctx.font = "15px sans-serif";
   ctx.fillText(t("Bu kokuyu veya benzerini bulmak için QR kodu okut."), 48, 865);
 
-  const link = document.createElement("a");
-  link.download = `kokunu-bul-recete-${perfume.id}.png`;
-  link.href = canvas.toDataURL("image/png");
-  link.click();
+  savePng(canvas, `kokunu-bul-recete-${perfume.id}.png`);
   onNotify?.("Reçete kartı PNG olarak indirildi.");
 }
 

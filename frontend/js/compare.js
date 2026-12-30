@@ -1,8 +1,8 @@
-import { createKnownAs } from "./perfume-info.js?v=37";
-import { isFavorite, toggleFavorite } from "./favorites.js?v=37";
-import { applyImageFallback } from "./image-fallback.js?v=37";
-import { formatRatingText } from "./reviews-render.js?v=37";
-import { TIER_LABELS } from "./catalog-render.js?v=37";
+import { createKnownAs } from "./perfume-info.js?v=38";
+import { isFavorite, toggleFavorite } from "./favorites.js?v=38";
+import { applyImageFallback } from "./image-fallback.js?v=38";
+import { formatRatingText } from "./reviews-render.js?v=38";
+import { TIER_LABELS } from "./catalog-render.js?v=38";
 
 const MAX_COMPARE = 3;
 

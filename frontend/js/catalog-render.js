@@ -1,7 +1,7 @@
-import { make, makeButton } from "./dom.js?v=37";
-import { applyImageFallback } from "./image-fallback.js?v=37";
-import { createKnownAs, createNoteList } from "./perfume-info.js?v=37";
-import { formatRatingText } from "./reviews-render.js?v=37";
+import { make, makeButton } from "./dom.js?v=38";
+import { applyImageFallback } from "./image-fallback.js?v=38";
+import { createKnownAs, createNoteList } from "./perfume-info.js?v=38";
+import { formatRatingText } from "./reviews-render.js?v=38";
 
 export const TIER_LABELS = {
   ekonomik: "Ekonomik",

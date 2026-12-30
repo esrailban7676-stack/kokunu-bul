@@ -1,10 +1,10 @@
-import { requestPasswordLink, resetPassword, sendVerifyLink, verifyEmail } from "./api-member.js?v=37";
-import { loadDiary } from "./diary.js?v=37";
-import { getFavorites } from "./favorites.js?v=37";
-import { loadMyReviews } from "./my-reviews.js?v=37";
-import { getHistoryCounts } from "./scent-history.js?v=37";
-import { canVerifyEmail, changePassword, deleteAccount, getUser, login, logout, register, reloadUser } from "./session.js?v=37";
-import { initShell, showToast } from "./ui-shell.js?v=37";
+import { requestPasswordLink, resetPassword, sendVerifyLink, verifyEmail } from "./api-member.js?v=38";
+import { loadDiary } from "./diary.js?v=38";
+import { getFavorites } from "./favorites.js?v=38";
+import { loadMyReviews } from "./my-reviews.js?v=38";
+import { getHistoryCounts } from "./scent-history.js?v=38";
+import { canVerifyEmail, changePassword, deleteAccount, getUser, login, logout, register, reloadUser } from "./session.js?v=38";
+import { initShell, showToast } from "./ui-shell.js?v=38";
 
 const guestView = document.getElementById("guestView");
 const memberView = document.getElementById("memberView");

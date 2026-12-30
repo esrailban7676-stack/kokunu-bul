@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="aciliyor">Kokunu Bul wird geöffnet…</string>
+  <string name="baglanti_yok">Keine Verbindung. Prüfe dein Internet und tippe auf den Bildschirm.</string>
+  <string name="kaydedildi">Bild in der Galerie gespeichert.</string>
+  <string name="kaydedilemedi">Bild nicht gespeichert. Erlaube den Zugriff und versuche es erneut.</string>
+</resources>
