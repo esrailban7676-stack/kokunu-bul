@@ -188,6 +188,8 @@ Detay: `fazlar/faz-9-ciceksi-tasarim-ve-koku-gecmisi.md`
 - [ ] Çevirilerin o dilleri bilen birine okutulması
 - [ ] Kalan 123 parfümün gerçek şişe fotoğrafı (yönetici panelinden yüklenebilir)
 - [ ] Nota bilgilerinin marka sayfalarından kontrol edilmesi
-- [ ] Bayburt, Çankırı, Kilis ve Tunceli için ikinci mağaza
-- [ ] Render paneline Upstash, Brevo, `SITE_OWNER` ve `CONTACT_EMAIL` bilgilerinin girilmesi (`CANLI_AYARLAR.md`)
+- [x] Çankırı ve Kilis için ikinci mağaza (MAD Parfüm)
+- [ ] Bayburt ve Tunceli için ikinci mağaza (31.12.2026: katalogdaki markaların açık ikinci şubesi bulunamadı)
+- [x] Render paneline Upstash bilgilerinin girilmesi (31.12.2026, `persistent: true`)
+- [ ] Render paneline Brevo, `SITE_OWNER` ve `CONTACT_EMAIL` bilgilerinin girilmesi (`CANLI_AYARLAR.md`)
 - [ ] Yasal metinlerin bir hukukçuya gösterilmesi
