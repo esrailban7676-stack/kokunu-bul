@@ -10,9 +10,9 @@ import httpx
 logger = logging.getLogger("kokunu_bul")
 
 API_URL = "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
-# İlki yanıt vermezse (yoğunluk, kota, kaldırılmış model) ikincisi denenir
-DEFAULT_MODELS = ("gemini-3.8-flash", "gemini-3.5-flash-lite")
-TIMEOUT_SECONDS = 20.0
+# Hızlı olan önce denenir; yanıt vermezse (yoğunluk, kota, kaldırılmış model) büyük model devreye girer
+DEFAULT_MODELS = ("gemini-3.5-flash-lite", "gemini-3.8-flash")
+TIMEOUT_SECONDS = 15.0
 MAX_OUTPUT_TOKENS = 2048
 
 

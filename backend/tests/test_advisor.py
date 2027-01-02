@@ -91,6 +91,11 @@ class AdvisorTests(unittest.IsolatedAsyncioTestCase):
         result = read_ai_answer(answer_for([], answer="EDP daha yoğundur."), perfumes)
         self.assertEqual((result["answer"], result["items"]), ("EDP daha yoğundur.", []))
 
+    def test_one_sentence_answer_is_kept(self) -> None:
+        perfumes = list_perfumes()
+        result = read_ai_answer(answer_for([], reply="Evet, İstanbul kökenli bir marka."), perfumes)
+        self.assertEqual((result["mode"], result["reply"]), ("ai", "Evet, İstanbul kökenli bir marka."))
+
     def test_ready_answers_cover_common_questions(self) -> None:
         perfumes = list_perfumes()
         for question, expected in (
