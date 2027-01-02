@@ -1,7 +1,7 @@
-import { mirrorForRtl, t } from "./i18n.js?v=41";
-import { buildShareUrl } from "./quiz-share.js?v=41";
-import { shareLink } from "./share.js?v=41";
-import { track } from "./telemetry.js?v=41";
+import { mirrorForRtl, t } from "./i18n.js?v=42";
+import { buildShareUrl } from "./quiz-share.js?v=42";
+import { shareLink } from "./share.js?v=42";
+import { track } from "./telemetry.js?v=42";
 
 const ARCHETYPE_MAP = {
   gül: {

@@ -1,5 +1,5 @@
-import { mirrorForRtl, t } from "./i18n.js?v=41";
-import { buildRecipeUrl, createQrSvgElement } from "./qr.js?v=41";
+import { mirrorForRtl, t } from "./i18n.js?v=42";
+import { buildRecipeUrl, createQrSvgElement } from "./qr.js?v=42";
 
 let qrBackdropEl = null;
 let qrBodyEl = null;

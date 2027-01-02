@@ -253,3 +253,40 @@ Sana ağır gelen {0} notalarından uzak, dengeli bir profil sunuyor.|A balanced
 Koku profilini oluşturmak için daha önce kullandığın en az bir parfümü işaretle.|Mark at least one perfume you've worn to build your scent profile.|Markiere mindestens ein getragenes Parfum für dein Duftprofil.|علّم عطرًا واحدًا على الأقل استخدمته لبناء ملفك العطري.|Отметь хотя бы один аромат, который носил, чтобы создать профиль.
 Uzak durulan notalar filtrelendi: {0}.|Filtered out what you avoid: {0}.|Herausgefiltert, was du meidest: {0}.|استُبعد ما تتجنبه: {0}.|Исключено то, что ты избегаешь: {0}.
 Koku geçmişine göre dengeli yeni keşifler hazırlandı.|Balanced new finds based on your scent history.|Ausgewogene neue Funde nach deinem Duftverlauf.|أُعدت اكتشافات جديدة متوازنة حسب سجل عطورك.|Подобраны новые находки по твоей истории.
+# Merak ettiklerini sor
+Annem için gül kokulu, zarif bir hediye|An elegant rose-scented gift for my mom|Ein elegantes Rosen-Geschenk für meine Mutter|هدية أنيقة برائحة الورد لأمي|Изящный подарок с ароматом розы для мамы
+Yazdığın metin cevap üretmek için Google Gemini hizmetine gider, sitemizde saklanmaz. Ad, telefon gibi kişisel bilgiler yazma. 18 yaşından büyükler içindir.|Your text is sent to Google Gemini to create the answer and isn't stored on our site. Don't write personal details such as names or phone numbers. For adults over 18.|Dein Text geht zur Beantwortung an Google Gemini und wird bei uns nicht gespeichert. Schreib keine persönlichen Daten wie Namen oder Telefonnummern. Ab 18 Jahren.|يُرسل نصك إلى Google Gemini لإعداد الرد ولا يُحفظ في موقعنا. لا تكتب معلومات شخصية مثل الاسم أو الهاتف. لمن تجاوزوا 18 عامًا.|Текст отправляется в Google Gemini для ответа и не хранится на нашем сайте. Не пиши личные данные, например имя или телефон. Только для лиц старше 18 лет.
+Ayrıntılar|Details|Einzelheiten|التفاصيل|Подробнее
+Baştan Başla|Start over|Neu beginnen|ابدأ من جديد|Начать заново
+Daha hafif olsun|Make it lighter|Etwas leichter|أريده أخف|Полегче
+Daha kalıcı olsun|Make it last longer|Länger haltend|أريده أثبت|Чтобы держался дольше
+Daha uygun fiyatlı olsun|Make it cheaper|Etwas günstiger|أريده بسعر أنسب|Подешевле
+Merak Ettiklerini Sor|Ask your questions|Stell deine Fragen|اسأل ما يثير فضولك|Задай свои вопросы
+Kokuyla ilgili her soruna yapay zekâdan cevap al.|Get AI answers to any question about scent.|KI-Antworten auf alle Fragen rund um Düfte.|احصل على إجابات الذكاء الاصطناعي عن أي سؤال حول العطور.|ИИ ответит на любой вопрос об ароматах.
+Soru Sor|Ask|Fragen|اسأل|Спросить
+Merak ettiklerini sor, cevabını al|Ask what you're curious about, get an answer|Frag, was dich interessiert, und bekomm die Antwort|اسأل ما يثير فضولك واحصل على الجواب|Спроси, что интересно, и получи ответ
+Notalar, kalıcılık, saklama, hediye seçimi… Kokuyla ilgili her soruna yapay zekâ cevap versin.|Notes, longevity, storage, gift ideas… Let AI answer any question about scent.|Noten, Haltbarkeit, Lagerung, Geschenke… Die KI beantwortet alle Fragen rund um Düfte.|النفحات والثبات والحفظ واختيار الهدايا… يجيب الذكاء الاصطناعي عن كل أسئلتك حول العطور.|Ноты, стойкость, хранение, подарки… ИИ ответит на любой вопрос об ароматах.
+Sorun|Your question|Deine Frage|سؤالك|Твой вопрос
+Örneğin: Parfümüm neden çabuk uçuyor? Yazın hangi kokular daha rahat?|For example: Why does my perfume fade quickly? Which scents are easier to wear in summer?|Zum Beispiel: Warum verfliegt mein Parfum so schnell? Welche Düfte passen im Sommer?|مثلًا: لماذا يزول عطري بسرعة؟ وما الروائح الأنسب للصيف؟|Например: почему мой аромат быстро улетучивается? Какие лучше носить летом?
+Örneğin: Parfümüm nasıl daha kalıcı olur?|For example: How can I make my perfume last longer?|Zum Beispiel: Wie hält mein Parfum länger?|مثلًا: كيف أجعل عطري أكثر ثباتًا؟|Например: как сделать аромат более стойким?
+Örneğin: Peki kışın hangisi daha iyi?|For example: And which is better in winter?|Zum Beispiel: Und was passt besser im Winter?|مثلًا: وأيها أفضل في الشتاء؟|Например: а что лучше зимой?
+Cevabını Al|Get an answer|Antwort holen|احصل على الجواب|Получить ответ
+Örnek sorular|Example questions|Beispielfragen|أمثلة على الأسئلة|Примеры вопросов
+EDT ile EDP arasındaki fark ne?|What's the difference between EDT and EDP?|Was ist der Unterschied zwischen EDT und EDP?|ما الفرق بين EDT وEDP؟|Чем отличаются EDT и EDP?
+Parfümüm nasıl daha kalıcı olur?|How can I make my perfume last longer?|Wie hält mein Parfum länger?|كيف أجعل عطري أكثر ثباتًا؟|Как сделать аромат более стойким?
+Parfümü nereye sıkmalıyım?|Where should I spray perfume?|Wohin sprühe ich Parfum?|أين أرش العطر؟|Куда наносить парфюм?
+Oud nasıl kokar?|What does oud smell like?|Wie riecht Oud?|كيف رائحة العود؟|Как пахнет уд?
+Sorduklarının listesi|Your questions|Deine Fragen|أسئلتك|Твои вопросы
+Devam et|Continue|Weiterfragen|تابع|Продолжить
+Cevabını hazırlıyorum…|Preparing your answer…|Ich bereite deine Antwort vor…|أُعدّ جوابك…|Готовлю ответ…
+Yapay zekâ cevabı. Hata yapabilir, önemli bilgileri doğrula.|Answered by AI. It can be wrong, so check important details.|KI-Antwort. Sie kann Fehler enthalten, prüfe Wichtiges nach.|جواب من الذكاء الاصطناعي وقد يخطئ. تحقق من المعلومات المهمة.|Ответ ИИ. Возможны ошибки, проверяй важное.
+Sitemizin hazır bilgilerinden cevaplandı; yapay zekâ şu an devrede değil.|Answered from our own guide; AI isn't active right now.|Aus unseren eigenen Infos beantwortet; die KI ist gerade nicht aktiv.|أُجيب من معلومات موقعنا؛ الذكاء الاصطناعي غير مفعّل الآن.|Ответ из материалов сайта; ИИ сейчас не подключён.
+Sorunu birkaç kelimeyle yaz.|Write your question in a few words.|Schreib deine Frage in ein paar Wörtern.|اكتب سؤالك ببضع كلمات.|Напиши вопрос в нескольких словах.
+Cevap hazırlanamadı. Lütfen tekrar dene.|Couldn't prepare an answer. Please try again.|Antwort konnte nicht erstellt werden. Bitte erneut versuchen.|تعذّر إعداد الجواب. حاول مرة أخرى.|Не удалось подготовить ответ. Попробуй ещё раз.
+Sorun cevap için Google Gemini hizmetine gider. Kişisel bilgi yazma. 18 yaşından büyükler içindir.|Your question is sent to Google Gemini for an answer. Don't write personal details. For adults over 18.|Deine Frage geht zur Beantwortung an Google Gemini. Schreib keine persönlichen Daten. Ab 18 Jahren.|يُرسل سؤالك إلى Google Gemini للإجابة. لا تكتب معلومات شخصية. لمن تجاوزوا 18 عامًا.|Вопрос отправляется в Google Gemini. Не пиши личные данные. Только для лиц старше 18 лет.
+Notalar, kalıcılık, saklama, hediye seçimi, iki parfümün farkı… Kokuyla veya bu siteyle ilgili aklına ne gelirse yaz. Yapay zekâ cevaplasın, istersen sana uyan parfümü de önersin.|Notes, longevity, storage, gifts, how two perfumes differ… Ask anything about scent or this site. AI answers and can also suggest a perfume for you.|Noten, Haltbarkeit, Lagerung, Geschenke, Unterschiede zwischen zwei Parfums… Frag alles zu Düften oder dieser Seite. Die KI antwortet und schlägt dir auf Wunsch ein Parfum vor.|النفحات والثبات والحفظ والهدايا والفرق بين عطرين… اكتب أي سؤال عن العطور أو عن هذا الموقع. يجيبك الذكاء الاصطناعي ويقترح عطرًا يناسبك إن أردت.|Ноты, стойкость, хранение, подарки, разница между ароматами… Спрашивай что угодно об ароматах или об этом сайте. ИИ ответит и при желании предложит аромат.
+Bu sitede neler yapabilirim?|What can I do on this site?|Was kann ich auf dieser Seite machen?|ماذا يمكنني أن أفعل في هذا الموقع؟|Что можно делать на этом сайте?
+İlgili sayfalar|Related pages|Passende Seiten|صفحات ذات صلة|Связанные страницы
+Bunlar sana iyi gider diye düşündüm.|I thought these would suit you.|Ich dachte, diese passen gut zu dir.|أظن أن هذه تناسبك.|Думаю, эти тебе подойдут.
+Bunu bilemedim, kusura bakma.|Sorry, I don't know that one.|Das weiß ich leider nicht.|عذرًا، لا أعرف ذلك.|Извини, этого я не знаю.
+Ben koku ve bu site hakkında yardımcı olabiliyorum. Başka türlü sormayı dener misin?|I can help with scents and this site. Could you try asking it another way?|Ich helfe bei Düften und dieser Seite. Magst du es anders fragen?|أستطيع المساعدة في العطور وهذا الموقع. هل تجرب صياغته بطريقة أخرى؟|Я помогаю с ароматами и этим сайтом. Попробуешь спросить иначе?

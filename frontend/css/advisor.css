@@ -1,0 +1,45 @@
+/* Koku Danışmanı: serbest metin, yapay zekâ cevabı ve öneriyi daraltma */
+.ad-stage { padding-block: 1.5rem 3.5rem; background: var(--scent-bg); color: var(--scent-ink); }
+.ad-stage h1 { margin: 0; max-width: 16ch; font-family: var(--font-serif); font-size: clamp(3rem, 6.4vw, 5.2rem); font-weight: 600; line-height: 0.95; letter-spacing: -0.02em; text-wrap: balance; }
+.ad-lead { margin: 1.2rem 0 2rem; max-width: 56ch; font-size: 1.1rem; }
+.ad-form { display: grid; justify-items: start; gap: 0.75rem; max-width: 760px; }
+.ad-form label, .ad-more label { font-weight: 700; }
+.ad-form textarea, .ad-more input { width: 100%; border: 3px solid var(--scent-ink); background: #FFFFFF; color: var(--text-primary); font: inherit; font-size: 1.05rem; }
+.ad-form textarea { min-height: 120px; padding: 1rem 1.25rem; border-radius: 24px; resize: vertical; }
+.ad-form button:disabled, .ad-more button:disabled, .ad-chips button:disabled, .ad-reset:disabled { opacity: 0.55; cursor: progress; }
+.ad-chips { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.ad-stage .ad-chips { margin-top: 1.5rem; }
+.ad-chips button { min-height: 44px; padding: 0.6rem 1.15rem; border: 0; border-radius: 22px; background: #FFFFFF; color: var(--scent-ink); font-size: 0.94rem; font-weight: 700; text-align: start; }
+.ad-chips button:hover:not(:disabled) { background: var(--scent-ink); color: #FFFFFF; }
+.ad-privacy { margin: 1.5rem 0 0; max-width: 72ch; font-size: 0.88rem; }
+.ad-privacy a { text-decoration: underline; text-underline-offset: 3px; }
+.ad-error { margin: 0; padding: 0.6rem 1rem; border-radius: 16px; background: #FFFFFF; color: #8C1D2F; font-weight: 700; }
+.ad-error:empty { display: none; }
+
+.ad-results { background: #3A1C63; color: #FFFFFF; scroll-margin-top: 0; }
+.ad-results[hidden], .ad-more[hidden] { display: none; }
+.ad-results :focus-visible { outline-color: #FFFFFF; }
+.ad-results-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem 2rem; }
+.ad-wishes { display: flex; flex: 1; flex-wrap: wrap; gap: 0.5rem; min-width: 0; margin: 0; padding: 0; list-style: none; }
+.ad-wishes li { max-width: 100%; padding: 0.5rem 1rem; border-radius: 18px; background: rgba(255, 255, 255, 0.14); font-size: 0.94rem; overflow-wrap: anywhere; }
+.ad-reset { flex: none; min-height: 44px; padding: 0; border: 0; background: none; color: #E3D2F8; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.ad-reply { margin: 1.5rem 0 0; max-width: 34ch; font-family: var(--font-serif); font-size: clamp(1.7rem, 3.4vw, 2.5rem); font-weight: 600; line-height: 1.15; }
+.ad-reply:focus { outline: none; }
+.ad-detail { margin: 1rem 0 0; max-width: 68ch; font-size: 1.08rem; line-height: 1.7; }
+.ad-detail:empty, .ad-links:empty { display: none; }
+.ad-detail p { margin: 0 0 0.9rem; }
+.ad-detail ul { display: grid; gap: 0.4rem; margin: 0 0 0.9rem; padding-inline-start: 1.25rem; }
+.ad-links { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.5rem; }
+.ad-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.15rem; border: 1.5px solid #CDB3EE; border-radius: 999px; font-size: 0.94rem; font-weight: 700; }
+.ad-links a:hover { background: #CDB3EE; color: #3A1C63; }
+.ad-mode { margin: 0.75rem 0 0; color: #E3D2F8; font-size: 0.92rem; }
+.ad-results .hm-cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+.ad-results .hm-cards:empty { display: none; }
+.ad-results .hm-card { max-width: 420px; }
+.ad-brand { margin: 0.2rem 0 0; color: var(--text-muted); font-size: 0.92rem; }
+.ad-reason { margin: 0.9rem 0 1rem; }
+.ad-more { display: grid; gap: 0.9rem; margin-top: 2.25rem; max-width: 760px; }
+.ad-more .ad-chips:empty { display: none; }
+.ad-more-row { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.ad-more input { flex: 1 1 260px; width: auto; min-width: 0; min-height: 56px; padding-inline: 1.25rem; border-color: #FFFFFF; border-radius: 999px; }
+.ad-results .ad-more .hm-btn { border-color: #CDB3EE; background: #CDB3EE; color: #3A1C63; }

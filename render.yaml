@@ -29,5 +29,6 @@ services:
         sync: false
     # Render panelinde Environment bölümüne eklenecekler (adımlar: CANLI_AYARLAR.md):
     #   UPSTASH_REDIS_REST_URL, UPSTASH_REDIS_REST_TOKEN  kayıtlar sunucu yenilenince silinmez
+    #   GEMINI_API_KEY                                    yapay zekâ koku danışmanı
     #   BREVO_API_KEY, MAIL_FROM                          şifre yenileme ve doğrulama e-postaları
     #   SITE_OWNER, CONTACT_EMAIL                         gizlilik ve iletişim sayfasındaki bilgiler

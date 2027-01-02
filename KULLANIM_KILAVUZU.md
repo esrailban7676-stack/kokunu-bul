@@ -176,6 +176,15 @@ Ana sayfada aşağı in ya da **Tüm Özellikler → Günün Kokusu**'na bas. Ş
 
 ![Hediye seçme](docs/gorseller/hediye.webp)
 
+### Aklına takılan bir şey varsa: Merak Ettiklerini Sor
+
+1. Üst menüden **Soru Sor**'a bas ya da ana sayfadaki soru kutusuna yaz.
+2. Kokuyla ilgili ne merak ediyorsan sor. Örneğin "Parfümüm nasıl daha kalıcı olur?" veya "Annem için gül kokulu, zarif bir hediye".
+3. Yapay zekâ sorunu cevaplar, gerekiyorsa katalogdan en fazla üç parfüm gösterir.
+4. Alttaki kutuya yazarak aynı konuda devam edebilirsin.
+
+Kişisel bilgi yazma; yazdıkların cevap için Google Gemini hizmetine gider.
+
 ---
 
 ## 10. Üye ol, günlük tut, yorum yaz

@@ -86,7 +86,7 @@
 
 ---
 
-**Yayın sonrası eklenenler:** testte birden fazla cevap seçme, isteğe bağlı ten rengi sorusu, 90 sayfalık **Nota Ansiklopedisi** ve beş dil (Türkçe, İngilizce, Almanca, Arapça, Rusça).
+**Yayın sonrası eklenenler:** kokuyla ve siteyle ilgili soruları kısa ve samimi cevaplayan ve katalogdan parfüm öneren **Merak Ettiklerini Sor** bölümü (Google Gemini, `GEMINI_API_KEY` ister; anahtar yoksa hazır bilgilerden cevap verir), testte birden fazla cevap seçme, isteğe bağlı ten rengi sorusu, 90 sayfalık **Nota Ansiklopedisi** ve beş dil (Türkçe, İngilizce, Almanca, Arapça, Rusça).
 
 ---
 
@@ -179,6 +179,7 @@ Depo kökünde hazır [`render.yaml`](render.yaml), [`Procfile`](Procfile) ve [`
 
 - **Kalıcı veri:** Render'ın ücretsiz planında SQLite dosyası yeniden başlatmada silinir. Kayıtların kalması için ücretsiz Upstash bilgilerini gir; adımlar [CANLI_AYARLAR.md](CANLI_AYARLAR.md) dosyasında.
 - **Şifre e-postaları:** Render'ın ücretsiz planı SMTP'yi kapattığı için `BREVO_API_KEY` ve `MAIL_FROM` kullanılır. SMTP'ye izin veren sunucuda `SMTP_HOST`, `SMTP_USER`, `SMTP_PASSWORD` ve `MAIL_FROM` yeterlidir. İkisinde de `SITE_URL` gerekir.
+- **Yapay zekâ danışmanı:** Render'a `GEMINI_API_KEY` eklenince açılır. Anahtar yalnızca sunucuda durur. Model yalnızca katalogdaki parfümlerin numarasını seçebilir; katalogda olmayan öneri gösterilmeden atılır.
 - **Hava durumu:** MET Norway verisi CC BY 4.0 lisanslıdır; ticari kullanıma açıktır. Canlıda `CONTACT_EMAIL` girilmelidir.
 
 ---

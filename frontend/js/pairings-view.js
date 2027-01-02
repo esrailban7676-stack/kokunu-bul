@@ -1,5 +1,5 @@
-import { fetchPerfumePairings } from "./api.js?v=41";
-import { applyImageFallback } from "./image-fallback.js?v=41";
+import { fetchPerfumePairings } from "./api.js?v=42";
+import { applyImageFallback } from "./image-fallback.js?v=42";
 
 function createPairingCard(item, onSelectPerfume) {
   const card = document.createElement("article");

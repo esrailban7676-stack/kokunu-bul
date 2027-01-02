@@ -4,6 +4,13 @@ Bu bilgiler gizlidir. Yalnızca Render paneline yaz; koda, GitHub'a veya sohbete
 
 **Render'da nereye?** [dashboard.render.com](https://dashboard.render.com) → **kokunu-bul** → **Environment** → **Add Environment Variable** → **Save**. Site birkaç dakikada kendini yeniler.
 
+## 0. Yapay zekâ koku danışmanı çalışsın (Gemini, ücretsiz kota)
+
+1. [aistudio.google.com/apikey](https://aistudio.google.com/apikey) adresinde Google hesabınla giriş yap ve **Create API key** ile anahtar oluştur.
+2. Render'a ekle: `GEMINI_API_KEY`: anahtar
+
+Kontrol: https://kokunu-bul.onrender.com/api/health adresinde `"ai": true` yazmalı, danışmanın cevabının altında "Yapay zekâ cevabı" görünmeli. "yapay zekâ şu an devrede değil" yazıyorsa Render'daki **Logs** bölümünde "Yapay zekâ" ile başlayan satıra bak.
+
 ## 1. Kayıtlar silinmesin (Upstash, ücretsiz)
 
 1. [console.upstash.com](https://console.upstash.com) adresinde hesap aç.

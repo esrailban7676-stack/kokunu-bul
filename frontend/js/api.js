@@ -1,7 +1,8 @@
-import { toTurkish } from "./i18n.js?v=41";
+import { toTurkish } from "./i18n.js?v=42";
 
 const DEFAULT_TIMEOUT_MS = 8000;
 const SEARCH_TIMEOUT_MS = 25000;
+const ADVISOR_TIMEOUT_MS = 70000; // Sunucu iki modeli sırayla deneyebilir
 
 function resolveApiBase() {
   if (window.location.protocol === "file:") {
@@ -97,6 +98,15 @@ export function requestRecommendation(answers) {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(answers),
+  });
+}
+
+export function askAdvisor(payload) {
+  return requestJson("/api/advisor", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+    timeoutMs: ADVISOR_TIMEOUT_MS,
   });
 }
 

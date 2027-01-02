@@ -1,7 +1,7 @@
-import { deleteMyReview, fetchMyReviews, updateMyReview } from "./api-member.js?v=41";
-import { formatDay, make, makeButton, makeConfirmButton } from "./dom.js?v=41";
-import { createStarPicker } from "./reviews-form.js?v=41";
-import { renderStarsText } from "./reviews-render.js?v=41";
+import { deleteMyReview, fetchMyReviews, updateMyReview } from "./api-member.js?v=42";
+import { formatDay, make, makeButton, makeConfirmButton } from "./dom.js?v=42";
+import { createStarPicker } from "./reviews-form.js?v=42";
+import { renderStarsText } from "./reviews-render.js?v=42";
 
 const PICKERS = [["Genel Puan", "rating"], ["Kalıcılık", "longevity_rating"], ["Yayılım", "sillage_rating"]];
 

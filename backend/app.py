@@ -16,6 +16,8 @@ load_dotenv(BASE_DIR / ".env")
 try:
     from backend.admin import router as admin_router
     from backend.admin_bootstrap import ensure_admin
+    from backend.advisor_routes import router as advisor_router
+    from backend.ai_client import is_ai_configured
     from backend.auth import COOKIE_NAME, require_same_origin, router as auth_router
     from backend.auth_store import get_session_user
     from backend.body_limit import BodyLimitMiddleware
@@ -56,6 +58,8 @@ try:
 except ImportError:
     from admin import router as admin_router
     from admin_bootstrap import ensure_admin
+    from advisor_routes import router as advisor_router
+    from ai_client import is_ai_configured
     from auth import COOKIE_NAME, require_same_origin, router as auth_router
     from auth_store import get_session_user
     from body_limit import BodyLimitMiddleware
@@ -150,6 +154,7 @@ def health_check(request: Request) -> dict:
         "service": "kokunu-bul",
         "perfume_count": get_perfume_count(),
         "persistent": bool(getattr(getattr(request.app.state, "backup", None), "ready", False)),
+        "ai": is_ai_configured(),
     }
 
 
@@ -324,7 +329,7 @@ def get_latest_reviews(response: Response, limit: int = Query(default=6, ge=1, l
 
 
 for api_router in (
-    auth_router, password_reset_router, my_reviews_router, diary_router, daily_router, admin_router,
+    auth_router, password_reset_router, my_reviews_router, diary_router, daily_router, advisor_router, admin_router,
     contact_router, telemetry_router, notes_router, pages_router,
 ):
     app.include_router(api_router)

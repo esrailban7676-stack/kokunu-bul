@@ -1,0 +1,191 @@
+# Yapay zekâ kapalıyken verilen koku cevapları. Biçim: "## soru kalıbı", "> kısa cevap", ardından paragraflar. Üstteki kalıp önce denenir.
+# Cevaplar kısa ve samimi tutulur: bir cümlelik cevap, ardından en fazla üç cümle.
+
+## hamile|emzir|bebe[kğ]|çocu[kğ]
+> Bunu doktoruna sorman en güvenlisi.
+Bebeklere ve küçük çocuklara doğrudan parfüm sıkma, ciltleri çok hassas. Hamileyken ne kullanabileceğini senin durumunu bilen doktorun söylesin.
+
+## yakıyor|yakarsa|yaktı|yanma|gözüm|yuttu|içti
+> Sıktığın yeri hemen bol suyla yıka ve o parfümü kullanma.
+Gözüne kaçtıysa bol suyla durula, yanma geçmezse sağlık kuruluşuna git. Yutulduysa beklemeden 112'yi ara.
+
+## kedi|köpe[kğ]|kuş(um|lar)|evcil
+> Evcil hayvanının üstüne ya da yakınına parfüm sıkma.
+Kokuları bizden çok daha güçlü alırlar, bazı uçucu yağlar da onlara zarar verebilir. Odayı havalandır, emin olmak için veterinerine sor.
+
+## oruç|abdest|namaz|haram|günah|caiz|helal
+> Bu dinî bir konu, ben doğru kaynak değilim.
+En güvenilir cevabı Diyanet'in Alo 190 Fetva Hattı'ndan alabilirsin.
+
+## şişe\w* (kırıl|çatla|sız)|kapağı (kırıl|kayb)|püskürtme|sprey\w* (çalış|bozul)
+> Kalanı temiz, koyu renkli bir cam şişeye aktar.
+Atomizörlü küçük şişeler parfümcülerde bulunur. Cam kırığı düştüyse o parfümü kullanma. Dökülen yeri havalandır, ateşten uzak tut.
+
+## \bml\b|mililitre|kaç ml|boy(u|ları)? ne
+> ml, şişenin içindeki sıvı miktarıdır.
+50 ml bir şişeden yaklaşık 500 fıs çıkar. Yeni bir koku deniyorsan küçük boyla başla.
+
+## (iyi|kaliteli|güvenilir) (bir )?(marka|mi\b)|marka\w* (iyi|nasıl|kaliteli)|değer mi
+> Bu biraz zevk işi, en doğrusu teninde denemek.
+Katalogda o markanın parfümlerine ve kullanıcı yorumlarına bak, sonra mağazada tenine sıkıp birkaç saat bekle.
+
+## extrait
+> Extrait, parfümün en yoğun hâlidir.
+Tene yakın ve uzun kalır, bir iki fıs yeter. Özel günler ve akşamlar için güzel, günlük için biraz fazla gelebilir.
+
+## kolonya
+> Kolonya en hafif olanıdır, ferahlatır ama çabuk uçar.
+Parfümün yerini pek tutmaz. Gün boyu koku istiyorsan EDT ya da EDP'ye bak.
+
+## (kokum|parfüm\w*).*(ağır|rahatsız) (gel|ed|ol)|baş\w* ağrıt|fazla mı sık
+> Bir iki fısa in, çoğu zaman yeterli oluyor.
+Boynun yerine bileğine ya da kıyafetinin içine sık. Yine ağır gelirse narenciye, çay ya da misk gibi daha hafif bir kokuya geç.
+
+## don(ar|ma|du)\b|araba\w* (kal|bırak)
+> Alkol yüzünden ev soğuğunda donmaz ama aşırı soğuk ve sıcak kokusunu bozabilir.
+Arabada ya da balkonda bırakma, oda sıcaklığında bir dolap en iyisi.
+
+## ^(bana |bir |iyi |güzel )*(koku|parfüm|şey)? ?(öner|tavsiye)\w*( .*)?$|ne sıks\w*$|bilemedim|kararsız|karar verem
+> Seve seve! Bana biraz ipucu ver.
+Kimin için, hangi mevsim ve nasıl kokular seviyorsun? Mesela “yaz için ferah, kadın” yazman yeter. İstersen dokuz soruluk Koku Testi'ni de çözebilirsin.
+
+## yatarken|uyurken|uyumadan|gece yat
+> Sıkabilirsin, ama çok hafif olsun.
+Yastığına lavanta ya da misk gibi sakin bir kokudan bir fıs yeter. Uykunu kaçırıyorsa vazgeç.
+
+## kaç (ay|gün|hafta)\w*|ne zaman biter|çabuk bit
+> 50 ml bir şişe, günde 3-4 fısla 4-5 ay kadar gider.
+Her gün sıkmıyorsan çok daha uzun yeter.
+
+## erkek\w* .*(tatlı|çiçek|vanilya).*(sıkar|olur|kullan)|kadın\w* .*(odunsu|erkek).*(sıkar|olur|kullan)
+> Tabii ki, sevdiğin kokuyu sık.
+Kadın ve erkek ayrımı daha çok pazarlamadan geliyor. Önemli olan teninde güzel durması.
+
+## ^(merhaba|selam|hey|günaydın|iyi (günler|akşamlar))
+> Merhaba, hoş geldin!
+Bir koku mu arıyorsun, yoksa aklına takılan bir şey mi var? Yaz, bakalım.
+
+## teşekkür|sağ ?ol|eyvallah|çok iyi
+> Rica ederim!
+Aklına başka bir şey takılırsa buradayım.
+
+## alerji|kaşın|kızar|döküntü|hassas cilt|astım|baş ağrı|migren|nefes dar
+> Bunu bir doktora ya da eczacıya sorman en doğrusu.
+Kızarma veya kaşıntı olduysa o parfümü kullanmayı bırak. Nefes darlığı varsa hemen tıbbi yardım al.
+
+## \bedt\b|\bedp\b|eau de|derişim|konsantrasyon
+> EDP genelde daha yoğun ve kalıcıdır; fark, içindeki koku özünün oranında.
+EDT daha hafif olduğu için gündüze ve sıcağa yakışır. Günlük için EDT, akşam için EDP diyebilirsin.
+
+## (daha|nasıl|niye|neden).*(kalıcı|uzun (sür|kal)|uçuyor|uçup|uçma)|kalıcılı[kğ]|kaç saat|ne kadar kal|kalmıyo|kalıcı değil|çabuk (uç|git)|hemen uç
+> Nemli ten kokuyu daha uzun tutar.
+Duştan sonra kokusuz bir krem sür, üstüne sık ve bileklerini ovma. Narenciyeli kokular zaten çabuk uçar; uzun kalsın istiyorsan odunsu ya da vanilyalı olanlara bak.
+
+## ner(ey|el)e\w* (sık|sür)|nasıl (sık|sür|uygula)|bileğ|bilek|nabız
+> Nabız noktalarına, 15-20 santim uzaktan sık.
+Boyun, bilek ve dirsek içi idealdir. Ovma, kendi kendine kurusun.
+
+## kaç (fıs|kez|kere|defa)|ne kadar sık|fazla sık
+> Çoğu zaman 2-4 fıs yeter.
+Ofiste 1-2, dışarıda 3-4 iyi gider. Sıcakta bir fıs azalt.
+
+## sakla|muhafaza|banyoda|buzdolab|güneş
+> Serin, karanlık ve kuru bir yerde sakla.
+Banyo ve pencere önü parfüme iyi gelmez. Dolabın ya da çekmecen gayet yeterli.
+
+## bozul|son kullan|ömrü|eski parfüm|kaç yıl|rengi değiş
+> İyi saklarsan yıllarca kullanabilirsin.
+Keskin, ekşi bir koku geliyorsa bozulmuş olabilir. Vanilyalıların zamanla koyulaşması ise normal.
+
+## üst nota|kalp nota|dip nota|alt nota|nota piramid|^nota(lar)? ne|parfüm\w* nota(lar)?ı? ne(dir)?\b
+> Notalar, parfümün zamanla açılan katmanlarıdır.
+Üst notaları ilk dakikalarda, kalp notalarını sonraki saatlerde, dip notaları en sonda duyarsın. Bu yüzden almadan önce birkaç saat teninde beklet.
+
+## nasıl (dene|test ed|seçmeli|seçeyim|seçerim|seçilir)|denerken|satın alırken|imza koku|bana (uygun|yakış)|ilk parfüm\w* (al|seç)|nereden başla
+> Önce kâğıtta ele, sonra teninde dene.
+Bir seferde en çok üç koku dene, sonra burnun karışır. Beğendiğini hemen alma, birkaç saat taşı. Nereden başlayacağını bilmiyorsan sitedeki Koku Testi'ni çöz.
+
+## katmanla|üst üste|birlikte sık|karıştır
+> İki kokuyu üst üste kullanmaya katmanlama denir.
+Ağır olanı önce, hafif olanı üstüne sık. Vanilya ile gül ya da narenciye ile sedir güzel bir başlangıç.
+
+## niş|niche|designer|tasarımcı parfüm
+> Niş markalar yalnızca parfüme odaklanan, daha küçük üreticilerdir.
+Kokuları daha alışılmadık, fiyatları da genelde yüksektir. Niş diye daha iyi ya da daha kalıcı olacak diye bir kural yok; denemeden alma.
+
+## muadil|benzeri|dupe|açık parfüm
+> Muadil, bilinen bir kokuya benzeyen daha uygun fiyatlı parfümdür.
+İlk kokusu çok benzeyebilir ama kalıcılığı farklı olabilir. Almadan önce teninde dene.
+
+## sahte|orijinal
+> En güvenli yol yetkili satıcıdan almak.
+Kutudaki ve şişedeki parti numarası aynı olmalı. Fiyatı piyasanın çok altındaysa şüphelen.
+
+## kendi (kokum|parfüm)|ben duym|duyamıyorum|burnum alış|koku yorgun
+> Burnun sürekli duyduğu kokuya alışır, bu çok normal.
+Sen duymasan da çevrendekiler duyuyor olabilir. Yeniden sıkmadan önce birine sor.
+
+## kıyafet|elbise|kumaş|leke|saç(a|ıma|ına)\b
+> Kumaşta koku uzun kalır ama leke bırakabilir.
+İpeğe ve açık renklere doğrudan sıkma. Saçına sıkacaksan fırçana bir fıs sıkıp tara.
+
+## ten(im|in|de)?\b.*(farklı|değiş)|başkasında|cilt tip|kuru cilt|yağlı cilt|ten kimya
+> Aynı parfüm her tende biraz farklı duyulur.
+Kuru tende daha çabuk uçar, yağlı tende daha uzun kalır. Arkadaşında sevdiğin kokuyu almadan önce kendi teninde dene.
+
+## uçak|uçuş|el bagaj|kabin
+> El bagajında genelde 100 ml sınırı var.
+Şişenin içindeki miktara değil, üstünde yazan hacme bakılır. Uçmadan önce havayolundan kontrol et.
+
+## koku ailesi|koku aileleri|kaç çeşit|türleri|hangi aile
+> Kokular karakterlerine göre ailelere ayrılır.
+- Çiçeksi: gül, yasemin
+- Narenciye: limon, bergamot
+- Deniz: temiz, serin
+- Aromatik: lavanta, adaçayı
+- Baharatlı ve odunsu: sedir, oud
+- Gurme: vanilya, kahve
+
+## tarih|ilk parfüm|kim buldu|icat|nereden çık
+> Parfüm sözü Latince “duman yoluyla” anlamına gelen “per fumum”dan gelir.
+Her şey Mezopotamya ve Mısır'da yakılan tütsülerle başladı. Alkollü parfüm sonradan Avrupa'da yayıldı, Fransa'daki Grasse de merkezi oldu.
+
+## parfüm\w* (nasıl|neyden|neden) (yapıl|üret|oluş)|içinde ne var|alkol|evde (parfüm|yap)
+> Parfüm; koku özleri, alkol ve biraz sudan oluşur.
+Özler çiçek, odun ve reçinelerden ya da laboratuvarda elde edilir. Alkol kokuyu yayar, sonra uçar gider.
+
+## yayılım|(koku|parfüm)\w* yayıl|sillage|projeksiyon|iz bırak
+> Yayılım, kokunun senden ne kadar uzağa ulaştığıdır.
+Kalıcılıkla aynı şey değil: bir parfüm saatlerce kalıp yalnızca tenine yakın durabilir. Katalogda ikisini de 5 üzerinden görürsün.
+
+## unisex (ne|parfüm ne)|kadın(lar)? erkek|erkek parfümü.*kadın|kadın parfümü.*erkek
+> Sevdiğin kokuyu sık, parfümün cinsiyeti yok.
+Kadın ve erkek ayrımı daha çok pazarlamadan geliyor. Katalogda unisex olanları ayrıca süzebilirsin.
+
+## oda koku|ev koku|mum|tütsü yak|difüzör|çamaşır|araba koku
+> Odanın büyüklüğüne göre hafif başla.
+Mutfağa narenciye, yatak odasına lavanta, salona odunsu kokular yakışır. Mumu yanarken yalnız bırakma; evcil hayvanın varsa uçucu yağları önce veterinerine sor.
+
+## deodorant|ter koku|roll|vücut sprey
+> Deodorant ter kokusu için, parfüm güzel kokmak içindir; biri diğerinin yerini tutmaz.
+Ter kokusunun üstüne parfüm sıkma, ikisi karışınca ağır durur. Önce temiz ten, sonra parfüm.
+
+## (yaz|sıcak).*(hangi|nasıl|ne )|(hangi|nasıl).*(yazın|sıcak hava)
+> Yazın hafif ve ferah kokular daha rahat.
+Narenciye, deniz, neroli ve incir güzel gider. Tatlı ve ağır olanlar sıcakta bunaltabilir. Az sık, gerekirse tazele.
+
+## (kış|soğuk).*(hangi koku|nasıl koku|ne tür)|(hangi|ne tür) koku.*(kışın|soğuk)
+> Kışın sıcak ve yoğun kokular daha güzel duyulur.
+Vanilya, amber, tarçın, oud ve kahve tam mevsimi. Hafif kokular soğukta kaybolabilir.
+
+## parfümör|burun (kim|ne)|parfüm uzmanı
+> Parfümü tasarlayan kişiye parfümör denir, lakabı da “burun”.
+Yüzlerce kokuyu ezbere tanır ve tek bir parfüm için bazen yüzlerce deneme yapar.
+
+## en çok satan|en popüler|en ünlü|klasik parfüm
+> Yıllardır en bilinenlerden birkaçı: Chanel N°5, Dior Sauvage, J'adore, Libre ve Black Opium.
+Hepsini katalogda bulabilirsin. Ama popüler diye sana uyacak diye bir şey yok, önce teninde dene.
+
+## ne (al|hediye)(sam|abilir|ayım|malı)|hediye(?! (seç|test|bölüm))
+> Hediyede, zaten sevdiği bir kokuya yakın kalmak en güvenlisi.
+Emin değilsen temiz ve hafif çiçeksi kokular çoğu kişiye uyar. Bana kime aldığını ve nasıl biri olduğunu yaz, birlikte seçelim.

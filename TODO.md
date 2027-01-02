@@ -177,6 +177,7 @@ Detay: `fazlar/faz-9-ciceksi-tasarim-ve-koku-gecmisi.md`
 - [x] İsteğe bağlı ten rengi sorusu (öneriye etkisi küçüktür, kaydedilmez)
 - [x] Nota ansiklopedisi: 90 nota sayfası (`backend/notes.py`, `data/ceviriler/nota-ansiklopedisi.txt`)
 - [x] İngilizce, Almanca, Arapça ve Rusça (`frontend/js/i18n-boot.js`, metinler `data/ceviriler/`, sözlükleri `python backend/build_i18n.py` üretir)
+- [x] Yapay zekâ ile "Merak Ettiklerini Sor" (`backend/advisor.py`, `backend/ai_client.py`, `data/koku_bilgileri.txt`, `data/site_rehberi.txt`, `frontend/danisman.html`)
 - [x] Canlı yayın: https://kokunu-bul.onrender.com
 - [x] Kullanım kılavuzu (`KULLANIM_KILAVUZU.md`)
 - [x] Kalıcı kayıt (`backend/cloud_backup.py`), Brevo ile e-posta (`backend/mailer.py`) ve telefona indirme sayfası (`frontend/indir.html`)
@@ -191,5 +192,6 @@ Detay: `fazlar/faz-9-ciceksi-tasarim-ve-koku-gecmisi.md`
 - [x] Çankırı ve Kilis için ikinci mağaza (MAD Parfüm)
 - [ ] Bayburt ve Tunceli için ikinci mağaza (31.12.2026: katalogdaki markaların açık ikinci şubesi bulunamadı)
 - [x] Render paneline Upstash bilgilerinin girilmesi (31.12.2026, `persistent: true`)
+- [ ] Render paneline `GEMINI_API_KEY` girilmesi (`CANLI_AYARLAR.md`)
 - [ ] Render paneline Brevo, `SITE_OWNER` ve `CONTACT_EMAIL` bilgilerinin girilmesi (`CANLI_AYARLAR.md`)
 - [ ] Yasal metinlerin bir hukukçuya gösterilmesi
